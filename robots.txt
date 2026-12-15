@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skoz45.github.io/jejupick-ai/sitemap.xml
