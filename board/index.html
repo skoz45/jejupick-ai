@@ -41,7 +41,7 @@ body{
   background-attachment:fixed;
 }
 img{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none !important}
 ::selection{background:rgba(255,122,47,.22)}
@@ -106,7 +106,12 @@ input,select,textarea{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
 .brand img{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);flex:none}
 .brand h1{font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand p{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}
+.brand p #syncLine{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ver{
+  flex:none;display:inline-flex;align-items:center;font-size:10px;font-weight:800;letter-spacing:0;text-transform:none;
+  color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:1px 6px;line-height:1.6;
+}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);flex:none}
 .dot.warn{background:var(--orange)}
 .dot.off{background:#C0C8D2}
@@ -248,14 +253,16 @@ input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- sheet ---------- */
 .sheet-backdrop{position:fixed;inset:0;background:rgba(11,27,51,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:60;animation:fade .18s ease}
-.cmodal-backdrop{position:fixed;inset:0;background:rgba(11,27,51,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:90;display:grid;place-items:center;padding:20px}
-.cmodal-backdrop[hidden]{display:none}
+.cmodal-backdrop{position:fixed;inset:0;background:rgba(11,27,51,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:999;display:grid;place-items:center;padding:calc(20px + var(--safe-t)) 20px calc(20px + var(--safe-b));animation:fade .16s ease}
+.cmodal-backdrop[hidden]{display:none !important}
 .cmodal{width:100%;max-width:340px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(11,27,51,.26);border:1px solid var(--line)}
 .cmodal h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--ink)}
-.cmodal p{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.cmodal p{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all;white-space:pre-line}
 .cmodal-actions{display:flex;gap:10px}
 .cmodal-actions button{flex:1;min-height:44px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
-.cmodal-actions .cmodal-ok{background:var(--navy,#0b1b33);color:#fff;border-color:transparent}
+.cmodal-actions .cmodal-ok{background:var(--ink);color:#fff;border-color:transparent}
+.cmodal-actions .cmodal-ok.is-danger{background:var(--red)}
+.cmodal-actions button:active{transform:translateY(1px)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--cream);
@@ -329,7 +336,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="../assets/apple-touch-icon.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board</p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v5</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -369,7 +376,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="../assets/apple-touch-icon.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v5</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -510,6 +517,8 @@ const CFG = {
 const CATS   = ["긴급", "매장정비", "콘텐츠", "영업·CS", "개발·자동화", "재무·기타"];
 const OWNERS = ["은규", "수수", "또리", "함께"];
 const STORES = ["꽃길만 걷차", "종달돌담피자", "형님짬뽕", "아구듬뿍&알곤마니", "제주픽 AI", "개인/재무"];
+const APP_VERSION = "v5";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
   mode: "boot",          // boot | locked | ready | demo
@@ -526,8 +535,9 @@ const state = {
   saving: 0,
   lastSync: null,
   editingId: null,
-  deleteArmed: false,
-  sheetOpen: false
+  sheetOpen: false,
+  confirmOpen: false,
+  busyIds: new Set()   // 같은 항목에 중복 요청이 겹치지 않게
 };
 
 /* ---------------- utils ---------------- */
@@ -561,6 +571,44 @@ function toast(msg, ms) {
   el.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { el.hidden = true; }, ms || 2600);
+}
+
+/* ---------------- 확인 모달 ----------------
+   iOS 홈화면 앱(standalone)에서는 기본 confirm()이 뜨지 않고 즉시 false로 끝난다.
+   그래서 확인은 예외 없이 이 자체 모달(#cmodalBackdrop)로만 띄운다. */
+let confirmAction = null;
+function openConfirm(opt) {
+  const o = opt || {};
+  const bd = $("cmodalBackdrop");
+  $("cmodalTitle").textContent = o.title || "확인";
+  $("cmodalMsg").textContent = o.msg || "";
+  $("cmodalMsg").hidden = !o.msg;
+  const ok = $("cmodalOk");
+  ok.textContent = o.okText || "확인";
+  ok.classList.toggle("is-danger", !!o.danger);
+  confirmAction = typeof o.onOk === "function" ? o.onOk : null;
+  // hidden 속성과 display를 둘 다 되돌려 어떤 CSS가 섞여도 무조건 화면에 뜨게 한다
+  bd.hidden = false;
+  bd.removeAttribute("aria-hidden");
+  bd.style.display = "grid";
+  bd.style.zIndex = "999";
+  state.confirmOpen = true;
+  setTimeout(() => { try { $("cmodalCancel").focus({ preventScroll: true }); } catch (e) {} }, 40);
+}
+function closeConfirm() {
+  const bd = $("cmodalBackdrop");
+  if (!bd) return;
+  bd.hidden = true;
+  bd.setAttribute("aria-hidden", "true");
+  bd.style.display = "";
+  bd.style.zIndex = "";
+  confirmAction = null;
+  state.confirmOpen = false;
+}
+function runConfirm() {
+  const fn = confirmAction;
+  closeConfirm();
+  if (fn) { try { fn(); } catch (e) { toast("처리하지 못했어요."); } }
 }
 
 /* ---------------- GitHub API ---------------- */
@@ -685,8 +733,12 @@ const OPS = { toggle: opToggle, move: opMove, add: opAdd, update: opUpdate, dele
 
 /* ---------------- 저장 큐 ---------------- */
 let chain = Promise.resolve();
+/** 결과: { ok:true } | { ok:false, demo:true } | { ok:false, error:"..." } */
 function mutate(kind, payload, label) {
-  if (state.mode !== "ready") { toast("샘플 미리보기입니다. 토큰을 연결하면 저장됩니다."); return Promise.resolve(); }
+  if (state.mode !== "ready") {
+    toast("샘플 미리보기입니다. 토큰을 연결하면 저장됩니다.");
+    return Promise.resolve({ ok: false, demo: true });
+  }
   // 1) 낙관적 로컬 반영
   const local = { tasks: JSON.parse(JSON.stringify(state.tasks)) };
   if (OPS[kind](local, payload)) {
@@ -699,28 +751,38 @@ function mutate(kind, payload, label) {
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
         const remote = await ghGet();
-        if (!OPS[kind](remote.data, payload)) { await refresh({ silent: true }); return; }
+        if (!OPS[kind](remote.data, payload)) { await refresh({ silent: true }); return { ok: true }; }
         remote.data.updated_at = nowISO();
         remote.data.updated_by = "보드";
         state.sha = remote.sha;
         try {
           await ghPut(remote.data, "board: " + (label || kind));
         } catch (e) {
-          if (e.code === "conflict" && attempt < 2) continue;
+          if (e.code === "conflict" && attempt < 2) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+            continue;
+          }
           throw e;
         }
         await refresh({ silent: true });
-        return;
+        return { ok: true };
       }
       throw new AppError("conflict", "동시에 수정돼 저장하지 못했어요. 다시 시도해 주세요.");
     } catch (e) {
-      toast(e.message || "저장에 실패했어요.");
+      // 실패 → 원격 기준으로 화면을 되돌린다(낙관적 반영 취소)
       await refresh({ silent: true }).catch(() => {});
+      return { ok: false, error: e.message || "저장에 실패했어요." };
     } finally {
       state.saving--; syncLine();
     }
   });
   return chain;
+}
+/** 저장 결과를 사용자에게 알린다. 실패는 반드시 알리고, 성공은 알릴 말이 있을 때만. */
+function reportSave(res, okMsg, failMsg) {
+  if (!res || res.demo) return;
+  if (res.ok) { if (okMsg) toast(okMsg); return; }
+  toast((failMsg || "저장하지 못했어요") + " · " + (res.error || "다시 시도해 주세요."), 3600);
 }
 
 /* ---------------- refresh / poll ---------------- */
@@ -865,6 +927,7 @@ function render() {
     const parts = ["<b>skoz45/jejupick-maker</b> · board/tasks.json"];
     if (state.remoteUpdatedAt) parts.push("최근 수정 " + hhmm(Date.parse(state.remoteUpdatedAt)) + (state.remoteUpdatedBy ? " · " + esc(state.remoteUpdatedBy) : ""));
     parts.push("항목 " + state.tasks.length + "개");
+    parts.push(APP_VERSION);
     $("foot").innerHTML = parts.join(" · ");
   }
   syncLine();
@@ -888,10 +951,14 @@ function fillSelect(sel, allLabel, values, current) {
 function syncLine() {
   const el = $("syncLine"), dot = $("syncDot");
   if (!el) return;
-  if (state.mode === "demo") { dot.className = "dot off"; el.textContent = "샘플 미리보기"; return; }
-  if (state.saving > 0) { dot.className = "dot warn"; el.textContent = "저장 중…"; return; }
-  if (state.lastSync) { dot.className = "dot"; el.textContent = "동기화 " + hhmm(state.lastSync) + " · GitHub"; return; }
-  dot.className = "dot warn"; el.textContent = "불러오는 중…";
+  let text;
+  if (state.mode === "demo") { dot.className = "dot off"; text = "샘플 미리보기"; }
+  else if (state.saving > 0) { dot.className = "dot warn"; text = "저장 중…"; }
+  else if (state.lastSync) { dot.className = "dot"; text = "동기화 " + hhmm(state.lastSync) + " · GitHub"; }
+  else { dot.className = "dot warn"; text = "불러오는 중…"; }
+  el.textContent = text;
+  const v = $("verChip");
+  if (v) v.textContent = APP_VERSION;
 }
 
 /* ---------------- 화면 전환 ---------------- */
@@ -917,9 +984,9 @@ function buildSelect(el, values) {
 }
 function openSheet(id) {
   if (state.mode !== "ready" && state.mode !== "demo") return;
+  closeConfirm();                       // 열 때 이전 확인 모달·대기 상태를 반드시 지운다
   const t = id ? state.tasks.find(x => x.id === id) : null;
   state.editingId = t ? t.id : null;
-  state.deleteArmed = false;
   $("sheetTitle").textContent = t ? "할 일 수정" : "새 할 일";
   $("fTitle").value = t ? t.title : "";
   $("fCategory").value = t && CATS.includes(t.category) ? t.category : (state.tab === "repeat" ? "콘텐츠" : "매장정비");
@@ -943,7 +1010,6 @@ function closeSheet() {
   $("backdrop").hidden = true;
   state.sheetOpen = false;
   state.editingId = null;
-  state.deleteArmed = false;
 }
 function saveSheet() {
   const title = $("fTitle").value.trim();
@@ -961,8 +1027,8 @@ function saveSheet() {
   if (state.editingId) {
     const id = state.editingId;
     closeSheet();
-    mutate("update", { id, patch }, "수정 · " + title.slice(0, 34));
-    toast("수정했어요");
+    mutate("update", { id, patch }, "수정 · " + title.slice(0, 34))
+      .then(r => reportSave(r, "수정했어요", "수정하지 못했어요"));
   } else {
     closeSheet();
     const task = Object.assign({
@@ -971,8 +1037,31 @@ function saveSheet() {
       created_at: nowISO(),
       updated_at: nowISO()
     }, patch);
-    mutate("add", { task }, "추가 · " + title.slice(0, 34));
-    toast("추가했어요");
+    mutate("add", { task }, "추가 · " + title.slice(0, 34))
+      .then(r => reportSave(r, "추가했어요", "추가하지 못했어요"));
+  }
+}
+
+/* ---------------- 완료·삭제 (확인 모달 → 저장, 중복 탭 방지) ---------------- */
+async function toggleTask(id, done, title) {
+  if (state.busyIds.has(id)) { toast("처리 중이에요. 잠시만 기다려 주세요."); return; }
+  state.busyIds.add(id);
+  try {
+    const r = await mutate("toggle", { id, done }, (done ? "완료 · " : "완료 취소 · ") + String(title || id).slice(0, 34));
+    reportSave(r, done ? "완료 처리했어요" : "완료를 취소했어요", done ? "완료 처리하지 못했어요" : "완료를 취소하지 못했어요");
+  } finally {
+    state.busyIds.delete(id);
+  }
+}
+async function deleteTask(id, title) {
+  if (state.busyIds.has(id)) { toast("처리 중이에요. 잠시만 기다려 주세요."); return; }
+  state.busyIds.add(id);
+  if (state.sheetOpen && state.editingId === id) closeSheet();
+  try {
+    const r = await mutate("delete", { id }, "삭제 · " + String(title || id).slice(0, 34));
+    reportSave(r, "삭제했어요", "삭제하지 못했어요(목록을 되돌렸습니다)");
+  } finally {
+    state.busyIds.delete(id);
   }
 }
 
@@ -1021,10 +1110,17 @@ function bindEvents() {
   });
   $("lockBtn").addEventListener("click", () => {
     if (state.mode === "demo") { showLock(""); return; }
-    if (!confirm("토큰을 이 브라우저에서 지우고 잠글까요? 다시 쓰려면 토큰을 새로 넣어야 합니다.")) return;
-    localStorage.removeItem(CFG.tokenKey);
-    state.token = ""; state.tasks = []; state.sha = null; state.lastSync = null;
-    showLock("");
+    openConfirm({
+      title: "토큰을 지우고 잠글까요?",
+      msg: "이 브라우저에서 토큰을 지웁니다. 다시 쓰려면 새 토큰을 넣어야 합니다.",
+      okText: "잠금",
+      danger: true,
+      onOk: () => {
+        localStorage.removeItem(CFG.tokenKey);
+        state.token = ""; state.tasks = []; state.sha = null; state.lastSync = null;
+        showLock("");
+      }
+    });
   });
 
   // 탭
@@ -1050,29 +1146,30 @@ function bindEvents() {
       if (i < 0 || j < 0 || j >= view.length) return;
       if (state.mode === "demo") { toast("샘플 미리보기입니다. 토큰을 연결하면 순서가 저장됩니다."); return; }
       const t = state.tasks.find(x => x.id === id);
-      mutate("move", { id, neighborId: view[j], dir }, "순서 변경 · " + (t ? t.title.slice(0, 34) : id));
+      const titleText = t ? t.title : id;
+      mutate("move", { id, neighborId: view[j], dir }, "순서 변경 · " + titleText.slice(0, 34))
+        .then(r => reportSave(r, "", "순서를 바꾸지 못했어요"));
       return;
     }
     if (e.target.closest(".check")) {
       const isDone = card.dataset.done === "1";
       const t = state.tasks.find(x => x.id === id);
-      const titleText = t ? t.title : "";
-      $("cmodalTitle").textContent = isDone ? "완료 취소할까요?" : "완료 처리할까요?";
-      $("cmodalMsg").textContent = titleText;
-      $("cmodalOk").textContent = isDone ? "되돌리기" : "완료";
-      $("cmodalBackdrop").hidden = false;
-      window._pendingConfirm = () => {
-        mutate("toggle", { id, done: !isDone }, (isDone ? "완료 취소 · " : "완료 · ") + titleText.slice(0, 34));
-      };
+      if (!t) return;
+      openConfirm({
+        title: isDone ? "완료 취소할까요?" : "완료 처리할까요?",
+        msg: t.title,
+        okText: "확인",
+        onOk: () => toggleTask(t.id, !isDone, t.title)
+      });
       return;
     }
     openSheet(id);
   });
 
-  // 추가
-  $("cmodalCancel").addEventListener("click", () => { $("cmodalBackdrop").hidden = true; window._pendingConfirm = null; });
-  $("cmodalBackdrop").addEventListener("click", (e) => { if (e.target === $("cmodalBackdrop")) { $("cmodalBackdrop").hidden = true; window._pendingConfirm = null; } });
-  $("cmodalOk").addEventListener("click", () => { $("cmodalBackdrop").hidden = true; const fn = window._pendingConfirm; window._pendingConfirm = null; if (fn) fn(); });
+  // 확인 모달
+  $("cmodalCancel").addEventListener("click", closeConfirm);
+  $("cmodalBackdrop").addEventListener("click", (e) => { if (e.target === $("cmodalBackdrop")) closeConfirm(); });
+  $("cmodalOk").addEventListener("click", runConfirm);
   $("addBtn").addEventListener("click", () => openSheet(null));
 
   // 시트
@@ -1081,20 +1178,25 @@ function bindEvents() {
   $("saveBtn").addEventListener("click", saveSheet);
   $("dueClear").addEventListener("click", () => { $("fDue").value = ""; });
   $("deleteBtn").addEventListener("click", () => {
-    if (!state.editingId) return;
-    if (!state.deleteArmed) {
-      state.deleteArmed = true;
-      $("deleteBtn").textContent = "정말 삭제할까요?";
-      setTimeout(() => { if (state.deleteArmed) { state.deleteArmed = false; $("deleteBtn").textContent = "삭제"; } }, 6000);
-      return;
-    }
     const id = state.editingId;
-    closeSheet();
-    mutate("delete", { id }, "삭제");
-    toast("삭제했어요");
+    if (!id) return;
+    const t = state.tasks.find(x => x.id === id);
+    const title = t ? t.title : "";
+    // 2단 탭(한 번에 지워지거나 다시 뜨는 혼동) 대신 확인 모달 하나로 통일
+    openConfirm({
+      title: "정말 삭제할까요?",
+      msg: (title ? title + "\n" : "") + "삭제하면 되돌릴 수 없습니다.",
+      okText: "삭제",
+      danger: true,
+      onOk: () => deleteTask(id, title)
+    });
   });
   $("fTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); saveSheet(); } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.sheetOpen) closeSheet(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (state.confirmOpen) { closeConfirm(); return; }
+    if (state.sheetOpen) closeSheet();
+  });
 
   // 창 복귀 시 새로고침
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") poll(); });
@@ -1117,11 +1219,33 @@ function DEMO_TASKS() {
   ];
 }
 
+/* ---------------- 구버전 캐시 자동 회피 ----------------
+   GitHub Pages는 HTML을 10분 캐시(cache-control: max-age=600)하고 iOS 홈화면 앱은
+   그 위에 자체 캐시를 또 올린다. 배포본 version.txt와 화면 버전이 다르면
+   세션당 한 번만 새 주소(?v=N)로 다시 받아 최신 화면을 보게 한다. */
+async function escapeStaleCache() {
+  try {
+    const r = await fetch(VER_FILE + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return;
+    const remote = (await r.text()).trim();
+    if (!remote || remote === APP_VERSION) return;
+    let seen = "";
+    try { seen = sessionStorage.getItem("jpboard.reloadedTo") || ""; } catch (e) {}
+    if (seen === remote) return;
+    try { sessionStorage.setItem("jpboard.reloadedTo", remote); } catch (e) {}
+    const u = new URL(location.href);
+    u.searchParams.set("v", remote.replace(/^v/i, ""));
+    location.replace(u.toString());
+  } catch (e) { /* 오프라인·파일 없음 등은 그냥 진행 */ }
+}
+
 /* ---------------- 부트 ---------------- */
 (async function boot() {
   buildSelect($("fCategory"), CATS);
   buildSelect($("fOwner"), OWNERS);
   bindEvents();
+  document.querySelectorAll(".ver").forEach(el => { el.textContent = APP_VERSION; });
+  escapeStaleCache();   // 기다리지 않음: 화면은 바로 뜨고, 구버전이면 곧바로 새로 받는다
 
   const saved = (() => { try { return localStorage.getItem(CFG.tokenKey) || ""; } catch (e) { return ""; } })();
   if (!saved) { showLock(""); return; }
