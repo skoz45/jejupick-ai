@@ -937,7 +937,7 @@ function saveSheet() {
   if (state.editingId) {
     const id = state.editingId;
     closeSheet();
-    mutate("update", { id, patch }, "수정: " + title.slice(0, 30));
+    mutate("update", { id, patch }, "수정 · " + title.slice(0, 34));
     toast("수정했어요");
   } else {
     closeSheet();
@@ -947,7 +947,7 @@ function saveSheet() {
       created_at: nowISO(),
       updated_at: nowISO()
     }, patch);
-    mutate("add", { task }, "추가: " + title.slice(0, 30));
+    mutate("add", { task }, "추가 · " + title.slice(0, 34));
     toast("추가했어요");
   }
 }
@@ -1051,7 +1051,7 @@ function bindEvents() {
     if (!state.deleteArmed) {
       state.deleteArmed = true;
       $("deleteBtn").textContent = "정말 삭제할까요?";
-      setTimeout(() => { if (state.deleteArmed) { state.deleteArmed = false; $("deleteBtn").textContent = "삭제"; } }, 3200);
+      setTimeout(() => { if (state.deleteArmed) { state.deleteArmed = false; $("deleteBtn").textContent = "삭제"; } }, 6000);
       return;
     }
     const id = state.editingId;
