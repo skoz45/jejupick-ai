@@ -560,6 +560,23 @@ section[id],main[id]{scroll-margin-top:88px}
 .seg.spice button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 10px -6px rgba(255,107,26,.9)}
 .f-hint{margin-top:8px;font-size:11px;font-weight:600;color:#B4551B}
 
+/* 개인정보 수집·이용 동의 */
+.consent{margin-top:16px;padding:14px 14px 13px;border:1px solid var(--line-2);border-radius:14px;background:#FFFDFB;
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease}
+.consent.is-bad{border-color:#E2570B;background:#FFF9F4;box-shadow:0 0 0 4px rgba(226,87,11,.10)}
+.consent-label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.consent-label input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--orange);cursor:pointer}
+.consent-label .ct{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.45}
+.consent-label .ct small{font-size:11.5px;font-weight:800;color:var(--orange-ink)}
+.consent-more{display:inline-block;margin:7px 0 0 30px;font-size:12px;font-weight:800;color:#0284C7;
+  text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:rgba(2,132,199,.4);text-underline-offset:3px}
+.consent-more:hover{color:#0EA5E9;text-decoration-color:#0EA5E9}
+.consent-list{margin-top:10px;padding-left:30px;display:grid;gap:4px}
+.consent-list li{position:relative;font-size:12px;font-weight:600;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
+.consent-list li::before{content:"";position:absolute;left:-11px;top:7px;width:3px;height:3px;border-radius:50%;background:#CBB8A8}
+.consent-list li b{font-weight:800;color:var(--ink-2)}
+.consent-err{margin:10px 0 0 30px;font-size:12px;font-weight:800;color:#C2410C;line-height:1.5;letter-spacing:-.01em}
+
 .form-actions{margin-top:20px}
 .form-actions .btn{width:100%}
 .form-actions p{margin-top:10px;text-align:center;font-size:11px;font-weight:600;color:var(--muted-2)}
@@ -589,12 +606,63 @@ section[id],main[id]{scroll-margin-top:88px}
 .foot-brand p{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.75;max-width:280px;font-weight:500}
 .foot-col h4{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted-2)}
 .foot-col ul{margin-top:14px;display:grid;gap:10px}
-.foot-col a,.foot-col p{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.015em}
-.foot-col a:hover{color:var(--orange-deep)}
+.foot-col p{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.015em}
+.foot-col a{font-size:13px;font-weight:700;color:#0284C7;letter-spacing:-.015em;
+  text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:rgba(2,132,199,.32);text-underline-offset:3px;
+  transition:color .18s ease, text-decoration-color .18s ease}
+.foot-col a:hover{color:#0EA5E9;text-decoration-color:#0EA5E9}
+.foot-privacy{font-size:12px;font-weight:800;color:#0284C7;text-decoration:underline;text-decoration-thickness:1.5px;
+  text-decoration-color:rgba(2,132,199,.32);text-underline-offset:3px}
+.foot-privacy:hover{color:#0EA5E9;text-decoration-color:#0EA5E9}
 .foot-bot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 26px;
   align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
 .foot-bot .biz{display:flex;flex-wrap:wrap;gap:6px 16px}
 .foot-bot b{color:var(--muted);font-weight:700}
+
+/* ── floating actions (맨 위로 / 상담하기) ──────── */
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;border-radius:999px;
+  border:1px solid transparent;font-size:13.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;white-space:nowrap;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease}
+.fab-btn svg{flex:0 0 auto}
+.fab-top{background:rgba(255,255,255,.97);color:var(--ink-2);border-color:var(--line-2);box-shadow:0 10px 26px -16px rgba(60,35,15,.6)}
+.fab-top:hover{transform:translateY(-2px);color:var(--ink);box-shadow:0 16px 30px -18px rgba(60,35,15,.65)}
+.fab-kakao{background:linear-gradient(180deg,#FF7C33,#FF6B1A 55%,#F2610F);color:#fff;
+  box-shadow:0 14px 30px -14px rgba(255,107,26,.9), inset 0 1px 0 rgba(255,255,255,.28)}
+.fab-kakao:hover{transform:translateY(-2px);box-shadow:0 20px 36px -16px rgba(255,107,26,.95)}
+
+/* ── privacy dialog ───────────────────────────── */
+.privacy-dialog{border:0;padding:0;width:min(680px,calc(100% - 28px));max-width:none;max-height:min(88vh,820px);
+  border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 40px 90px -30px rgba(40,20,8,.65);overflow:hidden}
+.privacy-dialog[open]{display:flex}
+.privacy-dialog::backdrop{background:rgba(26,16,10,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pd{display:flex;flex-direction:column;max-height:inherit;width:100%;min-height:0}
+.pd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;
+  border-bottom:1px solid var(--line);background:var(--cream-2);flex:0 0 auto}
+.pd-head h3{font-size:16.5px;font-weight:800;letter-spacing:-.03em}
+.pd-head span{display:block;font-size:11.5px;font-weight:600;color:var(--muted-2);margin-top:2px}
+.pd-close{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+  border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer}
+.pd-close:hover{border-color:#E2570B;color:#E2570B}
+.pd-body{padding:20px 22px 6px;overflow-y:auto;overscroll-behavior:contain;min-height:0;-webkit-overflow-scrolling:touch}
+.pd-body h4{font-size:13px;font-weight:800;color:var(--orange-ink);letter-spacing:-.01em;margin:18px 0 7px}
+.pd-body h4:first-child{margin-top:0}
+.pd-body p{font-size:12.5px;line-height:1.75;color:var(--ink-2);font-weight:500;letter-spacing:-.01em}
+.pd-body p + p{margin-top:6px}
+.pd-body ul{margin-top:7px;display:grid;gap:5px}
+.pd-body li{position:relative;padding-left:12px;font-size:12.5px;line-height:1.7;color:var(--ink-2);font-weight:500;letter-spacing:-.01em}
+.pd-body li::before{content:"";position:absolute;left:2px;top:9px;width:3px;height:3px;border-radius:50%;background:#CBB8A8}
+.pd-body b{font-weight:800;color:var(--ink)}
+.pd-body a{color:#0284C7;font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.pd-body a:hover{color:#0EA5E9}
+.pd-body .pd-table{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pd-body .pd-table .tr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+.pd-body .pd-table .tr:last-child{border-bottom:0}
+.pd-body .pd-table .th{background:var(--cream-2);font-size:11.5px;font-weight:800;color:var(--ink);padding:9px 12px}
+.pd-body .pd-table .td{font-size:12px;font-weight:600;color:var(--ink-2);padding:9px 12px;line-height:1.6}
+.pd-foot{flex:0 0 auto;padding:14px 22px 18px;border-top:1px solid var(--line);background:#fff;display:flex;justify-content:flex-end}
+.pd-foot .btn{padding:12px 22px;font-size:14px;border-radius:12px}
+body.modal-open{overflow:hidden}
 
 /* ── responsive ────────────────────────────────── */
 @media (max-width:1080px){
@@ -690,6 +758,13 @@ section[id],main[id]{scroll-margin-top:88px}
   .site-foot{padding:40px 0 28px}
   .foot-brand img{width:24px}
   .foot-bot{flex-direction:column;align-items:flex-start}
+  .fab{right:12px;bottom:14px;gap:8px}
+  .fab-btn{height:42px;padding:0 14px;font-size:12.5px;gap:6px}
+  .privacy-dialog{width:calc(100% - 20px);border-radius:18px;max-height:90vh}
+  .pd-head{padding:15px 16px}
+  .pd-body{padding:16px 16px 4px}
+  .pd-foot{padding:12px 16px 14px}
+  .pd-foot .btn{width:100%}
 }
 @media (max-width:400px){
   .fcard-qr{left:-14px}
@@ -1274,6 +1349,21 @@ section[id],main[id]{scroll-margin-top:88px}
             </div>
           </div>
 
+          <div class="consent" id="consentBox">
+            <label class="consent-label" for="fConsent">
+              <input type="checkbox" id="fConsent" name="consent">
+              <span class="ct">개인정보 수집·이용에 동의합니다. <small>(필수)</small></span>
+            </label>
+            <a class="consent-more js-privacy" href="#privacy">개인정보처리방침 전문 보기</a>
+            <ul class="consent-list">
+              <li><b>목적</b> 무료 체험·제작 상담 답변</li>
+              <li><b>항목</b> 매장명, 연락처·카톡 닉네임, 첨부 사진·메모</li>
+              <li><b>보유 기간</b> 상담·제작 완료 후 1년 또는 파기 요청 시 즉시 파기</li>
+              <li><b>거부권</b> 동의 거부 시 온라인 접수 제한 (카톡 상담은 가능)</li>
+            </ul>
+            <p class="consent-err" id="consentErr" hidden>개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다. 동의가 어려우시면 카톡 1:1 상담방으로 보내 주세요.</p>
+          </div>
+
           <div class="form-actions">
             <button class="btn btn-primary" id="submitBtn" type="submit">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
@@ -1343,6 +1433,7 @@ section[id],main[id]{scroll-margin-top:88px}
           <li><a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">카카오톡 1:1 상담</a></li>
           <li><a href="#pricing">요금제 안내</a></li>
           <li><a href="#apply">사장님 접수</a></li>
+          <li><a class="js-privacy" href="#privacy">개인정보처리방침</a></li>
         </ul>
       </div>
     </div>
@@ -1353,9 +1444,94 @@ section[id],main[id]{scroll-margin-top:88px}
         <span><b>영업지역</b> 제주특별자치도 전역</span>
       </div>
       <span>© 2026 제주픽 AI. All rights reserved.</span>
+      <span><a class="foot-privacy js-privacy" href="#privacy">개인정보처리방침</a></span>
     </div>
   </div>
 </footer>
+
+<!-- ══ FLOATING ACTIONS ══ -->
+<div class="fab" role="group" aria-label="바로가기">
+  <button class="fab-btn fab-top" id="fabTop" type="button" aria-label="맨 위로 이동">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span>맨 위로</span>
+  </button>
+  <a class="fab-btn fab-kakao" href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener" aria-label="카카오톡 1:1 상담하기 (새 창)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6c0 4.4-4 8-8.9 8a10 10 0 0 1-3.3-.6L4 20.6l1.5-3.8A7.3 7.3 0 0 1 3.2 11.6c0-4.4 4-8 8.9-8s8.9 3.6 8.9 8Z"/><path d="M8.6 11.6h.01M12 11.6h.01M15.4 11.6h.01"/></svg>
+    <span>상담하기</span>
+  </a>
+</div>
+
+<!-- ══ PRIVACY POLICY ══ -->
+<dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+  <div class="pd">
+    <div class="pd-head">
+      <div>
+        <h3 id="privacyTitle">개인정보처리방침</h3>
+        <span>제주픽 AI · 시행일 2026년 12월 16일</span>
+      </div>
+      <button class="pd-close" id="privacyClose" type="button" aria-label="개인정보처리방침 닫기">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="pd-body">
+      <p>제주픽 AI(이하 “회사”)는 제주 가게 사장님의 무료 체험·제작 상담을 위해 아래와 같이 개인정보를 수집·이용합니다. 필요한 정보만 받고, 받은 정보는 상담과 제작 목적에만 씁니다.</p>
+
+      <h4>1. 수집·이용 목적</h4>
+      <ul>
+        <li>무료 체험 접수 확인 및 제작 상담 답변</li>
+        <li>릴스·쇼츠, 다국어 QR 메뉴판 제작을 위한 자료 확인</li>
+        <li>접수 내용에 대한 안내·회신 (카카오톡 1:1 상담, 연락처)</li>
+      </ul>
+
+      <h4>2. 수집하는 개인정보 항목</h4>
+      <div class="pd-table">
+        <div class="tr"><div class="th">필수</div><div class="td">매장명, 답장 받으실 연락처(카카오톡 닉네임 또는 전화번호), 개인정보 수집·이용 동의 여부</div></div>
+        <div class="tr"><div class="th">선택</div><div class="td">한 줄 메모, 첨부 사진·파일(메뉴판 사진 등), 숨은 육수·맵기·최소 주문 등 가게 정보</div></div>
+        <div class="tr"><div class="th">자동 수집</div><div class="td">접수 일시, 접수한 페이지 주소 (서비스 운영·오류 확인 목적)</div></div>
+      </div>
+      <p>주민등록번호, 계좌번호, 카드번호 같은 민감한 정보는 받지 않습니다. 사진에 그런 정보가 보이면 가려 주세요.</p>
+
+      <h4>3. 보유 및 이용 기간</h4>
+      <ul>
+        <li>상담·제작이 끝난 날부터 <b>1년</b> 보관 뒤 지체 없이 파기합니다.</li>
+        <li>파기를 요청하시면 <b>요청 즉시 파기</b>합니다. 카카오톡 1:1 상담방으로 말씀해 주세요.</li>
+        <li>관련 법령에서 보존을 요구하는 경우(예: 계약·대금 청구 기록)에는 해당 기간 동안 보관합니다.</li>
+      </ul>
+
+      <h4>4. 동의를 거부할 수 있는 권리</h4>
+      <p>동의는 선택이며 언제든지 철회할 수 있습니다. 다만 필수 항목에 동의하지 않으시면 온라인 접수 폼은 이용할 수 없고, <b>카카오톡 1:1 상담방</b>으로 직접 문의하실 수 있습니다.</p>
+
+      <h4>5. 제3자 제공 및 처리 위탁</h4>
+      <ul>
+        <li>회사는 개인정보를 제3자에게 판매하거나 제공하지 않습니다.</li>
+        <li>접수 내용과 사진은 <b>Google Drive</b>(매장·날짜 폴더에 사진 보관)와 <b>Google Sheets</b>(접수 기록)에 저장·보관하며, 해당 저장 공간은 회사가 관리합니다. (수탁: Google LLC)</li>
+        <li>홈페이지는 GitHub Pages로 운영되며, 접수 폼 전송을 위해 Google Apps Script를 이용합니다.</li>
+        <li>법령에 따라 수사기관 등이 적법하게 요구하는 경우에는 예외적으로 제공될 수 있습니다.</li>
+      </ul>
+
+      <h4>6. 파기 절차 및 방법</h4>
+      <ul>
+        <li>보유 기간이 지나거나 목적이 달성되면 전자 파일은 복구할 수 없는 방식으로 삭제합니다.</li>
+        <li>종이로 출력된 자료가 있는 경우 분쇄합니다.</li>
+      </ul>
+
+      <h4>7. 정보주체의 권리</h4>
+      <p>언제든지 본인 정보의 열람·정정·삭제·처리 정지를 요청하실 수 있습니다. 요청은 카카오톡 1:1 상담방으로 주시면 확인 후 지체 없이 처리해 드립니다.</p>
+
+      <h4>8. 개인정보 보호 문의처</h4>
+      <ul>
+        <li>상호: 제주픽 AI (제주특별자치도 서귀포시 성산읍)</li>
+        <li>문의: <b>카카오톡 1:1 상담방</b> — <a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">open.kakao.com/o/sLMm1z1i</a></li>
+      </ul>
+
+      <h4>9. 방침의 변경</h4>
+      <p>내용이 바뀌면 이 페이지에 시행일과 함께 올립니다. 중요한 변경이면 접수해 주신 연락처로도 알려 드립니다.</p>
+    </div>
+    <div class="pd-foot">
+      <button class="btn btn-primary" id="privacyOk" type="button">확인했습니다</button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 /* ══════════════════════════════════════════════════════════════════
@@ -1384,6 +1560,8 @@ section[id],main[id]{scroll-margin-top:88px}
        "files": [ { "name":"사진.jpg", "mimeType":"image/jpeg", "size":123456, "base64":"..." } ],
        "submittedAt":  "2026-12-16T07:20:00.000Z",     // ISO 8601 (UTC)
        "submittedAtKst":"2026-12-16 16:20",           // 보기 편한 한국시간
+       "privacyConsent":"동의 (개인정보 수집·이용)",     // 개인정보 수집·이용 동의
+       "consentAtKst": "2026-12-16 16:20",           // 동의한 시각(한국시간)
        "page":         "https://skoz45.github.io/jejupick-ai/"
      }
 
@@ -1542,6 +1720,58 @@ const APPS_SCRIPT_URL = "";
   window.addEventListener("scroll", spy, { passive: true });
   spy();
 
+  /* ───────── 2-1. 개인정보처리방침 팝업 · 플로팅 버튼 ───────── */
+  var privacyDialog = document.getElementById("privacyDialog");
+  var privacyLastFocus = null;
+
+  function openPrivacy(e) {
+    if (e) e.preventDefault();
+    if (!privacyDialog) return;
+    privacyLastFocus = document.activeElement;
+    if (typeof privacyDialog.showModal === "function") {
+      if (!privacyDialog.open) privacyDialog.showModal();
+    } else {
+      privacyDialog.setAttribute("open", "");
+    }
+    document.body.classList.add("modal-open");
+  }
+
+  function closePrivacy() {
+    if (!privacyDialog) return;
+    if (typeof privacyDialog.close === "function" && privacyDialog.open) {
+      privacyDialog.close();
+    } else {
+      privacyDialog.removeAttribute("open");
+      document.body.classList.remove("modal-open");
+    }
+    if (privacyLastFocus && privacyLastFocus.focus) privacyLastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".js-privacy"), function (el) {
+    el.addEventListener("click", openPrivacy);
+  });
+
+  if (privacyDialog) {
+    var pdClose = document.getElementById("privacyClose");
+    var pdOk = document.getElementById("privacyOk");
+    if (pdClose) pdClose.addEventListener("click", closePrivacy);
+    if (pdOk) pdOk.addEventListener("click", closePrivacy);
+    /* 바깥 어두운 곳을 누르면 닫힙니다 (Esc는 브라우저가 알아서 닫아 줍니다) */
+    privacyDialog.addEventListener("click", function (e) {
+      if (e.target === privacyDialog) closePrivacy();
+    });
+    privacyDialog.addEventListener("close", function () {
+      document.body.classList.remove("modal-open");
+    });
+  }
+
+  var fabTop = document.getElementById("fabTop");
+  if (fabTop) {
+    fabTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   /* ───────── 3. 접수 폼 ───────── */
   var form = document.getElementById("applyForm");
   if (!form) return;
@@ -1564,7 +1794,18 @@ const APPS_SCRIPT_URL = "";
   var copyBtn = document.getElementById("copyBtn");
   var copyState = document.getElementById("copyState");
   var submitBtn = document.getElementById("submitBtn");
+  var consentBox = document.getElementById("consentBox");
+  var consentCk = document.getElementById("fConsent");
+  var consentErr = document.getElementById("consentErr");
   var dots = document.querySelectorAll("#chkDots i");
+
+  if (consentCk) {
+    consentCk.addEventListener("change", function () {
+      if (!consentCk.checked) return;
+      if (consentErr) consentErr.hidden = true;
+      if (consentBox) consentBox.classList.remove("is-bad");
+    });
+  }
 
   var picked = [];            // 고른 파일
   var answers = { stock: "X", spice: "" };
@@ -1721,6 +1962,7 @@ const APPS_SCRIPT_URL = "";
     lines.push("[제주픽 AI 사장님 접수]");
     lines.push("매장 이름: " + (name || "(아직 안 적었어요)"));
     lines.push("답장 받으실 곳: " + (contact || "(없음)"));
+    lines.push("개인정보 수집·이용 동의: 동의함");
     lines.push("한 줄 메모: " + (memo || "(없음)"));
     lines.push("");
     lines.push("사장님 3초 체크");
@@ -1783,6 +2025,12 @@ const APPS_SCRIPT_URL = "";
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = (elStore.value || "").trim();
+    var consented = !consentCk || consentCk.checked;
+
+    if (!consented) {
+      if (consentErr) consentErr.hidden = false;
+      if (consentBox) consentBox.classList.add("is-bad");
+    }
 
     if (!name) {
       elStore.classList.add("is-bad");
@@ -1791,6 +2039,15 @@ const APPS_SCRIPT_URL = "";
       return;
     }
     elStore.classList.remove("is-bad");
+
+    /* 개인정보 수집·이용 동의는 필수입니다 — 오류 화면 대신 체크박스 옆에 안내합니다 */
+    if (!consented) {
+      if (consentBox && consentBox.scrollIntoView) {
+        consentBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (consentCk) consentCk.focus({ preventScroll: true });
+      return;
+    }
 
     summary.value = buildSummary();
 
@@ -1820,6 +2077,8 @@ const APPS_SCRIPT_URL = "";
       files: [],
       submittedAt: now.toISOString(),
       submittedAtKst: kstStamp(now),
+      privacyConsent: "동의 (개인정보 수집·이용)",
+      consentAtKst: kstStamp(now),
       page: location.href
     };
 
@@ -1870,6 +2129,8 @@ const APPS_SCRIPT_URL = "";
         renderFiles();
         answers = { stock: "X", spice: "" };
         paintDots();
+        if (consentErr) consentErr.hidden = true;
+        if (consentBox) consentBox.classList.remove("is-bad");
         if (fileHint) fileHint.hidden = true;
       })
       .catch(function () {
