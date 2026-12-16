@@ -1036,6 +1036,10 @@ function bindEvents() {
     if (e.target.closest(".check")) {
       const isDone = card.dataset.done === "1";
       const t = state.tasks.find(x => x.id === id);
+      const msg = isDone
+        ? "완료를 취소하고 미완료로 되돌릴까요?\n\n· " + (t ? t.title : "")
+        : "이 작업을 완료 처리할까요?\n\n· " + (t ? t.title : "");
+      if (!confirm(msg)) return;
       mutate("toggle", { id, done: !isDone }, (isDone ? "완료 취소 · " : "완료 · ") + (t ? t.title.slice(0, 34) : id));
       return;
     }
