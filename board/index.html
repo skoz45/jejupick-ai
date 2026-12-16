@@ -248,6 +248,14 @@ input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- sheet ---------- */
 .sheet-backdrop{position:fixed;inset:0;background:rgba(11,27,51,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:60;animation:fade .18s ease}
+.cmodal-backdrop{position:fixed;inset:0;background:rgba(11,27,51,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:90;display:grid;place-items:center;padding:20px}
+.cmodal-backdrop[hidden]{display:none}
+.cmodal{width:100%;max-width:340px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(11,27,51,.26);border:1px solid var(--line)}
+.cmodal h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--ink)}
+.cmodal p{margin:0 0 18px;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.cmodal-actions{display:flex;gap:10px}
+.cmodal-actions button{flex:1;min-height:44px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.cmodal-actions .cmodal-ok{background:var(--navy,#0b1b33);color:#fff;border-color:transparent}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--cream);
@@ -412,6 +420,18 @@ input,select,textarea{font:inherit;color:inherit}
   <button class="fab" id="addBtn" aria-label="새 할 일 추가">
     <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
   </button>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="cmodal-backdrop" id="cmodalBackdrop" hidden>
+  <div class="cmodal" role="alertdialog" aria-modal="true" aria-labelledby="cmodalTitle">
+    <h3 id="cmodalTitle">확인</h3>
+    <p id="cmodalMsg"></p>
+    <div class="cmodal-actions">
+      <button type="button" id="cmodalCancel">취소</button>
+      <button type="button" class="cmodal-ok" id="cmodalOk">확인</button>
+    </div>
+  </div>
 </div>
 
 <!-- ============ SHEET ============ -->
@@ -1036,17 +1056,23 @@ function bindEvents() {
     if (e.target.closest(".check")) {
       const isDone = card.dataset.done === "1";
       const t = state.tasks.find(x => x.id === id);
-      const msg = isDone
-        ? "완료를 취소하고 미완료로 되돌릴까요?\n\n· " + (t ? t.title : "")
-        : "이 작업을 완료 처리할까요?\n\n· " + (t ? t.title : "");
-      if (!confirm(msg)) return;
-      mutate("toggle", { id, done: !isDone }, (isDone ? "완료 취소 · " : "완료 · ") + (t ? t.title.slice(0, 34) : id));
+      const titleText = t ? t.title : "";
+      $("cmodalTitle").textContent = isDone ? "완료 취소할까요?" : "완료 처리할까요?";
+      $("cmodalMsg").textContent = titleText;
+      $("cmodalOk").textContent = isDone ? "되돌리기" : "완료";
+      $("cmodalBackdrop").hidden = false;
+      window._pendingConfirm = () => {
+        mutate("toggle", { id, done: !isDone }, (isDone ? "완료 취소 · " : "완료 · ") + titleText.slice(0, 34));
+      };
       return;
     }
     openSheet(id);
   });
 
   // 추가
+  $("cmodalCancel").addEventListener("click", () => { $("cmodalBackdrop").hidden = true; window._pendingConfirm = null; });
+  $("cmodalBackdrop").addEventListener("click", (e) => { if (e.target === $("cmodalBackdrop")) { $("cmodalBackdrop").hidden = true; window._pendingConfirm = null; } });
+  $("cmodalOk").addEventListener("click", () => { $("cmodalBackdrop").hidden = true; const fn = window._pendingConfirm; window._pendingConfirm = null; if (fn) fn(); });
   $("addBtn").addEventListener("click", () => openSheet(null));
 
   // 시트
