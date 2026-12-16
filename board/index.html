@@ -378,6 +378,7 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="open" aria-selected="false">미완료<span class="n" id="tabOpenN"></span></button>
       <button class="tab" role="tab" data-tab="today" aria-selected="false">오늘<span class="n" id="tabTodayN"></span></button>
       <button class="tab" role="tab" data-tab="repeat" aria-selected="false">주기<span class="n" id="tabRepeatN"></span></button>
+      <button class="tab" role="tab" data-tab="done" aria-selected="false">완료<span class="n" id="tabDoneN"></span></button>
     </nav>
   </header>
 
@@ -758,6 +759,7 @@ function visibleGroups() {
   if (state.tab === "open") arr = arr.filter(t => !t.done);
   if (state.tab === "today") arr = arr.filter(t => !t.done && (() => { const d = dueInfo(t.due); return d && d.diff <= 0; })());
   if (state.tab === "repeat") arr = arr.filter(t => isRepeat(t));
+  if (state.tab === "done") arr = arr.filter(t => !!t.done);
   return { undone: groupSorted(arr, false), done: groupSorted(arr, true) };
 }
 
@@ -797,6 +799,7 @@ function render() {
   const openN = state.tasks.filter(t => !t.done).length;
   const todayN = state.tasks.filter(t => !t.done && (() => { const d = dueInfo(t.due); return d && d.diff <= 0; })()).length;
   const repN = state.tasks.filter(t => !t.done && isRepeat(t)).length;
+  const doneN = state.tasks.filter(t => !!t.done).length;
 
   setNum($("statOpen"), openN);
   setNum($("statToday"), todayN);
@@ -804,6 +807,7 @@ function render() {
   $("tabOpenN").textContent = openN ? openN : "";
   $("tabTodayN").textContent = todayN ? todayN : "";
   $("tabRepeatN").textContent = repN ? repN : "";
+  $("tabDoneN").textContent = doneN ? doneN : "";
 
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
 
