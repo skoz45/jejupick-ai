@@ -456,8 +456,9 @@ section[id],main[id]{scroll-margin-top:88px}
 .apply-card::before{content:"";position:absolute;right:-90px;top:-120px;width:420px;height:420px;border-radius:50%;
   border:1px solid rgba(255,255,255,.06);box-shadow:0 0 0 60px rgba(255,255,255,.018),0 0 0 120px rgba(255,255,255,.012)}
 .apply-grid{position:relative;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:44px;align-items:start}
-.apply-grid > div:first-child{position:sticky;top:104px}
-@media (max-width:1080px){.apply-grid > div:first-child{position:static}}
+.apply-left{display:flex;flex-direction:column;height:100%}
+.apply-left-inner{position:sticky;top:104px}
+@media (max-width:1080px){.apply-left-inner{position:static}}
 .apply-card .eyebrow{color:#FFB27D}
 .apply-card .eyebrow::before{background:#FF8A3D}
 .apply-card h2{font-size:clamp(26px,2.7vw,36px);font-weight:800;letter-spacing:-.042em;line-height:1.28;margin-top:16px;color:#fff}
@@ -470,6 +471,9 @@ section[id],main[id]{scroll-margin-top:88px}
 .step span{display:block;font-size:12.5px;color:#A99C93;margin-top:3px;font-weight:500;line-height:1.6}
 .apply-note{margin-top:26px;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#988C84;font-weight:600;line-height:1.6}
 .apply-note svg{flex:0 0 auto;margin-top:2px;color:#FFB37F}
+.apply-facts{margin-top:auto;padding-top:34px;border-top:1px solid rgba(255,255,255,.10);display:grid;gap:11px}
+.apply-facts .f{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:#CFC3BA;letter-spacing:-.015em}
+.apply-facts .f svg{flex:0 0 auto;color:#FF9B57}
 
 .form-card{background:#fff;border-radius:26px;padding:26px 26px 24px;box-shadow:0 30px 60px -40px rgba(0,0,0,.8);color:var(--ink)}
 .form-card .fc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
@@ -1097,7 +1101,8 @@ section[id],main[id]{scroll-margin-top:88px}
   <div class="wrap">
     <div class="apply-card">
       <div class="apply-grid">
-        <div>
+        <div class="apply-left">
+          <div class="apply-left-inner">
           <span class="eyebrow">사장님 접수</span>
           <h2>사진 한 장과 몇 번의 선택이면,<br>이번 주 콘텐츠가 나옵니다.</h2>
           <p class="lead">촬영 방문도, 편집 프로그램도 필요 없습니다. 아래에 매장 이름만 적고 3초 체크를 눌러 주세요.</p>
@@ -1110,6 +1115,12 @@ section[id],main[id]{scroll-margin-top:88px}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.5 17.4A1.9 1.9 0 0 0 4.2 20h15.6a1.9 1.9 0 0 0 1.7-2.6L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/></svg>
             사진 없이 매장 이름만 먼저 보내셔도 됩니다. 상담하면서 하나씩 채워 드립니다.
           </p>
+          </div>
+          <div class="apply-facts">
+            <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>첫 편은 무료로 만들어 드립니다</div>
+            <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>약정 0개월 · 위약금 0원</div>
+            <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>선착순 10곳 · 4개국어 QR 메뉴판 무료</div>
+          </div>
         </div>
 
         <form class="form-card" id="applyForm" novalidate>
@@ -1624,10 +1635,17 @@ const APPS_SCRIPT_URL = "";
     return lines.join("\n");
   }
 
+  function autoSizeSummary() {
+    if (!summary) return;
+    summary.style.height = "auto";
+    summary.style.height = Math.min(360, Math.max(164, summary.scrollHeight + 10)) + "px";
+  }
+
   function showResult(title, body, isOk) {
     resultTitle.textContent = title;
     resultBody.innerHTML = body;
     result.classList.add("is-on");
+    autoSizeSummary();
     copyState.classList.remove("on");
     var svg = result.querySelector(".rt svg");
     if (svg) svg.setAttribute("stroke", isOk ? "#1E9E62" : "currentColor");
