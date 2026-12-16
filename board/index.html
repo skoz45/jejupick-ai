@@ -294,6 +294,94 @@ input,select,textarea{font:inherit;color:inherit}
 .btn.sm{min-height:46px;font-size:14.5px}
 .hint{font-size:11.5px;color:var(--faint);margin-top:-6px;margin-bottom:12px;line-height:1.5}
 
+/* ---------- clients (업체) ---------- */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-title{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:3px}
+.btn.sm-plus{width:auto;min-height:42px;padding:0 14px;font-size:13px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:var(--shadow-s);flex:none}
+.client-list{display:flex;flex-direction:column;gap:9px}
+.client-card{width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px 13px;box-shadow:var(--shadow-s);transition:.15s;display:block}
+.client-card:active{border-color:rgba(11,27,51,.22);transform:scale(.995)}
+.cc-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.cc-name{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.badge{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.badge.active{background:var(--emerald-soft);color:var(--emerald)}
+.badge.paused{background:#EEF1F5;color:var(--muted)}
+.cc-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.pill.plan{background:#FBEEDB;color:#8A5A12}
+.pill.sched{background:#E6F0FB;color:#1D5A9E}
+.pill.since{background:var(--cream2);color:var(--ink2)}
+.pill.closed{background:#FDECE5;color:var(--red)}
+.cc-hint{margin-top:10px;padding-top:8px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.cv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cv-name{font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.cv-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cv-grid{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:4px 14px;margin:0 0 12px}
+.cv-row{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
+.cv-row:last-child{border-bottom:0}
+.cv-row dt{font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.02em;padding-top:2px}
+.cv-row dd{color:var(--ink);font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+.cv-row dd.empty{color:var(--faint);font-weight:500}
+.cv-notes{background:#FDF3E3;border:1px solid #F2DFC2;border-radius:var(--r-m);padding:12px 14px;margin-bottom:4px}
+.cv-notes .k{font-size:11px;font-weight:800;color:#8A5A12;letter-spacing:.03em;margin-bottom:4px}
+.cv-notes p{font-size:13.5px;line-height:1.6;color:#5B4115;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.cv-notes p.empty{color:#A8895B}
+.day-picker{display:flex;gap:5px}
+.day-chip{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--white);font-size:13px;font-weight:800;color:var(--muted);padding:0}
+.day-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.day-picker.closed .day-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.f-hint{font-weight:600;color:var(--faint);letter-spacing:0;text-transform:none;font-size:10.5px;margin-left:3px}
+
+/* ---------- calendar (탁상용) ---------- */
+.cal-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 12px 12px;box-shadow:var(--shadow-s)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px}
+.cal-title{font-size:18px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-align:center;flex:1}
+.cal-nav{min-height:42px;padding:0 10px;border-radius:11px;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--cream2);white-space:nowrap;flex:none}
+.cal-nav:active{background:#EDE2D4}
+.cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-weekdays span{text-align:center;font-size:11px;font-weight:800;color:var(--muted);padding:2px 0 7px;letter-spacing:0}
+.cal-weekdays .sun{color:#D23B2B}
+.cal-weekdays .sat{color:#2463C4}
+.cal-grid{gap:4px}
+.cal-cell{min-height:46px;aspect-ratio:1/1;border-radius:10px;border:1px solid var(--line2);background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 2px 2px;gap:3px;transition:.12s;position:relative}
+.cal-cell:active{background:var(--cream2)}
+.cal-cell.blank{border-color:transparent;background:transparent;pointer-events:none}
+.cal-num{font-size:13px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.cal-cell.sun .cal-num,.cal-cell.hol .cal-num{color:#D23B2B}
+.cal-cell.sat .cal-num{color:#2463C4}
+.cal-cell.hol{background:#FFF3F0}
+.cal-cell.today{border:2px solid var(--orange);box-shadow:0 0 0 3px rgba(255,122,47,.14);background:#fff;padding-top:4px}
+.cal-cell.selected{background:var(--ink);border-color:var(--ink);box-shadow:none}
+.cal-cell.selected .cal-num{color:#fff}
+.cal-cell.selected.sun .cal-num,.cal-cell.selected.hol .cal-num{color:#FFB4A8}
+.cal-cell.selected.sat .cal-num{color:#9CC4FF}
+.cal-badge{min-width:20px;height:19px;padding:0 5px;border-radius:999px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-variant-numeric:tabular-nums}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;padding:0 2px;font-size:11px;color:var(--faint)}
+.cal-legend .lg{display:inline-flex;align-items:center;gap:4px}
+.cal-legend .lg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.cal-day-panel{margin-top:12px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px;box-shadow:var(--shadow-s);min-height:96px}
+.cdp-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:800;letter-spacing:-.02em}
+.cdp-head .cdp-tag{font-size:10.5px;font-weight:800;background:var(--orange-soft);color:var(--orange-deep);border-radius:999px;padding:1px 7px}
+.cdp-head .cdp-hol{font-size:10.5px;font-weight:800;background:#FDECE5;color:var(--red);border-radius:999px;padding:1px 7px}
+.cdp-list{list-style:none;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.cdp-item{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left;background:var(--cream);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;min-height:46px}
+.cdp-item:active{background:var(--cream2)}
+.cdp-item .nm{font-size:14px;font-weight:800;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.cdp-item .nm::before{content:"· ";color:var(--orange);font-weight:800}
+.cdp-item .go{font-size:11.5px;color:var(--faint);flex:none}
+.cdp-empty{font-size:13px;color:var(--faint);margin-top:10px;line-height:1.55}
+.cdp-excl{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+@media (max-width:759px){
+  .tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0 10px 9px;overflow:visible}
+  .tab{padding:0 1px;font-size:11.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+  .tab .n{font-size:9.5px;margin-left:2px}
+}
+@media (max-width:359px){
+  .tab{font-size:11px}
+  .tab .n{font-size:9px;margin-left:1px}
+}
+
 /* desktop */
 @media (min-width:760px){
   .wrap{padding:26px 24px 80px}
@@ -304,6 +392,10 @@ input,select,textarea{font:inherit;color:inherit}
   .stat .v{font-size:30px}
   .list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   .group-title{grid-column:1/-1}
+  .client-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .cal-card,.cal-day-panel{max-width:640px;margin-left:auto;margin-right:auto}
+  .cal-cell{min-height:64px}
+  .cal-num{font-size:14px}
   .task{padding:12px 8px 12px 6px}
   .t-title{font-size:15px}
   .fab{right:28px;bottom:28px;width:62px;height:62px;border-radius:20px}
@@ -336,7 +428,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="../assets/apple-touch-icon.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v5</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v6</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -376,7 +468,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="../assets/apple-touch-icon.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v5</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v6</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -394,17 +486,19 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="today" aria-selected="false">오늘<span class="n" id="tabTodayN"></span></button>
       <button class="tab" role="tab" data-tab="repeat" aria-selected="false">주기<span class="n" id="tabRepeatN"></span></button>
       <button class="tab" role="tab" data-tab="done" aria-selected="false">완료<span class="n" id="tabDoneN"></span></button>
+      <button class="tab" role="tab" data-tab="clients" aria-selected="false">업체<span class="n" id="tabClientsN"></span></button>
+      <button class="tab" role="tab" data-tab="calendar" aria-selected="false">달력</button>
     </nav>
   </header>
 
   <div class="wrap">
-    <section class="stats" aria-label="요약">
+    <section class="stats" id="statsPanel" aria-label="요약">
       <div class="stat s-open"><div class="k">미완료</div><div class="v" id="statOpen">–<small>건</small></div></div>
       <div class="stat s-today"><div class="k">오늘 할 일</div><div class="v" id="statToday">–<small>건</small></div></div>
       <div class="stat s-repeat"><div class="k">주기 작업</div><div class="v" id="statRepeat">–<small>건</small></div></div>
     </section>
 
-    <section class="filters">
+    <section class="filters" id="filtersPanel">
       <span class="count" id="countLine"></span>
       <span class="sel-wrap">
         <select class="sel" id="storeSel" aria-label="매장별 보기"><option value="">매장 전체</option></select>
@@ -419,6 +513,39 @@ input,select,textarea{font:inherit;color:inherit}
       <span>샘플 미리보기입니다. 실제 목록은 토큰을 연결하면 열립니다.</span>
       <button type="button" id="demoConnect">토큰 연결</button>
     </div>
+
+    <!-- 업체 탭 -->
+    <section id="clientsPanel" hidden aria-label="업체 리스트">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">업체 리스트</h2>
+          <p class="sec-sub" id="clientsSummary"></p>
+        </div>
+        <button class="btn sm-plus" id="addClientBtn" type="button">＋ 업체 추가</button>
+      </div>
+      <div class="client-list" id="clientList"></div>
+    </section>
+
+    <!-- 달력 탭 -->
+    <section id="calendarPanel" hidden aria-label="탁상용 작업 달력">
+      <div class="cal-card">
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" type="button" aria-label="이전 달">‹ 이전달</button>
+          <h2 class="cal-title" id="calTitle">2026년 12월</h2>
+          <button class="cal-nav" id="calNext" type="button" aria-label="다음 달">다음달 ›</button>
+        </div>
+        <div class="cal-weekdays" aria-hidden="true">
+          <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend">
+          <span class="lg"><i style="background:#D23B2B"></i>일·공휴일 휴무</span>
+          <span class="lg"><i style="background:#2463C4"></i>토요일</span>
+          <span class="lg"><i style="background:#FF7A2F"></i>작업 업체 수</span>
+        </div>
+      </div>
+      <div class="cal-day-panel" id="calDayPanel" aria-live="polite"></div>
+    </section>
 
     <section class="list" id="list" aria-live="polite"></section>
     <footer class="foot" id="foot"></footer>
@@ -497,6 +624,89 @@ input,select,textarea{font:inherit;color:inherit}
   </div>
 </div>
 
+<!-- ============ CLIENT DETAIL / EDIT SHEET ============ -->
+<div class="sheet-backdrop" id="clientBackdrop" hidden></div>
+<div class="sheet" id="clientSheet" role="dialog" aria-modal="true" aria-labelledby="clientSheetTitle" hidden>
+  <div class="grip"></div>
+  <h2 id="clientSheetTitle">업체 상세</h2>
+
+  <div id="clientView">
+    <div class="cv-head">
+      <div style="min-width:0">
+        <div class="cv-name" id="cvName"></div>
+        <div class="cv-badges" id="cvBadges"></div>
+      </div>
+    </div>
+    <dl class="cv-grid" id="cvGrid"></dl>
+    <div class="cv-notes">
+      <div class="k">사장님 특이사항</div>
+      <p id="cvNotes"></p>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary sm" id="clientEditBtn" type="button">수정</button>
+      <div class="row">
+        <button class="btn ghost sm" id="clientCloseBtn" type="button">닫기</button>
+        <button class="btn danger sm" id="clientDeleteBtn" type="button">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="clientForm" hidden>
+    <div class="f-row">
+      <label class="f-label" for="cfName">상호</label>
+      <input class="f-input" id="cfName" placeholder="예) 종달돌담피자" maxlength="60" enterkeyhint="done">
+    </div>
+    <div class="f-row f-2">
+      <div>
+        <label class="f-label" for="cfPlan">플랜</label>
+        <input class="f-input" id="cfPlan" list="planList" placeholder="예) 스탠다드" maxlength="40">
+        <datalist id="planList">
+          <option value="스타터"></option><option value="스탠다드"></option><option value="체험"></option>
+          <option value="본업(주 1회)"></option><option value="스탠다드/체험"></option>
+        </datalist>
+      </div>
+      <div>
+        <label class="f-label" for="cfStatus">상태</label>
+        <select class="f-select" id="cfStatus">
+          <option value="활성">활성</option>
+          <option value="일시정지">일시정지</option>
+        </select>
+      </div>
+    </div>
+    <div class="f-row">
+      <label class="f-label" for="cfPhone">전화번호</label>
+      <input class="f-input" id="cfPhone" type="tel" inputmode="tel" placeholder="0507-0000-0000" maxlength="60">
+    </div>
+    <div class="f-row">
+      <label class="f-label" for="cfAddress">주소</label>
+      <input class="f-input" id="cfAddress" placeholder="제주시 성산읍 …" maxlength="140">
+    </div>
+    <div class="f-row">
+      <label class="f-label" for="cfStart">구독 시작일</label>
+      <input class="f-input" id="cfStart" type="date">
+    </div>
+    <div class="f-row">
+      <label class="f-label">작업 요일<span class="f-hint">매주 반복</span></label>
+      <div class="day-picker" id="cfScheduleDays" role="group" aria-label="작업 요일"></div>
+    </div>
+    <div class="f-row">
+      <label class="f-label">매장 휴무일<span class="f-hint">그 요일은 달력에서 제외</span></label>
+      <div class="day-picker closed" id="cfClosedDays" role="group" aria-label="매장 휴무일"></div>
+    </div>
+    <div class="f-row">
+      <label class="f-label" for="cfNotes">사장님 특이사항 (메모)</label>
+      <textarea class="f-area" id="cfNotes" placeholder="예) 네이버 예약 불가 · 전화 문의만 · 수요일 휴무" maxlength="400"></textarea>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary sm" id="clientSaveBtn" type="button">저장</button>
+      <div class="row">
+        <button class="btn ghost sm" id="clientCancelBtn" type="button">취소</button>
+        <button class="btn danger sm" id="clientFormDeleteBtn" type="button" hidden>삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -510,14 +720,44 @@ const CFG = {
   api: "https://api.github.com",
   owner: "skoz45",
   repo: "jejupick-maker",
-  path: "board/tasks.json",
   branch: "main",
+  tasksPath: "board/tasks.json",
+  clientsPath: "board/clients.json",
   tokenKey: "jpboard.token.v1"
 };
 const CATS   = ["긴급", "매장정비", "콘텐츠", "영업·CS", "개발·자동화", "재무·기타"];
 const OWNERS = ["은규", "수수", "또리", "함께"];
 const STORES = ["꽃길만 걷차", "종달돌담피자", "형님짬뽕", "아구듬뿍&알곤마니", "제주픽 AI", "개인/재무"];
-const APP_VERSION = "v5";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const DAY_NAMES = ["일", "월", "화", "수", "목", "금", "토"]; // schedule_days·closed_days 번호: 0=일 … 6=토
+/* 한국 공휴일 (2026~2027). 일요일은 따로 빨간 날 처리하므로 여기엔 넣지 않는다. */
+const HOLIDAYS = {
+  // 2026
+  "2026-01-01": "신정",
+  "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",
+  "2026-03-01": "삼일절", "2026-03-02": "삼일절 대체공휴일",
+  "2026-05-05": "어린이날",
+  "2026-05-24": "부처님오신날", "2026-05-25": "부처님오신날 대체공휴일",
+  "2026-06-03": "전국동시지방선거",
+  "2026-06-06": "현충일",
+  "2026-08-15": "광복절", "2026-08-17": "광복절 대체공휴일",
+  "2026-09-24": "추석 연휴", "2026-09-25": "추석", "2026-09-26": "추석 연휴",
+  "2026-10-03": "개천절", "2026-10-05": "개천절 대체공휴일",
+  "2026-10-09": "한글날",
+  "2026-12-25": "성탄절",
+  // 2027
+  "2027-01-01": "신정",
+  "2027-02-05": "설날 연휴", "2027-02-06": "설날", "2027-02-07": "설날 연휴", "2027-02-08": "설날 대체공휴일",
+  "2027-03-01": "삼일절",
+  "2027-05-05": "어린이날",
+  "2027-05-13": "부처님오신날",
+  "2027-06-06": "현충일",
+  "2027-08-15": "광복절", "2027-08-16": "광복절 대체공휴일",
+  "2027-09-14": "추석 연휴", "2027-09-15": "추석", "2027-09-16": "추석 연휴",
+  "2027-10-03": "개천절", "2027-10-04": "개천절 대체공휴일",
+  "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
+  "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
+};
+const APP_VERSION = "v6";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -527,6 +767,18 @@ const state = {
   sha: null,
   remoteUpdatedAt: null,
   remoteUpdatedBy: null,
+  clients: [],
+  clientSha: null,
+  clientUpdatedAt: null,
+  clientUpdatedBy: null,
+  clientSheetOpen: false,
+  editingClientId: null,
+  clientFormMode: false,
+  cfSchedule: new Set(),
+  cfClosed: new Set(),
+  calYear: 0,
+  calMonth: 0,
+  selectedDate: null,
   viewUndone: [],
   viewDone: [],
   tab: "all",
@@ -626,31 +878,36 @@ function mapError(status, what) {
   if (status === 409 || status === 422) return new AppError("conflict", "다른 곳에서 먼저 수정됐어요.");
   return new AppError("http", what + " 실패 (" + status + ")");
 }
-async function ghGet() {
-  const url = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + CFG.path + "?ref=" + encodeURIComponent(CFG.branch);
+async function ghGet(path) {
+  const url = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + path + "?ref=" + encodeURIComponent(CFG.branch);
   let r;
   try { r = await fetch(url, { headers: apiHeaders(), cache: "no-store" }); }
   catch (e) { throw new AppError("net", "네트워크에 연결하지 못했어요. 인터넷을 확인해 주세요."); }
   if (!r.ok) throw mapError(r.status, "불러오기");
   const j = await r.json();
   if (!j || j.type !== "file" || typeof j.content !== "string" || j.encoding !== "base64") {
-    throw new AppError("format", "board/tasks.json 형식이 아니에요.");
+    throw new AppError("format", path + " 형식이 아니에요.");
   }
   let data;
   try { data = JSON.parse(b64d(j.content)); }
-  catch (e) { throw new AppError("json", "tasks.json 을 해석하지 못했어요(JSON 문법 확인)."); }
-  if (!data || !Array.isArray(data.tasks)) throw new AppError("json", "tasks 배열이 없어요.");
-  normalizeInPlace(data.tasks);
+  catch (e) { throw new AppError("json", path.split("/").pop() + " 을 해석하지 못했어요(JSON 문법 확인)."); }
+  if (path === CFG.tasksPath) {
+    if (!data || !Array.isArray(data.tasks)) throw new AppError("json", "tasks 배열이 없어요.");
+    normalizeInPlace(data.tasks);
+  } else if (path === CFG.clientsPath) {
+    if (!data || !Array.isArray(data.clients)) throw new AppError("json", "clients 배열이 없어요.");
+    normalizeClientsInPlace(data.clients);
+  }
   return { data, sha: j.sha };
 }
-async function ghPut(data, message) {
-  const url = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + CFG.path;
+async function ghPut(path, data, sha, message) {
+  const url = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + path;
   const body = {
     message,
     content: b64e(JSON.stringify(data, null, 2) + "\n"),
     branch: CFG.branch
   };
-  if (state.sha) body.sha = state.sha;
+  if (sha) body.sha = sha;
   let r;
   try {
     r = await fetch(url, {
@@ -661,7 +918,7 @@ async function ghPut(data, message) {
   } catch (e) { throw new AppError("net", "저장하지 못했어요. 인터넷을 확인해 주세요."); }
   if (!r.ok) throw mapError(r.status, "저장");
   const j = await r.json().catch(() => null);
-  if (j && j.content && j.content.sha) state.sha = j.content.sha;
+  return j && j.content && j.content.sha ? j.content.sha : null;
 }
 
 /* ---------------- ordering helpers ---------------- */
@@ -731,6 +988,37 @@ function opDelete(data, p) {
 }
 const OPS = { toggle: opToggle, move: opMove, add: opAdd, update: opUpdate, delete: opDelete };
 
+/* ---------------- 업체(clients) 데이터 조작 ---------------- */
+function normalizeClientsInPlace(clients) {
+  clients.forEach((c, i) => {
+    if (!c || typeof c !== "object") return;
+    if (!c.id) c.id = "c_" + Date.now().toString(36) + "_" + i;
+    if (typeof c.name !== "string") c.name = String(c.name == null ? "" : c.name);
+    if (!Array.isArray(c.schedule_days)) c.schedule_days = [];
+    if (!Array.isArray(c.closed_days)) c.closed_days = [];
+    if (!c.status) c.status = "활성";
+    if (typeof c.notes !== "string") c.notes = String(c.notes == null ? "" : c.notes);
+  });
+  return clients;
+}
+function opClientAdd(data, p) {
+  data.clients.push(p.client);
+  return true;
+}
+function opClientUpdate(data, p) {
+  const c = data.clients.find(x => x.id === p.id);
+  if (!c) return false;
+  Object.assign(c, p.patch, { updated_at: nowISO() });
+  return true;
+}
+function opClientDelete(data, p) {
+  const i = data.clients.findIndex(x => x.id === p.id);
+  if (i < 0) return false;
+  data.clients.splice(i, 1);
+  return true;
+}
+const CLIENT_OPS = { add: opClientAdd, update: opClientUpdate, delete: opClientDelete };
+
 /* ---------------- 저장 큐 ---------------- */
 let chain = Promise.resolve();
 /** 결과: { ok:true } | { ok:false, demo:true } | { ok:false, error:"..." } */
@@ -750,13 +1038,13 @@ function mutate(kind, payload, label) {
     state.saving++; syncLine();
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
-        const remote = await ghGet();
+        const remote = await ghGet(CFG.tasksPath);
         if (!OPS[kind](remote.data, payload)) { await refresh({ silent: true }); return { ok: true }; }
         remote.data.updated_at = nowISO();
         remote.data.updated_by = "보드";
-        state.sha = remote.sha;
         try {
-          await ghPut(remote.data, "board: " + (label || kind));
+          const newSha = await ghPut(CFG.tasksPath, remote.data, remote.sha, "board: " + (label || kind));
+          if (newSha) state.sha = newSha;
         } catch (e) {
           if (e.code === "conflict" && attempt < 2) {
             await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
@@ -778,6 +1066,58 @@ function mutate(kind, payload, label) {
   });
   return chain;
 }
+
+/* ---------------- 업체 장부 저장 큐 (tasks.json 과 같은 방식) ---------------- */
+let clientChain = Promise.resolve();
+function mutateClient(kind, payload, label) {
+  if (state.mode !== "ready") {
+    toast("샘플 미리보기입니다. 토큰을 연결하면 저장됩니다.");
+    return Promise.resolve({ ok: false, demo: true });
+  }
+  // 1) 낙관적 로컬 반영
+  const local = { clients: JSON.parse(JSON.stringify(state.clients)) };
+  if (CLIENT_OPS[kind](local, payload)) {
+    state.clients = normalizeClientsInPlace(local.clients);
+    render();
+  }
+  // 2) 원격 반영(최신본 위에 같은 조작을 다시 적용 → 동시 수정 안전)
+  clientChain = clientChain.then(async () => {
+    state.saving++; syncLine();
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let remote;
+        try { remote = await ghGet(CFG.clientsPath); }
+        catch (e) {
+          if (e.code === "notfound") {
+            remote = { data: { version: 1, title: "제주픽 AI 업체 구독 장부", updated_at: nowISO(), updated_by: "보드", clients: [] }, sha: null };
+          } else throw e;
+        }
+        if (!CLIENT_OPS[kind](remote.data, payload)) { await refresh({ silent: true }); return { ok: true }; }
+        remote.data.updated_at = nowISO();
+        remote.data.updated_by = "보드";
+        try {
+          const newSha = await ghPut(CFG.clientsPath, remote.data, remote.sha, "board: " + (label || kind));
+          if (newSha) state.clientSha = newSha;
+        } catch (e) {
+          if (e.code === "conflict" && attempt < 2) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+            continue;
+          }
+          throw e;
+        }
+        await refresh({ silent: true });
+        return { ok: true };
+      }
+      throw new AppError("conflict", "동시에 수정돼 저장하지 못했어요. 다시 시도해 주세요.");
+    } catch (e) {
+      await refresh({ silent: true }).catch(() => {});
+      return { ok: false, error: e.message || "저장에 실패했어요." };
+    } finally {
+      state.saving--; syncLine();
+    }
+  });
+  return clientChain;
+}
 /** 저장 결과를 사용자에게 알린다. 실패는 반드시 알리고, 성공은 알릴 말이 있을 때만. */
 function reportSave(res, okMsg, failMsg) {
   if (!res || res.demo) return;
@@ -786,26 +1126,38 @@ function reportSave(res, okMsg, failMsg) {
 }
 
 /* ---------------- refresh / poll ---------------- */
+async function loadClientsSafe() {
+  try { return await ghGet(CFG.clientsPath); }
+  catch (e) { if (e && e.code === "notfound") return { data: null, sha: null }; throw e; }
+}
+function applyRemoteData(tRes, cRes) {
+  state.tasks = tRes.data.tasks;
+  state.sha = tRes.sha;
+  state.remoteUpdatedAt = tRes.data.updated_at || null;
+  state.remoteUpdatedBy = tRes.data.updated_by || null;
+  if (cRes) {
+    state.clients = cRes.data ? cRes.data.clients : [];
+    state.clientSha = cRes.sha;
+    state.clientUpdatedAt = cRes.data ? cRes.data.updated_at || null : null;
+    state.clientUpdatedBy = cRes.data ? cRes.data.updated_by || null : null;
+  }
+}
 async function refresh(opts) {
   const o = opts || {};
-  const remote = await ghGet();
-  state.tasks = remote.data.tasks;
-  state.sha = remote.sha;
-  state.remoteUpdatedAt = remote.data.updated_at || null;
-  state.remoteUpdatedBy = remote.data.updated_by || null;
+  const [tRes, cRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe()]);
+  applyRemoteData(tRes, cRes);
   state.lastSync = Date.now();
   render();
 }
 async function poll() {
-  if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen) return;
+  if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen || state.clientSheetOpen) return;
   if (document.visibilityState !== "visible") return;
   try {
-    const remote = await ghGet();
-    if (remote.sha !== state.sha) {
-      state.tasks = remote.data.tasks;
-      state.sha = remote.sha;
-      state.remoteUpdatedAt = remote.data.updated_at || null;
-      state.remoteUpdatedBy = remote.data.updated_by || null;
+    const [tRes, cRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe()]);
+    const taskChanged = tRes.sha !== state.sha;
+    const clientChanged = !!(cRes && cRes.sha !== state.clientSha);
+    if (taskChanged || clientChanged) {
+      applyRemoteData(tRes, cRes);
       state.lastSync = Date.now();
       render();
       toast("수수 쪽에서 목록이 업데이트됐어요");
@@ -877,7 +1229,6 @@ function taskHTML(t, idx, total, doneGroup) {
 }
 
 function render() {
-  const today = kstToday();
   const openN = state.tasks.filter(t => !t.done).length;
   const todayN = state.tasks.filter(t => !t.done && (() => { const d = dueInfo(t.due); return d && d.diff <= 0; })()).length;
   const repN = state.tasks.filter(t => !t.done && isRepeat(t)).length;
@@ -890,8 +1241,18 @@ function render() {
   $("tabTodayN").textContent = todayN ? todayN : "";
   $("tabRepeatN").textContent = repN ? repN : "";
   $("tabDoneN").textContent = doneN ? doneN : "";
+  $("tabClientsN").textContent = state.clients.length ? state.clients.length : "";
 
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
+
+  // 탭별 화면 전환: 할 일 탭 vs 업체·달력 탭
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar";
+  $("statsPanel").hidden = !showTasks;
+  $("filtersPanel").hidden = !showTasks;
+  $("list").hidden = !showTasks;
+  $("clientsPanel").hidden = state.tab !== "clients";
+  $("calendarPanel").hidden = state.tab !== "calendar";
+  $("addBtn").hidden = !showTasks;
 
   // 매장·담당 셀렉트 (데이터에 있는 값 유지)
   const stores = uniq(STORES.concat(state.tasks.map(t => t.store).filter(Boolean)));
@@ -900,6 +1261,25 @@ function render() {
   fillSelect($("ownerSel"), "담당 전체", owners, state.owner);
   $("resetBtn").hidden = !(state.store || state.owner || state.tab !== "all");
 
+  if (showTasks) renderTasks(); else $("countLine").innerHTML = "";
+  if (state.tab === "clients") renderClients();
+  if (state.tab === "calendar") renderCalendar();
+
+  // foot
+  if (state.mode === "demo") {
+    $("foot").innerHTML = "<b>샘플 미리보기</b> · 실제 데이터는 토큰 연결 후 표시됩니다.";
+  } else {
+    const parts = ["<b>skoz45/jejupick-maker</b> · board/tasks.json · board/clients.json"];
+    if (state.remoteUpdatedAt) parts.push("최근 수정 " + hhmm(Date.parse(state.remoteUpdatedAt)) + (state.remoteUpdatedBy ? " · " + esc(state.remoteUpdatedBy) : ""));
+    parts.push("항목 " + state.tasks.length + "개");
+    parts.push("업체 " + state.clients.length + "곳");
+    parts.push(APP_VERSION);
+    $("foot").innerHTML = parts.join(" · ");
+  }
+  syncLine();
+}
+
+function renderTasks() {
   const { undone, done } = visibleGroups();
   state.viewUndone = undone.map(t => t.id);
   state.viewDone = done.map(t => t.id);
@@ -919,18 +1299,273 @@ function render() {
     }
   }
   listEl.innerHTML = html;
+}
 
-  // foot
-  if (state.mode === "demo") {
-    $("foot").innerHTML = "<b>샘플 미리보기</b> · 실제 데이터는 토큰 연결 후 표시됩니다.";
-  } else {
-    const parts = ["<b>skoz45/jejupick-maker</b> · board/tasks.json"];
-    if (state.remoteUpdatedAt) parts.push("최근 수정 " + hhmm(Date.parse(state.remoteUpdatedAt)) + (state.remoteUpdatedBy ? " · " + esc(state.remoteUpdatedBy) : ""));
-    parts.push("항목 " + state.tasks.length + "개");
-    parts.push(APP_VERSION);
-    $("foot").innerHTML = parts.join(" · ");
+/* ---------------- 업체 (clients) ---------------- */
+function dayLabel(days) {
+  const u = uniq((Array.isArray(days) ? days : []).filter(d => Number.isInteger(d) && d >= 0 && d <= 6).slice().sort((a, b) => a - b));
+  if (!u.length) return "";
+  if (u.length === 7) return "매일";
+  const names = u.map(d => DAY_NAMES[d]).join("·");
+  return u.length === 1 ? "매주 " + names : names;
+}
+function closedLabel(days) {
+  const u = uniq((Array.isArray(days) ? days : []).filter(d => Number.isInteger(d) && d >= 0 && d <= 6).slice().sort((a, b) => a - b));
+  if (!u.length) return "";
+  return u.map(d => DAY_NAMES[d]).join("·") + " 휴무";
+}
+function clientPills(c) {
+  const out = [];
+  if (c.plan) out.push('<span class="pill plan">' + esc(c.plan) + "</span>");
+  const sched = dayLabel(c.schedule_days);
+  if (sched) out.push('<span class="pill sched">' + esc(sched) + "</span>");
+  const closed = closedLabel(c.closed_days);
+  if (closed) out.push('<span class="pill closed">' + esc(closed) + "</span>");
+  if (c.started_at) out.push('<span class="pill since">' + esc(String(c.started_at).slice(0, 10)) + " 시작</span>");
+  return out.join("");
+}
+function renderClients() {
+  const list = state.clients || [];
+  const activeN = list.filter(c => c.status === "활성").length;
+  $("clientsSummary").textContent = "전체 " + list.length + "곳 · 활성 " + activeN + "곳";
+  const el = $("clientList");
+  if (!list.length) {
+    el.innerHTML = '<div class="empty"><div class="big">등록된 업체가 없어요</div><p>＋ 업체 추가로 첫 업체를 등록해 보세요.</p></div>';
+    return;
   }
-  syncLine();
+  el.innerHTML = list.map(c => {
+    const isActive = c.status === "활성";
+    const hint = c.notes ? '<div class="cc-hint">' + esc(c.notes) + "</div>" : "";
+    return '<button type="button" class="client-card" data-client-id="' + esc(c.id) + '" aria-label="' + esc(c.name) + ' 상세 보기">' +
+      '<div class="cc-top"><span class="cc-name">' + esc(c.name) + '</span><span class="badge ' + (isActive ? "active" : "paused") + '">' + esc(c.status || "활성") + "</span></div>" +
+      '<div class="cc-meta">' + clientPills(c) + "</div>" + hint + "</button>";
+  }).join("");
+}
+
+/* ---------------- 업체 상세 · 추가 · 수정 시트 ---------------- */
+function showClientSheetShell() {
+  $("clientSheet").hidden = false;
+  $("clientBackdrop").hidden = false;
+  state.clientSheetOpen = true;
+}
+function openClientDetail(id) {
+  if (state.mode !== "ready" && state.mode !== "demo") return;
+  const c = state.clients.find(x => x.id === id);
+  if (!c) return;
+  closeConfirm();
+  state.editingClientId = c.id;
+  state.clientFormMode = false;
+  $("clientSheetTitle").textContent = "업체 상세";
+  $("cvName").textContent = c.name;
+  const isActive = c.status === "활성";
+  $("cvBadges").innerHTML = '<span class="badge ' + (isActive ? "active" : "paused") + '">' + esc(c.status || "활성") + "</span>" +
+    (c.plan ? '<span class="pill plan">' + esc(c.plan) + "</span>" : "");
+  const rows = [
+    ["전화번호", c.phone || ""],
+    ["주소", c.address || ""],
+    ["구독 시작일", c.started_at ? String(c.started_at).slice(0, 10) : ""],
+    ["작업 요일", dayLabel(c.schedule_days)],
+    ["매장 휴무일", closedLabel(c.closed_days)]
+  ];
+  $("cvGrid").innerHTML = rows.map(([k, v]) =>
+    '<div class="cv-row"><dt>' + esc(k) + "</dt><dd" + (v ? "" : ' class="empty"') + ">" + esc(v || "—") + "</dd></div>"
+  ).join("");
+  const notes = c.notes || "";
+  $("cvNotes").textContent = notes || "적어 둔 특이사항이 없어요.";
+  $("cvNotes").className = notes ? "" : "empty";
+  $("clientView").hidden = false;
+  $("clientForm").hidden = true;
+  showClientSheetShell();
+}
+function renderDayPickers() {
+  const build = (el, set) => {
+    el.innerHTML = DAY_NAMES.map((n, d) =>
+      '<button type="button" class="day-chip" data-day="' + d + '" aria-pressed="' + (set.has(d) ? "true" : "false") + '" aria-label="' + n + '요일">' + n + "</button>"
+    ).join("");
+  };
+  build($("cfScheduleDays"), state.cfSchedule);
+  build($("cfClosedDays"), state.cfClosed);
+}
+function openClientForm(c) {
+  if (state.mode !== "ready" && state.mode !== "demo") return;
+  closeConfirm();
+  state.editingClientId = c ? c.id : null;
+  state.clientFormMode = true;
+  $("clientSheetTitle").textContent = c ? "업체 수정" : "업체 추가";
+  $("cfName").value = c ? (c.name || "") : "";
+  $("cfPlan").value = c ? (c.plan || "") : "";
+  $("cfStatus").value = c && c.status === "일시정지" ? "일시정지" : "활성";
+  $("cfPhone").value = c ? (c.phone || "") : "";
+  $("cfAddress").value = c ? (c.address || "") : "";
+  $("cfStart").value = c && c.started_at ? String(c.started_at).slice(0, 10) : (c ? "" : kstToday());
+  state.cfSchedule = new Set(((c && c.schedule_days) || []).filter(d => Number.isInteger(d)));
+  state.cfClosed = new Set(((c && c.closed_days) || []).filter(d => Number.isInteger(d)));
+  renderDayPickers();
+  $("cfNotes").value = c ? (c.notes || "") : "";
+  $("clientFormDeleteBtn").hidden = !c;
+  $("clientView").hidden = true;
+  $("clientForm").hidden = false;
+  showClientSheetShell();
+  if (!c) setTimeout(() => { try { $("cfName").focus({ preventScroll: true }); } catch (e) {} }, 180);
+}
+function closeClientSheet() {
+  $("clientSheet").hidden = true;
+  $("clientBackdrop").hidden = true;
+  state.clientSheetOpen = false;
+  state.clientFormMode = false;
+  state.editingClientId = null;
+}
+function saveClient() {
+  const name = $("cfName").value.trim();
+  if (!name) { $("cfName").focus(); toast("상호를 적어 주세요."); return; }
+  const patch = {
+    name,
+    plan: $("cfPlan").value.trim(),
+    status: $("cfStatus").value === "일시정지" ? "일시정지" : "활성",
+    phone: $("cfPhone").value.trim(),
+    address: $("cfAddress").value.trim(),
+    started_at: $("cfStart").value || null,
+    schedule_days: Array.from(state.cfSchedule).sort((a, b) => a - b),
+    closed_days: Array.from(state.cfClosed).sort((a, b) => a - b),
+    notes: $("cfNotes").value.trim()
+  };
+  if (state.mode === "demo") { toast("샘플 미리보기입니다. 토큰을 연결하면 저장됩니다."); closeClientSheet(); return; }
+  if (state.editingClientId) {
+    const id = state.editingClientId;
+    closeClientSheet();
+    mutateClient("update", { id, patch }, "업체 수정 · " + name.slice(0, 30))
+      .then(r => reportSave(r, "업체 정보를 수정했어요", "수정하지 못했어요"));
+  } else {
+    const client = Object.assign({
+      id: "c_" + kstToday().replace(/-/g, "") + "_" + Math.random().toString(36).slice(2, 6),
+      created_at: nowISO(),
+      updated_at: nowISO()
+    }, patch);
+    closeClientSheet();
+    mutateClient("add", { client }, "업체 추가 · " + name.slice(0, 30))
+      .then(r => reportSave(r, "업체를 추가했어요", "추가하지 못했어요"));
+  }
+}
+function askDeleteClient() {
+  const id = state.editingClientId;
+  if (!id) return;
+  const c = state.clients.find(x => x.id === id);
+  const name = c ? c.name : "";
+  openConfirm({
+    title: "정말 삭제할까요?",
+    msg: (name ? name + "\n" : "") + "업체 장부에서 삭제하면 되돌릴 수 없습니다.",
+    okText: "삭제",
+    danger: true,
+    onOk: () => deleteClient(id, name)
+  });
+}
+async function deleteClient(id, name) {
+  if (state.busyIds.has(id)) { toast("처리 중이에요. 잠시만 기다려 주세요."); return; }
+  state.busyIds.add(id);
+  closeClientSheet();
+  try {
+    const r = await mutateClient("delete", { id }, "업체 삭제 · " + String(name || id).slice(0, 30));
+    reportSave(r, "업체를 삭제했어요", "업체를 삭제하지 못했어요(목록을 되돌렸습니다)");
+  } finally {
+    state.busyIds.delete(id);
+  }
+}
+
+/* ---------------- 탁상용 작업 달력 ---------------- */
+function pad2(n) { return String(n).padStart(2, "0"); }
+function dateStr(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
+function dowOf(ds) { return new Date(ds + "T00:00:00Z").getUTCDay(); }
+function scheduleForDate(ds) {
+  const w = dowOf(ds);
+  const out = { list: [], excluded: [], closedAll: w === 0 || !!HOLIDAYS[ds], holiday: HOLIDAYS[ds] || "", dow: w };
+  if (out.closedAll) return out;
+  (state.clients || []).forEach(c => {
+    if (c.status !== "활성") return;
+    const days = Array.isArray(c.schedule_days) ? c.schedule_days : [];
+    if (!days.includes(w)) return;
+    const off = Array.isArray(c.closed_days) && c.closed_days.includes(w);
+    if (off) out.excluded.push(c); else out.list.push(c);
+  });
+  return out;
+}
+function calShift(delta) {
+  let y = state.calYear, m = state.calMonth + delta;
+  if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+  state.calYear = y; state.calMonth = m;
+  const today = kstToday();
+  state.selectedDate = (today.slice(0, 7) === y + "-" + pad2(m)) ? today : null;
+  renderCalendar();
+}
+function renderCalendar() {
+  const today = kstToday();
+  if (!state.calYear) {
+    state.calYear = +today.slice(0, 4); state.calMonth = +today.slice(5, 7);
+    if (!state.selectedDate) state.selectedDate = today;
+  }
+  $("calTitle").textContent = state.calYear + "년 " + state.calMonth + "월";
+  const startDow = new Date(Date.UTC(state.calYear, state.calMonth - 1, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(state.calYear, state.calMonth, 0)).getUTCDate();
+  let html = "";
+  for (let i = 0; i < startDow; i++) html += '<div class="cal-cell blank" aria-hidden="true"></div>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = dateStr(state.calYear, state.calMonth, d);
+    const w = dowOf(ds);
+    const hol = HOLIDAYS[ds] || "";
+    const info = scheduleForDate(ds);
+    const cls = ["cal-cell"];
+    if (w === 0) cls.push("sun");
+    if (w === 6) cls.push("sat");
+    if (hol) cls.push("hol");
+    if (ds === today) cls.push("today");
+    if (ds === state.selectedDate) cls.push("selected");
+    const n = info.list.length;
+    const label = state.calMonth + "월 " + d + "일 " + DAY_NAMES[w] + "요일" + (hol ? " " + hol : "") + (info.closedAll ? ", 휴무일" : ", 작업 " + n + "곳");
+    html += '<button type="button" class="' + cls.join(" ") + '" data-date="' + ds + '" aria-label="' + esc(label) + '"' + (hol ? ' title="' + esc(hol) + '"' : "") + ">" +
+      '<span class="cal-num">' + d + "</span>" +
+      (n > 0 ? '<span class="cal-badge">' + n + "</span>" : "") +
+      "</button>";
+  }
+  const tail = (7 - ((startDow + daysInMonth) % 7)) % 7;
+  for (let i = 0; i < tail; i++) html += '<div class="cal-cell blank" aria-hidden="true"></div>';
+  $("calGrid").innerHTML = html;
+  renderDayPanel();
+}
+function renderDayPanel() {
+  const el = $("calDayPanel");
+  const ds = state.selectedDate;
+  if (!ds) {
+    el.innerHTML = '<p class="cdp-empty">날짜 칸을 탭하면 그날 작업할 업체 목록이 여기에 표시됩니다.</p>';
+    return;
+  }
+  const p = ds.split("-");
+  const w = dowOf(ds);
+  const info = scheduleForDate(ds);
+  const dateLabel = (+p[1]) + "월 " + (+p[2]) + "일 (" + DAY_NAMES[w] + ")";
+  let head = '<div class="cdp-head"><span>' + esc(dateLabel) + "</span>";
+  if (ds === kstToday()) head += '<span class="cdp-tag">오늘</span>';
+  if (info.holiday) head += '<span class="cdp-hol">' + esc(info.holiday) + "</span>";
+  if (!info.closedAll) head += "<span>· 작업 예정 <b>" + info.list.length + "곳</b></span>";
+  head += "</div>";
+  let body = "";
+  if (info.closedAll) {
+    body += '<p class="cdp-empty">' + (info.holiday ? esc(info.holiday) + " 공휴일" : "일요일") + "은 휴무일이라 작업 예정이 없어요.</p>";
+  } else if (!info.list.length) {
+    body += '<p class="cdp-empty">이 날은 작업 예정인 업체가 없어요.</p>';
+  } else {
+    body += '<ul class="cdp-list">' + info.list.map(c =>
+      '<li><button type="button" class="cdp-item" data-client-id="' + esc(c.id) + '">' +
+        '<span class="nm">' + esc(c.name) + "</span>" +
+        '<span style="display:flex;align-items:center;gap:6px;flex:none">' +
+          (c.plan ? '<span class="pill plan">' + esc(c.plan) + "</span>" : "") +
+          '<span class="go">›</span>' +
+        "</span>" +
+      "</button></li>"
+    ).join("") + "</ul>";
+  }
+  if (info.excluded.length) {
+    body += '<p class="cdp-excl">휴무일이라 제외: ' + info.excluded.map(c => esc(c.name) + "(" + DAY_NAMES[w] + "요일 휴무)").join(", ") + "</p>";
+  }
+  el.innerHTML = head + body;
 }
 
 function setNum(el, n) {
@@ -1094,6 +1729,8 @@ function bindEvents() {
   $("demoBtn").addEventListener("click", () => {
     state.mode = "demo";
     state.tasks = DEMO_TASKS();
+    state.clients = DEMO_CLIENTS();
+    state.clientSha = null;
     state.lastSync = null;
     showBoard();
   });
@@ -1117,7 +1754,9 @@ function bindEvents() {
       danger: true,
       onOk: () => {
         localStorage.removeItem(CFG.tokenKey);
+        closeSheet(); closeClientSheet();
         state.token = ""; state.tasks = []; state.sha = null; state.lastSync = null;
+        state.clients = []; state.clientSha = null; state.calYear = 0; state.calMonth = 0; state.selectedDate = null;
         showLock("");
       }
     });
@@ -1192,9 +1831,55 @@ function bindEvents() {
     });
   });
   $("fTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); saveSheet(); } });
+
+  // 업체 탭
+  $("addClientBtn").addEventListener("click", () => openClientForm(null));
+  $("clientList").addEventListener("click", (e) => {
+    const card = e.target.closest(".client-card"); if (!card) return;
+    openClientDetail(card.dataset.clientId);
+  });
+  $("clientBackdrop").addEventListener("click", closeClientSheet);
+  $("clientCloseBtn").addEventListener("click", closeClientSheet);
+  $("clientCancelBtn").addEventListener("click", closeClientSheet);
+  $("clientEditBtn").addEventListener("click", () => {
+    const c = state.clients.find(x => x.id === state.editingClientId);
+    if (c) openClientForm(c);
+  });
+  $("clientSaveBtn").addEventListener("click", saveClient);
+  $("clientDeleteBtn").addEventListener("click", askDeleteClient);
+  $("clientFormDeleteBtn").addEventListener("click", askDeleteClient);
+  $("cfName").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); saveClient(); } });
+  $("cfScheduleDays").addEventListener("click", (e) => {
+    const b = e.target.closest(".day-chip"); if (!b) return;
+    const d = +b.dataset.day;
+    if (state.cfSchedule.has(d)) state.cfSchedule.delete(d); else state.cfSchedule.add(d);
+    b.setAttribute("aria-pressed", state.cfSchedule.has(d) ? "true" : "false");
+  });
+  $("cfClosedDays").addEventListener("click", (e) => {
+    const b = e.target.closest(".day-chip"); if (!b) return;
+    const d = +b.dataset.day;
+    if (state.cfClosed.has(d)) state.cfClosed.delete(d); else state.cfClosed.add(d);
+    b.setAttribute("aria-pressed", state.cfClosed.has(d) ? "true" : "false");
+  });
+
+  // 달력 탭
+  $("calPrev").addEventListener("click", () => calShift(-1));
+  $("calNext").addEventListener("click", () => calShift(1));
+  $("calGrid").addEventListener("click", (e) => {
+    const cell = e.target.closest(".cal-cell");
+    if (!cell || cell.classList.contains("blank")) return;
+    state.selectedDate = cell.dataset.date;
+    renderCalendar();
+  });
+  $("calDayPanel").addEventListener("click", (e) => {
+    const item = e.target.closest(".cdp-item"); if (!item) return;
+    openClientDetail(item.dataset.clientId);
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (state.confirmOpen) { closeConfirm(); return; }
+    if (state.clientSheetOpen) { closeClientSheet(); return; }
     if (state.sheetOpen) closeSheet();
   });
 
@@ -1216,6 +1901,17 @@ function DEMO_TASKS() {
     t("d4", "[샘플] 신규 문의 답장 확인", "영업·CS", "제주픽 AI", "은규", null, "1회성", "", 40),
     t("d5", "[샘플] 자동 업로드 테스트", "개발·자동화", "제주픽 AI", "수수", null, "1회성", "", 50),
     t("d6", "[샘플] 카드 결제일 확인", "재무·기타", "개인/재무", "은규", null, "매월 25일", "", 60, true)
+  ];
+}
+function DEMO_CLIENTS() {
+  const c = (id, name, plan, status, schedule_days, closed_days, phone, address, started_at, notes) => ({
+    id, name, plan, status, schedule_days, closed_days, phone, address, started_at, notes,
+    created_at: nowISO(), updated_at: nowISO()
+  });
+  return [
+    c("dc1", "[샘플] 바다뷰 식당", "스탠다드", "활성", [1, 3, 5], [], "0507-0000-0001", "제주시 샘플로 1", "2026-12-01", "샘플 업체입니다. 토큰을 연결하면 실제 업체 목록으로 바뀝니다."),
+    c("dc2", "[샘플] 골목국수", "스타터", "활성", [2, 4], [3], "0507-0000-0002", "제주시 샘플로 2", "2026-12-05", "샘플 업체 · 수요일 휴무"),
+    c("dc3", "[샘플] 한라민박", "체험", "일시정지", [5], [], "0507-0000-0003", "서귀포시 샘플로 3", "2026-12-10", "샘플 업체 · 일시정지 상태")
   ];
 }
 
