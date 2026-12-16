@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /board/
 
 Sitemap: https://skoz45.github.io/jejupick-ai/sitemap.xml

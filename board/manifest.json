@@ -1,0 +1,16 @@
+{
+  "name": "제주픽 AI 통합 작업 보드",
+  "short_name": "제주픽 보드",
+  "description": "제주픽 AI 매장·영업·개발 할 일을 한 곳에서 보는 비공개 작업 보드.",
+  "lang": "ko",
+  "start_url": "/jejupick-ai/board/",
+  "scope": "/jejupick-ai/board/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF6EF",
+  "theme_color": "#FBF6EF",
+  "icons": [
+    { "src": "../assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
