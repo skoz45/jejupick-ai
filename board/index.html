@@ -1229,11 +1229,13 @@ async function escapeStaleCache() {
     if (!r.ok) return;
     const remote = (await r.text()).trim();
     if (!remote || remote === APP_VERSION) return;
+    // 이미 새 주소(?v=)로 받은 화면이면 다시 돌지 않는다(무한 새로고침 방지)
+    const u = new URL(location.href);
+    if (u.searchParams.has("v")) return;
     let seen = "";
     try { seen = sessionStorage.getItem("jpboard.reloadedTo") || ""; } catch (e) {}
     if (seen === remote) return;
     try { sessionStorage.setItem("jpboard.reloadedTo", remote); } catch (e) {}
-    const u = new URL(location.href);
     u.searchParams.set("v", remote.replace(/^v/i, ""));
     location.replace(u.toString());
   } catch (e) { /* 오프라인·파일 없음 등은 그냥 진행 */ }
