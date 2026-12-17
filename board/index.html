@@ -411,13 +411,51 @@ input,select,textarea{font:inherit;color:inherit}
   .msg-copy{min-width:120px;padding:0 12px;font-size:13px}
 }
 
+/* ---------- 전달함 (원터치 복사) ---------- */
+.clip-tip{
+  font-size:12.5px;line-height:1.6;color:var(--muted);background:#EFF5F3;border:1px solid #D8E7E2;
+  border-radius:var(--r-s);padding:10px 13px;margin-bottom:13px;
+}
+.clip-tip b{color:var(--emerald);font-weight:800}
+.clip-list{display:flex;flex-direction:column;gap:11px}
+.clip-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:13px 14px 11px;box-shadow:var(--shadow-s)}
+.clip-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.clip-title{font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+.clip-title.none{color:var(--faint);font-weight:700}
+.clip-when{flex:none;font-size:11px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+.clip-body{position:relative;margin-top:9px;background:#F7F9FC;border:1px solid var(--line2);border-radius:12px;padding:11px 12px}
+.clip-text{
+  margin:0;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:13px;line-height:1.66;color:var(--ink2);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+  max-height:8.3em;overflow:hidden;letter-spacing:-.005em;
+}
+.clip-body::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;
+  background:linear-gradient(rgba(247,249,252,0),#F7F9FC 72%);border-radius:0 0 12px 12px;
+}
+.clip-card.open .clip-text{max-height:none;overflow:visible}
+.clip-card.open .clip-body::after{display:none}
+.clip-actions{display:flex;align-items:center;gap:6px;margin-top:10px}
+.clip-more{min-height:44px;padding:0 6px;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.clip-del{min-height:44px;padding:0 8px;font-size:12.5px;font-weight:700;color:var(--red);border-radius:10px}
+.clip-del:active{background:#FDECE5}
+.clip-copy{
+  margin-left:auto;flex:none;min-height:46px;min-width:124px;padding:0 16px;border-radius:12px;
+  background:var(--ink);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:var(--shadow-s);transition:.15s;
+}
+.clip-copy:active{transform:translateY(1px)}
+.clip-copy.copied{background:var(--emerald)}
+.f-area.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6;min-height:190px;letter-spacing:0}
+
+/* 탭은 9개: 폰에서는 5칸 × 2줄로 고정해 줄바꿈·스크롤 없이 모두 보이게 한다 */
 @media (max-width:759px){
-  .tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:0 9px 9px;overflow:visible}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 9px 9px;overflow:visible}
   .tab{padding:0 1px;font-size:10.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.04em}
   .tab .n{font-size:9px;margin-left:1px}
 }
 @media (max-width:359px){
-  .tab{font-size:10px}
+  .tab{font-size:9.5px}
   .tab .n{font-size:8.5px;margin-left:1px}
 }
 
@@ -467,7 +505,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="../assets/apple-touch-icon.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v7</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v8</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -507,7 +545,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="../assets/apple-touch-icon.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v7</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v8</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -526,6 +564,7 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="repeat" aria-selected="false">주기<span class="n" id="tabRepeatN"></span></button>
       <button class="tab" role="tab" data-tab="done" aria-selected="false">완료<span class="n" id="tabDoneN"></span></button>
       <button class="tab" role="tab" data-tab="scripts" aria-selected="false">💬 응대</button>
+      <button class="tab" role="tab" data-tab="clip" aria-selected="false">📋 전달함<span class="n" id="tabClipN"></span></button>
       <button class="tab" role="tab" data-tab="clients" aria-selected="false">업체<span class="n" id="tabClientsN"></span></button>
       <button class="tab" role="tab" data-tab="calendar" aria-selected="false">달력</button>
     </nav>
@@ -597,6 +636,19 @@ input,select,textarea{font:inherit;color:inherit}
         </div>
       </div>
       <div class="cal-day-panel" id="calDayPanel" aria-live="polite"></div>
+    </section>
+
+    <!-- 전달함 탭 (원터치 복사) -->
+    <section id="clipPanel" hidden aria-label="전달함 · 원터치 복사">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">📋 전달함</h2>
+          <p class="sec-sub" id="clipSummary">폰에서 저장 → 노트북에서 한 번에 복사</p>
+        </div>
+        <button class="btn sm-plus" id="addClipBtn" type="button">＋ 새 메모/코드 추가</button>
+      </div>
+      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. <b>📋 복사</b>를 누르면 전체가 클립보드에 담깁니다.</p>
+      <div class="clip-list" id="clipList"></div>
     </section>
 
     <section class="list" id="list" aria-live="polite"></section>
@@ -761,6 +813,28 @@ input,select,textarea{font:inherit;color:inherit}
 
 <div class="toast" id="toast" hidden role="status"></div>
 
+<!-- ============ 전달함 추가 SHEET ============ -->
+<div class="sheet-backdrop" id="clipBackdrop" hidden></div>
+<div class="sheet" id="clipSheet" role="dialog" aria-modal="true" aria-labelledby="clipSheetTitle" hidden>
+  <div class="grip"></div>
+  <h2 id="clipSheetTitle">새 메모 / 코드</h2>
+  <div class="f-row">
+    <label class="f-label" for="clipTitle">제목 <span class="f-hint">비워도 됩니다</span></label>
+    <input class="f-input" id="clipTitle" placeholder="예) 텔레그램 복붙 답장 6줄" maxlength="80" enterkeyhint="next">
+  </div>
+  <div class="f-row">
+    <label class="f-label" for="clipBody">본문 <span class="f-hint">코드·명령어·문구 그대로</span></label>
+    <textarea class="f-area code" id="clipBody" placeholder="여기에 붙여넣고 저장하면, 노트북 크롬에서 📋 복사 한 번으로 옮길 수 있습니다." maxlength="8000" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+  </div>
+  <p class="hint">API 키·비밀번호 같은 시크릿은 여기에 넣지 마세요. 보드 토큰으로 읽히는 파일입니다.</p>
+  <div class="sheet-actions">
+    <button class="btn primary sm" id="clipSaveBtn" type="button">저장</button>
+    <div class="row">
+      <button class="btn ghost sm" id="clipCancelBtn" type="button">취소</button>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 /* =========================================================================
@@ -776,6 +850,7 @@ const CFG = {
   tasksPath: "board/tasks.json",
   clientsPath: "board/clients.json",
   scriptsPath: "board/scripts.json",
+  clipboardPath: "board/clipboard.json",
   tokenKey: "jpboard.token.v1"
 };
 const CATS   = ["긴급", "매장정비", "콘텐츠", "영업·CS", "개발·자동화", "재무·기타"];
@@ -810,7 +885,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v7";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v8";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -827,6 +902,11 @@ const state = {
   scripts: [],
   scriptsSha: null,
   scriptsErr: "",
+  clips: [],
+  clipSha: null,
+  clipErr: "",
+  openClips: new Set(),
+  clipSheetOpen: false,
   openMsgs: new Set(),
   clientSheetOpen: false,
   editingClientId: null,
@@ -956,6 +1036,9 @@ async function ghGet(path) {
     normalizeClientsInPlace(data.clients);
   } else if (path === CFG.scriptsPath) {
     if (!data || !Array.isArray(data.scripts)) throw new AppError("json", "scripts 배열이 없어요.");
+  } else if (path === CFG.clipboardPath) {
+    if (!data || !Array.isArray(data.items)) throw new AppError("json", "items 배열이 없어요.");
+    normalizeClipsInPlace(data.items);
   }
   return { data, sha: j.sha };
 }
@@ -1078,6 +1161,26 @@ function opClientDelete(data, p) {
 }
 const CLIENT_OPS = { add: opClientAdd, update: opClientUpdate, delete: opClientDelete };
 
+/* ---------------- 전달함(clipboard) 데이터 조작 ---------------- */
+function normalizeClipsInPlace(items) {
+  items.forEach((n, i) => {
+    if (!n || typeof n !== "object") return;
+    if (!n.id) n.id = "n_" + Date.now().toString(36) + "_" + i;
+    if (typeof n.title !== "string") n.title = String(n.title == null ? "" : n.title);
+    if (typeof n.body !== "string") n.body = String(n.body == null ? "" : n.body);
+    if (!n.created_at) n.created_at = nowISO();
+  });
+  return items;
+}
+function opClipAdd(data, p) { data.items.push(p.item); return true; }
+function opClipDelete(data, p) {
+  const i = data.items.findIndex(x => String(x.id) === String(p.id));
+  if (i < 0) return false;
+  data.items.splice(i, 1);
+  return true;
+}
+const CLIP_OPS = { add: opClipAdd, delete: opClipDelete };
+
 /* ---------------- 저장 큐 ---------------- */
 let chain = Promise.resolve();
 /** 결과: { ok:true } | { ok:false, demo:true } | { ok:false, error:"..." } */
@@ -1177,6 +1280,68 @@ function mutateClient(kind, payload, label) {
   });
   return clientChain;
 }
+/* ---------------- 전달함 저장 큐 (tasks.json · clients.json 과 같은 방식) ---------------- */
+let clipChain = Promise.resolve();
+function emptyClipboard() {
+  return { version: 1, title: "전달함 (원터치 복사)", updated_at: nowISO(), updated_by: "보드", items: [] };
+}
+/** 결과: { ok:true } | { ok:false, demo:true } | { ok:false, error:"..." } */
+function mutateClip(kind, payload, label) {
+  if (state.mode === "demo") {
+    // 미리보기에서도 눌러보며 익힐 수 있게 화면에만 반영한다(저장은 안 됨)
+    const local = { items: JSON.parse(JSON.stringify(state.clips)) };
+    if (CLIP_OPS[kind](local, payload)) {
+      state.clips = normalizeClipsInPlace(local.items);
+      render();
+    }
+    toast("샘플 미리보기입니다. 토큰을 연결하면 저장됩니다.");
+    return Promise.resolve({ ok: false, demo: true });
+  }
+  if (state.mode !== "ready") return Promise.resolve({ ok: false, demo: true });
+  // 1) 낙관적 로컬 반영
+  const local = { items: JSON.parse(JSON.stringify(state.clips)) };
+  if (CLIP_OPS[kind](local, payload)) {
+    state.clips = normalizeClipsInPlace(local.items);
+    render();
+  }
+  // 2) 원격 반영(최신본 위에 같은 조작을 다시 적용 → 동시 수정 안전)
+  clipChain = clipChain.then(async () => {
+    state.saving++; syncLine();
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let remote;
+        try { remote = await ghGet(CFG.clipboardPath); }
+        catch (e) {
+          if (e.code === "notfound") remote = { data: emptyClipboard(), sha: null };
+          else throw e;
+        }
+        if (!CLIP_OPS[kind](remote.data, payload)) { await refresh({ silent: true }); return { ok: true }; }
+        remote.data.updated_at = nowISO();
+        remote.data.updated_by = "보드";
+        try {
+          const newSha = await ghPut(CFG.clipboardPath, remote.data, remote.sha, "board: " + (label || kind));
+          if (newSha) state.clipSha = newSha;
+        } catch (e) {
+          if (e.code === "conflict" && attempt < 2) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+            continue;
+          }
+          throw e;
+        }
+        await refresh({ silent: true });
+        return { ok: true };
+      }
+      throw new AppError("conflict", "동시에 수정돼 저장하지 못했어요. 다시 시도해 주세요.");
+    } catch (e) {
+      // 실패 → 원격 기준으로 화면을 되돌린다(낙관적 반영 취소)
+      await refresh({ silent: true }).catch(() => {});
+      return { ok: false, error: e.message || "저장에 실패했어요." };
+    } finally {
+      state.saving--; syncLine();
+    }
+  });
+  return clipChain;
+}
 /** 저장 결과를 사용자에게 알린다. 실패는 반드시 알리고, 성공은 알릴 말이 있을 때만. */
 function reportSave(res, okMsg, failMsg) {
   if (!res || res.demo) return;
@@ -1197,7 +1362,15 @@ async function loadScriptsSafe() {
     return { data: null, sha: null, err: (e && e.message) || "응대 멘트를 불러오지 못했어요." };
   }
 }
-function applyRemoteData(tRes, cRes, sRes) {
+/* 전달함(clipboard.json)도 같은 비공개 파일이다. 없으면 보드에서 처음 저장할 때 만든다. */
+async function loadClipboardSafe() {
+  try { return await ghGet(CFG.clipboardPath); }
+  catch (e) {
+    if (e && e.code === "notfound") return { data: null, sha: null, err: "" };
+    return { data: null, sha: null, err: (e && e.message) || "전달함을 불러오지 못했어요." };
+  }
+}
+function applyRemoteData(tRes, cRes, sRes, clRes) {
   state.tasks = tRes.data.tasks;
   state.sha = tRes.sha;
   state.remoteUpdatedAt = tRes.data.updated_at || null;
@@ -1213,24 +1386,30 @@ function applyRemoteData(tRes, cRes, sRes) {
     state.scriptsSha = sRes.sha || null;
     state.scriptsErr = sRes.err || "";
   }
+  if (clRes) {
+    state.clips = clRes.data && Array.isArray(clRes.data.items) ? normalizeClipsInPlace(clRes.data.items) : [];
+    state.clipSha = clRes.sha || null;
+    state.clipErr = clRes.err || "";
+  }
 }
 async function refresh(opts) {
   const o = opts || {};
-  const [tRes, cRes, sRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe()]);
-  applyRemoteData(tRes, cRes, sRes);
+  const [tRes, cRes, sRes, clRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe()]);
+  applyRemoteData(tRes, cRes, sRes, clRes);
   state.lastSync = Date.now();
   render();
 }
 async function poll() {
-  if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen || state.clientSheetOpen) return;
+  if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen || state.clientSheetOpen || state.clipSheetOpen) return;
   if (document.visibilityState !== "visible") return;
   try {
-    const [tRes, cRes, sRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe()]);
+    const [tRes, cRes, sRes, clRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe()]);
     const taskChanged = tRes.sha !== state.sha;
     const clientChanged = !!(cRes && cRes.sha !== state.clientSha);
     const scriptChanged = !!(sRes && sRes.sha && sRes.sha !== state.scriptsSha);
-    if (taskChanged || clientChanged || scriptChanged) {
-      applyRemoteData(tRes, cRes, sRes);
+    const clipChanged = !!(clRes && clRes.sha && clRes.sha !== state.clipSha);
+    if (taskChanged || clientChanged || scriptChanged || clipChanged) {
+      applyRemoteData(tRes, cRes, sRes, clRes);
       state.lastSync = Date.now();
       render();
       toast("수수 쪽에서 목록이 업데이트됐어요");
@@ -1315,15 +1494,17 @@ function render() {
   $("tabRepeatN").textContent = repN ? repN : "";
   $("tabDoneN").textContent = doneN ? doneN : "";
   $("tabClientsN").textContent = state.clients.length ? state.clients.length : "";
+  $("tabClipN").textContent = state.clips.length ? state.clips.length : "";
 
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
 
-  // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대 탭
-  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts";
+  // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대·전달함 탭
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip";
   $("statsPanel").hidden = !showTasks;
   $("filtersPanel").hidden = !showTasks;
   $("list").hidden = !showTasks;
   $("scriptsPanel").hidden = state.tab !== "scripts";
+  $("clipPanel").hidden = state.tab !== "clip";
   $("clientsPanel").hidden = state.tab !== "clients";
   $("calendarPanel").hidden = state.tab !== "calendar";
   $("addBtn").hidden = !showTasks;
@@ -1337,6 +1518,7 @@ function render() {
 
   if (showTasks) renderTasks(); else $("countLine").innerHTML = "";
   if (state.tab === "scripts") renderScripts();
+  if (state.tab === "clip") renderClipboard();
   if (state.tab === "clients") renderClients();
   if (state.tab === "calendar") renderCalendar();
 
@@ -1348,6 +1530,7 @@ function render() {
     if (state.remoteUpdatedAt) parts.push("최근 수정 " + hhmm(Date.parse(state.remoteUpdatedAt)) + (state.remoteUpdatedBy ? " · " + esc(state.remoteUpdatedBy) : ""));
     parts.push("항목 " + state.tasks.length + "개");
     parts.push("업체 " + state.clients.length + "곳");
+    parts.push("전달함 " + state.clips.length + "건");
     parts.push(APP_VERSION);
     $("foot").innerHTML = parts.join(" · ");
   }
@@ -1579,6 +1762,74 @@ function renderScripts() {
   }).join("");
 }
 
+/* ---------------- 전달함 (board/clipboard.json · 원터치 복사) ---------------- */
+function clipWhen(iso) {
+  const t = Date.parse(iso || "");
+  if (!isFinite(t)) return "";
+  const d = new Date(t + KST_MS);
+  const now = new Date(Date.now() + KST_MS);
+  const y = d.getUTCFullYear() === now.getUTCFullYear() ? "" : String(d.getUTCFullYear()).slice(2) + "/";
+  return y + pad2(d.getUTCMonth() + 1) + "/" + pad2(d.getUTCDate()) + " " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes());
+}
+/** 최신 저장분이 위로 */
+function clipSorted() {
+  return (state.clips || []).slice().sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0));
+}
+function renderClipboard() {
+  const box = $("clipList");
+  if (!box) return;
+  const list = clipSorted();
+  const sum = $("clipSummary");
+  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰에서 저장 → 노트북에서 한 번에 복사";
+  if (!list.length) {
+    let msg;
+    if (state.clipErr) msg = state.clipErr;
+    else if (state.mode === "ready") msg = "아직 저장한 메모가 없어요. ＋ 새 메모/코드 추가로 첫 항목을 넣어 보세요.";
+    else msg = "전달함은 보드 토큰을 연결하면 열립니다.";
+    box.innerHTML = '<div class="empty"><div class="big">📋 전달함</div><p>' + esc(msg) + "</p></div>";
+    return;
+  }
+  box.innerHTML = list.map(n => {
+    const id = String(n.id || "");
+    const open = state.openClips.has(id);
+    const title = String(n.title || "");
+    const safeTitle = esc(title || "제목 없음");
+    return '<article class="clip-card' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
+      '<div class="clip-head">' +
+        '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+        '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
+      "</div>" +
+      '<div class="clip-body"><pre class="clip-text">' + esc(n.body || "") + "</pre></div>" +
+      '<div class="clip-actions">' +
+        '<button type="button" class="clip-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+        '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 삭제") + '">삭제</button>' +
+        '<button type="button" class="clip-copy" data-copy="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 클립보드에 복사") + '">' +
+          '<span aria-hidden="true">📋</span> 복사</button>' +
+      "</div>" +
+    "</article>";
+  }).join("");
+  remeasureClipsSoon();
+}
+/* 본문이 카드 높이를 넘지 않으면 펼치기 버튼은 숨긴다(짧은 메모에 군더더기 없이).
+   글꼴이 늦게 도착하면 높이가 달라지므로 fonts.ready·resize·짧은 지연 뒤에 다시 잰다. */
+function updateClipMoreButtons() {
+  document.querySelectorAll("#clipList .clip-card").forEach(card => {
+    const pre = card.querySelector(".clip-text");
+    const more = card.querySelector(".clip-more");
+    if (!pre || !more) return;
+    const open = card.classList.contains("open");
+    more.hidden = !open && (pre.scrollHeight - pre.clientHeight <= 2);
+  });
+}
+function remeasureClipsSoon() {
+  if (state.tab !== "clip") return;
+  updateClipMoreButtons();
+  setTimeout(updateClipMoreButtons, 300);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (state.tab === "clip") updateClipMoreButtons(); }).catch(() => {});
+  }
+}
+
 /* 클립보드: 최신 API → iOS·구형 Safari용 execCommand 순서로 시도 */
 function legacyCopy(text) {
   const ta = document.createElement("textarea");
@@ -1640,6 +1891,78 @@ async function copyMessage(id, btn) {
     selectNodeText(card.querySelector(".msg-text"));
   }
   toast("자동 복사가 안 됐어요. 칠해진 멘트를 길게 눌러 복사해 주세요.", 4000);
+}
+
+/* ---------------- 전달함: 원터치 복사 · 추가 · 삭제 ---------------- */
+async function copyClip(id, btn) {
+  const n = (state.clips || []).find(x => String(x.id) === String(id));
+  if (!n) return;
+  const text = String(n.body || "");
+  if (!text) { toast("복사할 내용이 없어요."); return; }
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    toast("복사했어요! 노트북에서 Ctrl+V로 붙여넣으세요", 2600);
+    if (btn) {
+      const old = btn.innerHTML;
+      btn.classList.add("copied");
+      btn.textContent = "✓ 복사했어요";
+      setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = old; }, 1600);
+    }
+    return;
+  }
+  const card = btn ? btn.closest(".clip-card") : null;
+  if (card) {
+    const cid = card.dataset.clip;
+    if (cid) state.openClips.add(cid);
+    card.classList.add("open");
+    const more = card.querySelector(".clip-more");
+    if (more) { more.textContent = "접기"; more.setAttribute("aria-expanded", "true"); }
+    selectNodeText(card.querySelector(".clip-text"));
+  }
+  toast("자동 복사가 안 됐어요. 칠해진 내용을 길게 눌러 복사해 주세요.", 4000);
+}
+function openClipSheet() {
+  if (state.mode !== "ready" && state.mode !== "demo") return;
+  closeConfirm();
+  $("clipTitle").value = "";
+  $("clipBody").value = "";
+  $("clipSheet").hidden = false;
+  $("clipBackdrop").hidden = false;
+  state.clipSheetOpen = true;
+  setTimeout(() => { try { $("clipTitle").focus({ preventScroll: true }); } catch (e) {} }, 180);
+}
+function closeClipSheet() {
+  $("clipSheet").hidden = true;
+  $("clipBackdrop").hidden = true;
+  state.clipSheetOpen = false;
+}
+function saveClip() {
+  const title = $("clipTitle").value.trim();
+  const body = $("clipBody").value.replace(/\s+$/, "");
+  if (!body.trim()) { $("clipBody").focus(); toast("본문을 넣어 주세요."); return; }
+  const item = {
+    id: "n_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+    title,
+    body,
+    created_at: nowISO(),
+    updated_at: nowISO()
+  };
+  closeClipSheet();
+  mutateClip("add", { item }, "전달함 추가 · " + (title || body).slice(0, 34))
+    .then(r => reportSave(r, "저장했어요. 노트북에서 새로고침하면 바로 뜹니다.", "저장하지 못했어요"));
+}
+function askDeleteClip(id) {
+  const n = (state.clips || []).find(x => String(x.id) === String(id));
+  if (!n) return;
+  const label = (n.title || String(n.body || "").slice(0, 24) || "메모").trim();
+  openConfirm({
+    title: "이 메모를 삭제할까요?",
+    msg: label + "\n삭제하면 되돌릴 수 없습니다.",
+    okText: "삭제",
+    danger: true,
+    onOk: () => mutateClip("delete", { id: n.id }, "전달함 삭제 · " + label.slice(0, 34))
+      .then(r => reportSave(r, "삭제했어요", "삭제하지 못했어요(목록을 되돌렸습니다)"))
+  });
 }
 
 /* ---------------- 탁상용 작업 달력 ---------------- */
@@ -1901,7 +2224,9 @@ function bindEvents() {
     state.mode = "demo";
     state.tasks = DEMO_TASKS();
     state.clients = DEMO_CLIENTS();
+    state.clips = DEMO_CLIPS();
     state.clientSha = null;
+    state.clipErr = "";
     state.lastSync = null;
     showBoard();
   });
@@ -1925,10 +2250,11 @@ function bindEvents() {
       danger: true,
       onOk: () => {
         localStorage.removeItem(CFG.tokenKey);
-        closeSheet(); closeClientSheet();
+        closeSheet(); closeClientSheet(); closeClipSheet();
         state.token = ""; state.tasks = []; state.sha = null; state.lastSync = null;
         state.clients = []; state.clientSha = null; state.calYear = 0; state.calMonth = 0; state.selectedDate = null;
         state.scripts = []; state.scriptsSha = null; state.scriptsErr = ""; state.openMsgs.clear();
+        state.clips = []; state.clipSha = null; state.clipErr = ""; state.openClips.clear();
         showLock("");
       }
     });
@@ -2051,6 +2377,31 @@ function bindEvents() {
     }
   });
 
+  // 전달함 탭
+  $("addClipBtn").addEventListener("click", openClipSheet);
+  $("clipList").addEventListener("click", (e) => {
+    const card = e.target.closest(".clip-card");
+    if (!card) return;
+    const id = card.dataset.clip;
+    const copyBtn = e.target.closest(".clip-copy");
+    if (copyBtn) { copyClip(copyBtn.dataset.copy || id, copyBtn); return; }
+    const delBtn = e.target.closest(".clip-del");
+    if (delBtn) { askDeleteClip(delBtn.dataset.del || id); return; }
+    if (e.target.closest(".clip-more")) {
+      const open = !card.classList.contains("open");
+      card.classList.toggle("open", open);
+      if (id) { if (open) state.openClips.add(id); else state.openClips.delete(id); }
+      const more = card.querySelector(".clip-more");
+      more.textContent = open ? "접기" : "펼쳐보기";
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+      updateClipMoreButtons();
+    }
+  });
+  $("clipBackdrop").addEventListener("click", closeClipSheet);
+  $("clipCancelBtn").addEventListener("click", closeClipSheet);
+  $("clipSaveBtn").addEventListener("click", saveClip);
+  $("clipBody").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveClip(); } });
+
   // 달력 탭
   $("calPrev").addEventListener("click", () => calShift(-1));
   $("calNext").addEventListener("click", () => calShift(1));
@@ -2068,12 +2419,14 @@ function bindEvents() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (state.confirmOpen) { closeConfirm(); return; }
+    if (state.clipSheetOpen) { closeClipSheet(); return; }
     if (state.clientSheetOpen) { closeClientSheet(); return; }
     if (state.sheetOpen) closeSheet();
   });
 
   // 창 복귀 시 새로고침
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") poll(); });
+  window.addEventListener("resize", () => remeasureClipsSoon());
   setInterval(poll, 45000);
 }
 
@@ -2101,6 +2454,17 @@ function DEMO_CLIENTS() {
     c("dc1", "[샘플] 바다뷰 식당", "스탠다드", "활성", [1, 3, 5], [], "0507-0000-0001", "제주시 샘플로 1", "2026-12-01", "샘플 업체입니다. 토큰을 연결하면 실제 업체 목록으로 바뀝니다."),
     c("dc2", "[샘플] 골목국수", "스타터", "활성", [2, 4], [3], "0507-0000-0002", "제주시 샘플로 2", "2026-12-05", "샘플 업체 · 수요일 휴무"),
     c("dc3", "[샘플] 한라민박", "체험", "일시정지", [5], [], "0507-0000-0003", "서귀포시 샘플로 3", "2026-12-10", "샘플 업체 · 일시정지 상태")
+  ];
+}
+function DEMO_CLIPS() {
+  const n = (id, title, body, agoMin) => ({
+    id, title, body,
+    created_at: new Date(Date.now() - agoMin * 60000 + KST_MS).toISOString().replace("Z", "+09:00"),
+    updated_at: new Date(Date.now() - agoMin * 60000 + KST_MS).toISOString().replace("Z", "+09:00")
+  });
+  return [
+    n("dn1", "[샘플] 노트북에서 돌릴 명령 3줄", "cd C:\\work\\sample\ngit pull\nrun_preview.bat", 12),
+    n("dn2", "[샘플] 전달함 사용법", "1) 폰 보드에서 ＋ 새 메모/코드 추가 → 붙여넣기 → 저장\n2) 노트북 크롬에서 보드를 새로고침(F5)\n3) 📋 복사 누르면 클립보드에 담김 → 카톡·터미널에 Ctrl+V\n\n샘플이라 실제로는 저장되지 않습니다. 토큰을 연결하면 진짜로 저장돼요.", 90)
   ];
 }
 
