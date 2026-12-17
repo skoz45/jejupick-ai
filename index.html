@@ -694,6 +694,30 @@ section[id],main[id]{scroll-margin-top:88px}
 .pd-foot .btn{padding:12px 22px;font-size:14px;border-radius:12px}
 body.modal-open{overflow:hidden}
 
+/* ── 전송 전 확인 모달 ────────────────────────── */
+.confirm-dialog{border:0;padding:0;width:min(420px,calc(100% - 28px));max-width:none;border-radius:24px;
+  background:var(--cream);color:var(--ink);box-shadow:0 40px 90px -30px rgba(40,20,8,.65);overflow:hidden}
+.confirm-dialog[open]{display:block}
+.confirm-dialog::backdrop{background:rgba(26,16,10,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.cfm{position:relative;padding:26px 24px 22px;background:linear-gradient(180deg,#FFFBF7 0%,#FDF5ED 100%)}
+.cfm::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,#FFA05C,#FF6B1A 46%,#E2570B)}
+.cfm-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;
+  background:var(--orange-soft);border:1px solid var(--orange-line);color:var(--orange-deep)}
+.cfm-eyebrow{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--orange-ink);margin-bottom:8px}
+.cfm h3{font-size:clamp(16.5px,4.6vw,18.5px);font-weight:800;letter-spacing:-.035em;line-height:1.5;
+  word-break:keep-all;overflow-wrap:anywhere}
+.cfm h3 b{font-weight:800;color:var(--orange-ink)}
+.cfm-hint{display:flex;align-items:flex-start;gap:7px;margin-top:13px;padding:10px 12px;border-radius:12px;
+  background:var(--orange-soft);border:1px solid var(--orange-line);color:var(--orange-ink);
+  font-size:12.5px;font-weight:700;line-height:1.6;letter-spacing:-.01em;word-break:keep-all}
+.cfm-hint[hidden]{display:none}
+.cfm-hint svg{flex:0 0 auto;margin-top:2px;opacity:.8}
+.cfm-actions{display:flex;gap:10px;margin-top:22px}
+.cfm-actions .btn{flex:1 1 0;min-width:0;padding:14px 12px;font-size:14.5px;border-radius:14px;white-space:nowrap}
+.cfm-actions .btn-ghost{color:var(--ink-2)}
+.cfm-actions .btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+
 /* ── responsive ────────────────────────────────── */
 @media (max-width:1080px){
   .hero-grid{gap:24px}
@@ -798,6 +822,10 @@ body.modal-open{overflow:hidden}
   .fab{right:12px;bottom:14px;gap:8px}
   .fab-btn{height:42px;padding:0 14px;font-size:12.5px;gap:6px}
   .privacy-dialog{width:calc(100% - 20px);border-radius:18px;max-height:90vh}
+  .confirm-dialog{width:calc(100% - 24px);border-radius:20px}
+  .cfm{padding:22px 18px 18px}
+  .cfm-actions{gap:8px;margin-top:18px}
+  .cfm-actions .btn{padding:13px 6px;font-size:13.5px;border-radius:12px}
   .pd-head{padding:15px 16px}
   .pd-body{padding:16px 16px 4px}
   .pd-foot{padding:12px 16px 14px}
@@ -1576,6 +1604,22 @@ body.modal-open{overflow:hidden}
   </div>
 </dialog>
 
+<!-- ══ 전송 전 확인 모달 (실수 전송 방지) ══ -->
+<dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="cfmTitle" aria-describedby="cfmHint">
+  <div class="cfm">
+    <div class="cfm-mark" aria-hidden="true">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+    </div>
+    <span class="cfm-eyebrow">보내기 전 확인</span>
+    <h3 id="cfmTitle"><b id="cfmStore">매장 이름</b> · 사진 <b id="cfmCount">0</b>장을 보내실까요?</h3>
+    <p class="cfm-hint" id="cfmHint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>더 추가하시려면 '더 고르기'를 눌러 주세요</span></p>
+    <div class="cfm-actions">
+      <button class="btn btn-ghost" id="cfmCancel" type="button">더 고르기 (취소)</button>
+      <button class="btn btn-primary" id="cfmSend" type="button">이대로 보내기</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* ══════════════════════════════════════════════════════════════════
    ★ 접수 폼 전송 주소 (여기 한 곳만 바꾸면 됩니다)
@@ -2233,9 +2277,71 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     });
   }
 
+  /* ───────── 4. 전송 전 확인 모달 ───────── */
+  var confirmDialog = document.getElementById("confirmDialog");
+  var cfmStore = document.getElementById("cfmStore");
+  var cfmCount = document.getElementById("cfmCount");
+  var cfmHint = document.getElementById("cfmHint");
+  var cfmCancel = document.getElementById("cfmCancel");
+  var cfmSend = document.getElementById("cfmSend");
+  var cfmLastFocus = null;
+  var sending = false;
+
+  /* 매장 이름과 사진 장수를 보여 주고, [이대로 보내기]를 눌러야 실제로 보냅니다 */
+  function openConfirm(name) {
+    if (!confirmDialog) { doSend(); return; }   // 모달이 없으면 예전처럼 바로 전송
+    if (cfmStore) cfmStore.textContent = name;
+    if (cfmCount) cfmCount.textContent = String(picked.length);
+    /* 사진이 0~1장일 때만 ‘더 고르기’ 안내를 보여 줍니다 (2장 이상이면 숨김) */
+    if (cfmHint) cfmHint.hidden = picked.length > 1;
+    if (cfmSend) cfmSend.disabled = false;
+    cfmLastFocus = document.activeElement;
+    if (typeof confirmDialog.showModal === "function") {
+      if (!confirmDialog.open) confirmDialog.showModal();
+    } else {
+      confirmDialog.setAttribute("open", "");
+    }
+    document.body.classList.add("modal-open");
+    if (cfmSend && cfmSend.focus) cfmSend.focus({ preventScroll: true });
+  }
+
+  function closeConfirm(restoreFocus) {
+    if (!confirmDialog) return;
+    if (typeof confirmDialog.close === "function" && confirmDialog.open) {
+      confirmDialog.close();
+    } else {
+      confirmDialog.removeAttribute("open");
+    }
+    document.body.classList.remove("modal-open");
+    if (restoreFocus && cfmLastFocus && cfmLastFocus.focus) {
+      cfmLastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  if (confirmDialog) {
+    /* [더 고르기 (취소)] — 모달만 닫고, 고른 사진과 입력은 그대로 둡니다 */
+    if (cfmCancel) cfmCancel.addEventListener("click", function () { closeConfirm(true); });
+    /* [이대로 보내기] — 두 번 눌리지 않게 막고 실제 전송으로 넘어갑니다 */
+    if (cfmSend) cfmSend.addEventListener("click", function () {
+      if (cfmSend.disabled) return;
+      cfmSend.disabled = true;
+      closeConfirm(false);
+      doSend();
+    });
+    /* 바깥 어두운 곳이나 Esc 로 닫아도 취소와 같습니다 (Esc는 브라우저가 닫아 줍니다) */
+    confirmDialog.addEventListener("click", function (e) {
+      if (e.target === confirmDialog) closeConfirm(true);
+    });
+    confirmDialog.addEventListener("close", function () {
+      document.body.classList.remove("modal-open");
+      if (cfmLastFocus && cfmLastFocus.focus) cfmLastFocus.focus({ preventScroll: true });
+    });
+  }
+
   /* 전송 */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending) return;
     var name = (elStore.value || "").trim();
     var consented = !consentCk || consentCk.checked;
 
@@ -2261,6 +2367,15 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       return;
     }
 
+    /* 바로 보내지 않고, 매장 이름·사진 장수를 확인하는 모달을 먼저 띄웁니다.
+       모달에서 [이대로 보내기]를 눌렀을 때만 doSend() 가 실행됩니다. */
+    openConfirm(name);
+  });
+
+  /* 실제 접수 전송 — 확인 모달의 [이대로 보내기]에서 부릅니다 */
+  function doSend() {
+    if (sending) return;                      // 중복 클릭·중복 전송 방지
+    var name = (elStore.value || "").trim();
     var sentSummary = summary.value = buildSummary();
 
     // 아직 주소가 비어 있을 때 → 조용히 카톡 안내로 넘어갑니다 (오류 화면 없음)
@@ -2315,6 +2430,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       page: location.href
     };
 
+    sending = true;
     submitBtn.disabled = true;
     var label = submitBtn.innerHTML;
 
@@ -2384,8 +2500,9 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       .then(function () {
         submitBtn.disabled = false;
         submitBtn.innerHTML = label;
+        sending = false;
       });
-  });
+  }
 })();
 </script>
 </body>
