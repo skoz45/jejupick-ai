@@ -372,14 +372,53 @@ input,select,textarea{font:inherit;color:inherit}
 .cdp-empty{font-size:13px;color:var(--faint);margin-top:10px;line-height:1.55}
 .cdp-excl{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5}
 
+/* ---------- 응대 멘트 (scripts) ---------- */
+.msg-intro{
+  font-size:12.5px;line-height:1.6;color:var(--muted);background:#FDF3E3;border:1px solid #F2DFC2;
+  border-radius:var(--r-s);padding:10px 13px;margin-bottom:13px;
+}
+.msg-intro b{color:#8A5A12;font-weight:800}
+.msg-list{display:flex;flex-direction:column;gap:11px}
+.msg-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px 12px;box-shadow:var(--shadow-s)}
+.msg-title{font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.msg-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;word-break:keep-all;overflow-wrap:anywhere}
+.msg-body{position:relative;margin-top:10px;background:var(--cream);border:1px solid var(--line2);border-radius:12px;padding:11px 12px}
+.msg-text{
+  margin:0;font-family:inherit;font-size:13px;line-height:1.68;color:var(--ink2);
+  white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
+  max-height:5.04em;overflow:hidden;
+}
+.msg-body::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:28px;pointer-events:none;
+  background:linear-gradient(rgba(251,246,239,0),var(--cream) 72%);border-radius:0 0 12px 12px;
+}
+.msg-card.open .msg-text{max-height:none;overflow:visible}
+.msg-card.open .msg-body::after{display:none}
+.msg-actions{display:flex;align-items:center;gap:6px;margin-top:10px}
+.msg-more{
+  min-height:44px;padding:0 6px;font-size:12.5px;font-weight:700;color:var(--muted);
+  text-decoration:underline;text-underline-offset:3px;
+}
+.msg-copy{
+  margin-left:auto;flex:none;min-height:46px;min-width:134px;padding:0 16px;border-radius:12px;
+  background:var(--ink);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:var(--shadow-s);transition:.15s;
+}
+.msg-copy:active{transform:translateY(1px)}
+.msg-copy.copied{background:var(--emerald)}
+@media (max-width:359px){
+  .msg-card{padding:13px 12px 11px}
+  .msg-copy{min-width:120px;padding:0 12px;font-size:13px}
+}
+
 @media (max-width:759px){
-  .tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0 10px 9px;overflow:visible}
-  .tab{padding:0 1px;font-size:11.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
-  .tab .n{font-size:9.5px;margin-left:2px}
+  .tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;padding:0 9px 9px;overflow:visible}
+  .tab{padding:0 1px;font-size:10.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+  .tab .n{font-size:9px;margin-left:1px}
 }
 @media (max-width:359px){
-  .tab{font-size:11px}
-  .tab .n{font-size:9px;margin-left:1px}
+  .tab{font-size:10px}
+  .tab .n{font-size:8.5px;margin-left:1px}
 }
 
 /* desktop */
@@ -428,7 +467,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="../assets/apple-touch-icon.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v6</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v7</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -468,7 +507,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="../assets/apple-touch-icon.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v6</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v7</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -486,6 +525,7 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="today" aria-selected="false">오늘<span class="n" id="tabTodayN"></span></button>
       <button class="tab" role="tab" data-tab="repeat" aria-selected="false">주기<span class="n" id="tabRepeatN"></span></button>
       <button class="tab" role="tab" data-tab="done" aria-selected="false">완료<span class="n" id="tabDoneN"></span></button>
+      <button class="tab" role="tab" data-tab="scripts" aria-selected="false">💬 응대</button>
       <button class="tab" role="tab" data-tab="clients" aria-selected="false">업체<span class="n" id="tabClientsN"></span></button>
       <button class="tab" role="tab" data-tab="calendar" aria-selected="false">달력</button>
     </nav>
@@ -513,6 +553,18 @@ input,select,textarea{font:inherit;color:inherit}
       <span>샘플 미리보기입니다. 실제 목록은 토큰을 연결하면 열립니다.</span>
       <button type="button" id="demoConnect">토큰 연결</button>
     </div>
+
+    <!-- 응대 멘트 탭 -->
+    <section id="scriptsPanel" hidden aria-label="응대 멘트">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">💬 응대 멘트</h2>
+          <p class="sec-sub">카톡·문자에 그대로 붙여 넣는 문구입니다.</p>
+        </div>
+      </div>
+      <p class="msg-intro" id="msgIntro"><b>📋 복사하기</b>를 누르면 멘트 전체가 클립보드에 담깁니다. 보내기 전에 시작일·금액만 매장에 맞는지 확인해 주세요.</p>
+      <div class="msg-list" id="msgList"></div>
+    </section>
 
     <!-- 업체 탭 -->
     <section id="clientsPanel" hidden aria-label="업체 리스트">
@@ -723,6 +775,7 @@ const CFG = {
   branch: "main",
   tasksPath: "board/tasks.json",
   clientsPath: "board/clients.json",
+  scriptsPath: "board/scripts.json",
   tokenKey: "jpboard.token.v1"
 };
 const CATS   = ["긴급", "매장정비", "콘텐츠", "영업·CS", "개발·자동화", "재무·기타"];
@@ -757,7 +810,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v6";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v7";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -771,6 +824,10 @@ const state = {
   clientSha: null,
   clientUpdatedAt: null,
   clientUpdatedBy: null,
+  scripts: [],
+  scriptsSha: null,
+  scriptsErr: "",
+  openMsgs: new Set(),
   clientSheetOpen: false,
   editingClientId: null,
   clientFormMode: false,
@@ -897,6 +954,8 @@ async function ghGet(path) {
   } else if (path === CFG.clientsPath) {
     if (!data || !Array.isArray(data.clients)) throw new AppError("json", "clients 배열이 없어요.");
     normalizeClientsInPlace(data.clients);
+  } else if (path === CFG.scriptsPath) {
+    if (!data || !Array.isArray(data.scripts)) throw new AppError("json", "scripts 배열이 없어요.");
   }
   return { data, sha: j.sha };
 }
@@ -1130,7 +1189,15 @@ async function loadClientsSafe() {
   try { return await ghGet(CFG.clientsPath); }
   catch (e) { if (e && e.code === "notfound") return { data: null, sha: null }; throw e; }
 }
-function applyRemoteData(tRes, cRes) {
+/* 응대 멘트는 비공개 저장소에 있다. 파일이 없거나 읽지 못해도 보드 나머지는 그대로 뜨게 한다. */
+async function loadScriptsSafe() {
+  try { return await ghGet(CFG.scriptsPath); }
+  catch (e) {
+    if (e && e.code === "notfound") return { data: null, sha: null, err: "" };
+    return { data: null, sha: null, err: (e && e.message) || "응대 멘트를 불러오지 못했어요." };
+  }
+}
+function applyRemoteData(tRes, cRes, sRes) {
   state.tasks = tRes.data.tasks;
   state.sha = tRes.sha;
   state.remoteUpdatedAt = tRes.data.updated_at || null;
@@ -1141,11 +1208,16 @@ function applyRemoteData(tRes, cRes) {
     state.clientUpdatedAt = cRes.data ? cRes.data.updated_at || null : null;
     state.clientUpdatedBy = cRes.data ? cRes.data.updated_by || null : null;
   }
+  if (sRes) {
+    state.scripts = sRes.data && Array.isArray(sRes.data.scripts) ? sRes.data.scripts : [];
+    state.scriptsSha = sRes.sha || null;
+    state.scriptsErr = sRes.err || "";
+  }
 }
 async function refresh(opts) {
   const o = opts || {};
-  const [tRes, cRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe()]);
-  applyRemoteData(tRes, cRes);
+  const [tRes, cRes, sRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe()]);
+  applyRemoteData(tRes, cRes, sRes);
   state.lastSync = Date.now();
   render();
 }
@@ -1153,11 +1225,12 @@ async function poll() {
   if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen || state.clientSheetOpen) return;
   if (document.visibilityState !== "visible") return;
   try {
-    const [tRes, cRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe()]);
+    const [tRes, cRes, sRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe()]);
     const taskChanged = tRes.sha !== state.sha;
     const clientChanged = !!(cRes && cRes.sha !== state.clientSha);
-    if (taskChanged || clientChanged) {
-      applyRemoteData(tRes, cRes);
+    const scriptChanged = !!(sRes && sRes.sha && sRes.sha !== state.scriptsSha);
+    if (taskChanged || clientChanged || scriptChanged) {
+      applyRemoteData(tRes, cRes, sRes);
       state.lastSync = Date.now();
       render();
       toast("수수 쪽에서 목록이 업데이트됐어요");
@@ -1245,11 +1318,12 @@ function render() {
 
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
 
-  // 탭별 화면 전환: 할 일 탭 vs 업체·달력 탭
-  const showTasks = state.tab !== "clients" && state.tab !== "calendar";
+  // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대 탭
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts";
   $("statsPanel").hidden = !showTasks;
   $("filtersPanel").hidden = !showTasks;
   $("list").hidden = !showTasks;
+  $("scriptsPanel").hidden = state.tab !== "scripts";
   $("clientsPanel").hidden = state.tab !== "clients";
   $("calendarPanel").hidden = state.tab !== "calendar";
   $("addBtn").hidden = !showTasks;
@@ -1262,6 +1336,7 @@ function render() {
   $("resetBtn").hidden = !(state.store || state.owner || state.tab !== "all");
 
   if (showTasks) renderTasks(); else $("countLine").innerHTML = "";
+  if (state.tab === "scripts") renderScripts();
   if (state.tab === "clients") renderClients();
   if (state.tab === "calendar") renderCalendar();
 
@@ -1469,6 +1544,102 @@ async function deleteClient(id, name) {
   } finally {
     state.busyIds.delete(id);
   }
+}
+
+/* ---------------- 응대 멘트 (scripts) ----------------
+   멘트는 공개 저장소에 넣지 않는다. 비공개 skoz45/jejupick-maker 의 board/scripts.json 에서
+   보드 토큰으로 불러온다(토큰이 없으면 안내만 보이고 내용은 안 나온다). */
+function renderScripts() {
+  const box = $("msgList");
+  const intro = $("msgIntro");
+  if (!box) return;
+  const list = Array.isArray(state.scripts) ? state.scripts : [];
+  if (intro) intro.hidden = !list.length;
+  if (!list.length) {
+    let msg;
+    if (state.scriptsErr) msg = state.scriptsErr;
+    else if (state.mode === "ready") msg = "아직 등록된 응대 멘트가 없습니다. board/scripts.json 에 멘트를 넣어 주세요.";
+    else msg = "비공개 멘트는 보드 토큰 연결 후 표시됩니다.";
+    box.innerHTML = '<div class="empty"><div class="big">🔒 비공개 멘트</div><p>' + esc(msg) + "</p></div>";
+    return;
+  }
+  box.innerHTML = list.map(m => {
+    const id = String(m.id || "");
+    const open = state.openMsgs.has(id);
+    return '<article class="msg-card' + (open ? " open" : "") + '" data-msg="' + esc(id) + '">' +
+      '<h3 class="msg-title">' + esc(m.title || "응대 멘트") + "</h3>" +
+      (m.desc ? '<p class="msg-desc">' + esc(m.desc) + "</p>" : "") +
+      '<div class="msg-body"><p class="msg-text">' + esc(m.body || "") + "</p></div>" +
+      '<div class="msg-actions">' +
+        '<button type="button" class="msg-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+        '<button type="button" class="msg-copy" data-copy="' + esc(id) + '" aria-label="' + esc((m.title || "멘트") + " 클립보드에 복사") + '">' +
+          '<span aria-hidden="true">📋</span> 복사하기</button>' +
+      "</div>" +
+    "</article>";
+  }).join("");
+}
+
+/* 클립보드: 최신 API → iOS·구형 Safari용 execCommand 순서로 시도 */
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;";
+  document.body.appendChild(ta);
+  const sel = document.getSelection();
+  const saved = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+  let ok = false;
+  try {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand("copy");
+  } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (saved && sel) { try { sel.removeAllRanges(); sel.addRange(saved); } catch (e) {} }
+  return !!ok;
+}
+function copyToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function selectNodeText(el) {
+  if (!el) return;
+  try {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = document.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch (e) {}
+}
+async function copyMessage(id, btn) {
+  const m = (state.scripts || []).find(x => String(x.id) === String(id));
+  if (!m) return;
+  const text = String(m.body || "");
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    toast("클립보드에 복사했어요!");
+    if (btn) {
+      const old = btn.innerHTML;
+      btn.classList.add("copied");
+      btn.textContent = "✓ 복사했어요";
+      setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = old; }, 1600);
+    }
+    return;
+  }
+  const card = btn ? btn.closest(".msg-card") : null;
+  if (card) {
+    const cid = card.dataset.msg;
+    if (cid) state.openMsgs.add(cid);
+    card.classList.add("open");
+    const more = card.querySelector(".msg-more");
+    if (more) { more.textContent = "접기"; more.setAttribute("aria-expanded", "true"); }
+    selectNodeText(card.querySelector(".msg-text"));
+  }
+  toast("자동 복사가 안 됐어요. 칠해진 멘트를 길게 눌러 복사해 주세요.", 4000);
 }
 
 /* ---------------- 탁상용 작업 달력 ---------------- */
@@ -1757,6 +1928,7 @@ function bindEvents() {
         closeSheet(); closeClientSheet();
         state.token = ""; state.tasks = []; state.sha = null; state.lastSync = null;
         state.clients = []; state.clientSha = null; state.calYear = 0; state.calMonth = 0; state.selectedDate = null;
+        state.scripts = []; state.scriptsSha = null; state.scriptsErr = ""; state.openMsgs.clear();
         showLock("");
       }
     });
@@ -1860,6 +2032,23 @@ function bindEvents() {
     const d = +b.dataset.day;
     if (state.cfClosed.has(d)) state.cfClosed.delete(d); else state.cfClosed.add(d);
     b.setAttribute("aria-pressed", state.cfClosed.has(d) ? "true" : "false");
+  });
+
+  // 응대 멘트 탭
+  $("msgList").addEventListener("click", (e) => {
+    const card = e.target.closest(".msg-card");
+    if (!card) return;
+    const id = card.dataset.msg;
+    const copyBtn = e.target.closest(".msg-copy");
+    if (copyBtn) { copyMessage(copyBtn.dataset.copy || id, copyBtn); return; }
+    if (e.target.closest(".msg-more")) {
+      const open = !card.classList.contains("open");
+      card.classList.toggle("open", open);
+      if (id) { if (open) state.openMsgs.add(id); else state.openMsgs.delete(id); }
+      const more = card.querySelector(".msg-more");
+      more.textContent = open ? "접기" : "펼쳐보기";
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+    }
   });
 
   // 달력 탭
