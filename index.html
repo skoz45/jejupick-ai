@@ -556,16 +556,42 @@ section[id],main[id]{scroll-margin-top:88px}
 .drop b{display:block;font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
 .drop small{display:block;font-size:11.5px;font-weight:600;color:var(--muted-2);margin-top:3px}
 .drop svg{display:block;color:var(--orange-deep);margin:0 auto 7px}
-.files{display:grid;gap:8px;margin-top:10px}
-.file{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:7px 9px;background:#fff}
-.file .thumb{width:36px;height:36px;border-radius:8px;object-fit:cover;background:var(--cream-2);flex:0 0 auto;display:grid;place-items:center;color:var(--muted-2)}
-.file .fi{min-width:0;flex:1 1 auto}
-.file .nm{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.file .sz{display:block;font-size:10.5px;font-weight:600;color:var(--muted-2);margin-top:1px}
-.file button{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;
-  color:var(--muted);cursor:pointer;display:grid;place-items:center}
-.file button:hover{border-color:#E2570B;color:#E2570B}
+/* 사진별 카드 (썸네일 + 메뉴 이름 / 한 줄 설명 + 사진별 3초 체크) */
+.photos-wrap{margin-top:12px;min-width:0}
+.photos-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:8px}
+.photos-head b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.photos-head span{font-size:10.5px;font-weight:800;color:var(--orange-ink);background:var(--orange-soft);border-radius:999px;padding:3px 9px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(212px,100%),1fr));gap:10px}
+.photos>*{min-width:0}
+.pcard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px;display:grid;gap:7px;min-width:0}
+.pc-thumb{position:relative;border-radius:10px;overflow:hidden;background:var(--cream-2);aspect-ratio:3/2;
+  display:grid;place-items:center;min-width:0}
+.pc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-doc{color:var(--muted-2)}
+.pc-del{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:999px;border:0;
+  background:rgba(23,18,16,.6);color:#fff;display:grid;place-items:center;cursor:pointer;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.pc-del:hover{background:#E2570B}
+.pc-body{display:grid;gap:5px;min-width:0}
+.pc-name{display:block;font-size:10px;font-weight:600;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-out{display:block;font-size:10px;font-weight:800;color:var(--orange-ink);line-height:1.35;overflow-wrap:anywhere}
+.pc-out[hidden]{display:none}
+.pc-input{margin-top:0;padding:8px 10px;font-size:12.5px;border-radius:9px}
+.pc-chipblock{min-width:0}
+.pc-lbl{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;margin-bottom:3px}
+.pc-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0}
+.pc-seg.spice{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pc-seg button{width:100%;min-width:0;border:1px solid #EFDCCB;background:#fff;border-radius:8px;padding:6px 2px;
+  font:inherit;font-size:10.5px;font-weight:800;color:#9A8A7C;cursor:pointer;letter-spacing:-.03em;
+  white-space:normal;line-height:1.3;overflow-wrap:anywhere;transition:all .16s ease}
+.pc-seg button:hover{border-color:#FFC79E;color:var(--orange-ink)}
+.pc-seg button[aria-pressed="true"]{background:#FFF1E6;border-color:#FFB37F;color:var(--orange-ink);box-shadow:inset 0 0 0 1px #FFC79E}
+.pc-seg.spice button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 10px -6px rgba(255,107,26,.9)}
+.pc-note{margin:1px 0 0;font-size:10px;font-weight:600;color:var(--muted-2);line-height:1.45;overflow-wrap:anywhere}
+.pc-note b{color:var(--orange-ink);font-weight:800}
 
+.chk-note{margin-top:10px;font-size:11px;font-weight:600;color:var(--muted-2);line-height:1.6;overflow-wrap:anywhere}
+.chk-note b{font-weight:800;color:var(--ink-2)}
 .chk{margin-top:6px;padding:16px 14px 14px;border:1px solid #F7E3D2;border-radius:16px;background:linear-gradient(180deg,#FFFDFB,#FFF8F2);min-width:0}
 .chk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .chk-head b{font-size:13px;font-weight:800;letter-spacing:-.02em}
@@ -1379,11 +1405,18 @@ body.modal-open{overflow:hidden}
             <label class="drop" id="dropZone" for="fFiles">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
               <b>사진을 여기로 끌어다 놓거나, 눌러서 고르세요</b>
-              <small>휴대폰 사진 · 메뉴판 사진 · 여러 장 가능</small>
+              <small>휴대폰 사진 · 메뉴판 사진 · 여러 장 가능(나중에 더 고르셔도 됩니다)</small>
             </label>
             <input id="fFiles" name="files" type="file" accept="image/*,.pdf" multiple hidden>
-            <div class="files" id="fileList"></div>
             <p class="f-hint" id="fileHint" hidden></p>
+
+            <div class="photos-wrap" id="photosWrap" hidden>
+              <div class="photos-head">
+                <b>사진마다 메뉴 이름을 적어 주세요</b>
+                <span id="photoCount">0장</span>
+              </div>
+              <div class="photos" id="fileList"></div>
+            </div>
           </div>
 
           <div class="f-row">
@@ -1411,6 +1444,7 @@ body.modal-open{overflow:hidden}
               <span class="chk-q" id="q3"><i>3</i>1인분·최소 주문 안내</span>
               <input class="f-input" id="fMin" name="minorder" type="text" placeholder="예) 1인 1메뉴 / 2인 이상 주문" aria-labelledby="q3">
             </div>
+            <p class="chk-note">모든 사진이 같으면 여기서 한 번만 골라 주세요. 사진마다 다르면 <b>위 사진 카드</b>에서 한 장씩 따로 골라 주시면 됩니다(안 고른 사진은 이 공통 답이 그대로 쓰입니다).</p>
           </div>
 
           <div class="consent" id="consentBox">
@@ -1618,10 +1652,23 @@ body.modal-open{overflow:hidden}
        "storeName":    "매장 이름",                    // 필수
        "contact":      "카톡 닉네임 또는 연락처",        // 선택
        "memo":         "한 줄 메모",                    // 선택
-       "hiddenBroth":  "O" | "X",                     // 숨은 육수·원재료 사용 여부
-       "spiceLevel":   "순한맛"|"보통"|"매운맛"|"아주매운맛" | "",
+                       //  사진을 올리면 메모 뒤에 아래 블록이 자동으로 붙습니다
+                       //  [사진별 메뉴 · 3초 체크]
+                       //  1) 01_몸국_IMG_1234.jpg
+                       //     메뉴: 몸국 / 설명: 제주 향토 해장국 / 숨은육수: X / 맵기: 보통 (공통 체크)
+       "memoPhotoCount": 3,                            // 메모에 정리된 사진 수(0이면 사진 없음)
+       "hiddenBroth":  "O" | "X",                     // 숨은 육수·원재료 — 공통 3초 체크 값
+       "spiceLevel":   "순한맛"|"보통"|"매운맛"|"아주매운맛" | "",   // 공통 3초 체크 값
        "singleServing":"1인분·최소 주문 안내",          // 선택
-       "files": [ { "name":"사진.jpg", "mimeType":"image/jpeg", "size":123456, "base64":"..." } ],
+       "files": [ { "name":"01_몸국_IMG_1234.jpg",     // 01_메뉴명_원본파일명 (메뉴명 없으면 원본명)
+                    "originalName":"IMG_1234.jpg",
+                    "menu":"몸국", "description":"제주 향토 해장국",
+                    "hiddenBroth":"X", "spiceLevel":"보통",
+                    "mimeType":"image/jpeg", "size":123456, "base64":"..." } ],
+       "photos": [ { "order":1, "fileName":"01_몸국_IMG_1234.jpg", "originalName":"IMG_1234.jpg",
+                     "menu":"몸국", "description":"제주 향토 해장국",
+                     "hiddenBroth":"X", "spiceLevel":"보통",
+                     "checkFrom":"common" | "photo" } ],   // 사진별 값(안 읽어도 무해)
        "submittedAt":  "2026-12-16T07:20:00.000Z",     // ISO 8601 (UTC)
        "submittedAtKst":"2026-12-16 16:20",           // 보기 편한 한국시간
        "privacyConsent":"동의 (개인정보 수집·이용)",     // 개인정보 수집·이용 동의
@@ -1871,8 +1918,11 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     });
   }
 
-  var picked = [];            // 고른 파일
-  var answers = { stock: "X", spice: "" };
+  var picked = [];            // 고른 사진·파일 { id, file, menu, desc, stock, spice, url }
+  var photoSeq = 0;
+  var answers = { stock: "X", spice: "" };   // 공통 3초 체크
+  var photosWrap = document.getElementById("photosWrap");
+  var photoCount = document.getElementById("photoCount");
 
   /* 3초 체크 버튼 */
   Array.prototype.forEach.call(document.querySelectorAll(".seg"), function (group) {
@@ -1897,6 +1947,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     Array.prototype.forEach.call(dots, function (d, i) {
       d.classList.toggle("on", i < done);
     });
+    paintPhotoNotes();
   }
   if (elMin) elMin.addEventListener("input", paintDots);
 
@@ -1907,57 +1958,231 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     return (n / 1024 / 1024).toFixed(1) + " MB";
   }
 
-  function renderFiles() {
+  /* 파일 이름에 쓸 수 없는 글자만 안전하게 바꿉니다 */
+  function safeMenu(s) {
+    return String(s || "")
+      .replace(/[\r\n\t]+/g, " ")
+      .replace(/[\\/:*?"<>|]/g, "_")
+      .replace(/[\u0000-\u001f]/g, "")
+      .replace(/\s+/g, " ")
+      .replace(/_+/g, "_")
+      .replace(/^[\s._]+|[\s._]+$/g, "")
+      .slice(0, 24)
+      .trim();
+  }
+
+  /* 전송할 때 붙는 이름: 01_메뉴명_원본파일명 (메뉴명이 비면 원본 그대로) */
+  function outName(p, idx) {
+    var base = (p.file && p.file.name) ? p.file.name : "photo";
+    var menu = safeMenu(p.menu);
+    if (!menu) return base;
+    var n = String((idx + 1));
+    if (n.length < 2) n = "0" + n;
+    return n + "_" + menu + "_" + base;
+  }
+
+  function findPhoto(id) {
+    var hit = null;
+    picked.forEach(function (p) { if (String(p.id) === String(id)) hit = p; });
+    return hit;
+  }
+
+  function photoStock(p) { return p.stock || answers.stock || "X"; }
+  function photoSpice(p) { return p.spice || answers.spice || ""; }
+  function photoIsOwn(p) { return !!(p.stock || p.spice); }
+
+  /* 사진 카드 안의 안내문 — 공통 답이 바뀌면 같이 새로 그립니다 */
+  function paintPhotoNotes() {
+    if (!fileList) return;
+    Array.prototype.forEach.call(fileList.querySelectorAll(".pc-note"), function (note) {
+      var p = findPhoto(note.getAttribute("data-for"));
+      if (!p) return;
+      if (photoIsOwn(p)) {
+        var own = [];
+        if (p.stock) own.push("숨은육수 " + p.stock);
+        if (p.spice) own.push("맵기 " + p.spice);
+        note.innerHTML = "이 사진만 따로: <b>" + esc(own.join(" · ")) + "</b>";
+      } else {
+        note.innerHTML = "공통 체크 따름: 숨은육수 <b>" + esc(photoStock(p)) +
+          "</b> · 맵기 <b>" + esc(photoSpice(p) || "아직 없음") + "</b>";
+      }
+    });
+  }
+
+  /* 전송 이름 미리보기 갱신 */
+  function updateOut(p) {
+    if (!fileList) return;
+    var card = fileList.querySelector('.pcard[data-id="' + p.id + '"]');
+    if (!card) return;
+    var out = card.querySelector(".pc-out");
+    if (!out) return;
+    var menu = safeMenu(p.menu);
+    if (!menu) {
+      out.hidden = true;
+      out.textContent = "";
+      return;
+    }
+    out.hidden = false;
+    out.textContent = "전송 이름: " + outName(p, picked.indexOf(p));
+  }
+
+  /* 사진 한 장 = 카드 한 장 */
+  function chipBlock(label, group, opts, current, id, isSpice) {
+    var block = document.createElement("div");
+    block.className = "pc-chipblock";
+    var lb = document.createElement("span");
+    lb.className = "pc-lbl";
+    lb.textContent = label;
+    var seg = document.createElement("div");
+    seg.className = "pc-seg" + (isSpice ? " spice" : "");
+    seg.setAttribute("data-group", group);
+    seg.setAttribute("data-id", id);
+    opts.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o[1];
+      b.setAttribute("data-value", o[0]);
+      b.setAttribute("aria-pressed", current === o[0] ? "true" : "false");
+      b.setAttribute("aria-label", label + " " + o[0] + " (사진 " + (picked.indexOf(findPhoto(id)) + 1) + ")");
+      seg.appendChild(b);
+    });
+    block.appendChild(lb);
+    block.appendChild(seg);
+    return block;
+  }
+
+  function renderPhotos() {
     if (!fileList) return;
     fileList.innerHTML = "";
-    picked.forEach(function (f, idx) {
-      var row = document.createElement("div");
-      row.className = "file";
-      var thumb;
-      if (f.type && f.type.indexOf("image/") === 0) {
-        thumb = document.createElement("img");
-        thumb.className = "thumb";
-        thumb.alt = "";
-        thumb.src = URL.createObjectURL(f);
+    if (photosWrap) photosWrap.hidden = picked.length === 0;
+    if (photoCount) photoCount.textContent = picked.length + "장";
+
+    picked.forEach(function (p, idx) {
+      var card = document.createElement("div");
+      card.className = "pcard";
+      card.setAttribute("data-id", p.id);
+
+      var th = document.createElement("div");
+      th.className = "pc-thumb";
+      if (p.file.type && p.file.type.indexOf("image/") === 0) {
+        if (!p.url) p.url = URL.createObjectURL(p.file);
+        var im = document.createElement("img");
+        im.src = p.url;
+        im.alt = "사진 " + (idx + 1) + " 미리보기";
+        im.loading = "lazy";
+        th.appendChild(im);
       } else {
-        thumb = document.createElement("span");
-        thumb.className = "thumb";
-        thumb.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
+        th.innerHTML = '<svg class="pc-doc" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
       }
-      var info = document.createElement("span");
-      info.className = "fi";
-      var nm = document.createElement("span");
-      nm.className = "nm";
-      nm.textContent = f.name;
-      var sz = document.createElement("span");
-      sz.className = "sz";
-      sz.textContent = fmtSize(f.size);
-      info.appendChild(nm);
-      info.appendChild(sz);
       var del = document.createElement("button");
       del.type = "button";
-      del.setAttribute("aria-label", f.name + " 빼기");
-      del.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-      del.addEventListener("click", function () {
-        picked.splice(idx, 1);
-        renderFiles();
+      del.className = "pc-del";
+      del.setAttribute("data-del", p.id);
+      del.setAttribute("aria-label", "사진 " + (idx + 1) + " (" + p.file.name + ") 빼기");
+      del.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      th.appendChild(del);
+      card.appendChild(th);
+
+      var body = document.createElement("div");
+      body.className = "pc-body";
+
+      var nm = document.createElement("span");
+      nm.className = "pc-name";
+      nm.textContent = "사진 " + (idx + 1) + " · " + p.file.name;
+      body.appendChild(nm);
+
+      var mi = document.createElement("input");
+      mi.type = "text";
+      mi.className = "f-input pc-input";
+      mi.placeholder = "메뉴 이름 (예: 몸국)";
+      mi.value = p.menu || "";
+      mi.setAttribute("data-menu", p.id);
+      mi.setAttribute("aria-label", "사진 " + (idx + 1) + " 메뉴 이름");
+      mi.setAttribute("autocomplete", "off");
+      body.appendChild(mi);
+
+      var di = document.createElement("input");
+      di.type = "text";
+      di.className = "f-input pc-input";
+      di.placeholder = "한 줄 설명 (선택) 예) 제주 향토 해장국";
+      di.value = p.desc || "";
+      di.setAttribute("data-desc", p.id);
+      di.setAttribute("aria-label", "사진 " + (idx + 1) + " 한 줄 설명");
+      di.setAttribute("autocomplete", "off");
+      body.appendChild(di);
+
+      var out = document.createElement("span");
+      out.className = "pc-out";
+      out.hidden = !safeMenu(p.menu);
+      if (safeMenu(p.menu)) out.textContent = "전송 이름: " + outName(p, idx);
+      body.appendChild(out);
+
+      body.appendChild(chipBlock("숨은 육수·조미료", "stock",
+        [["O", "O · 씁니다"], ["X", "X · 안 씁니다"]], p.stock, p.id, false));
+      body.appendChild(chipBlock("맵기", "spice",
+        [["순한맛", "순한"], ["보통", "보통"], ["매운맛", "매운"], ["아주매운맛", "아주매운"]], p.spice, p.id, true));
+
+      var note = document.createElement("p");
+      note.className = "pc-note";
+      note.setAttribute("data-for", p.id);
+      body.appendChild(note);
+
+      card.appendChild(body);
+      fileList.appendChild(card);
+    });
+    paintPhotoNotes();
+  }
+
+  function removePhoto(id) {
+    var p = findPhoto(id);
+    if (!p) return;
+    if (p.url) { try { URL.revokeObjectURL(p.url); } catch (e) { /* 무시 */ } }
+    picked.splice(picked.indexOf(p), 1);
+    renderPhotos();
+  }
+
+  /* 카드 안에서 빼기 · 사진별 칩 · 메뉴 이름 입력 */
+  if (fileList) {
+    fileList.addEventListener("click", function (e) {
+      var del = e.target.closest("[data-del]");
+      if (del) { removePhoto(del.getAttribute("data-del")); return; }
+      var btn = e.target.closest(".pc-seg button");
+      if (!btn) return;
+      var seg = btn.closest(".pc-seg");
+      var p = findPhoto(seg.getAttribute("data-id"));
+      if (!p) return;
+      var group = seg.getAttribute("data-group");
+      var val = btn.getAttribute("data-value");
+      var next = (p[group] === val) ? "" : val;   // 한 번 더 누르면 해제(공통 답 따르기)
+      p[group] = next;
+      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", (next && b.getAttribute("data-value") === next) ? "true" : "false");
       });
-      row.appendChild(thumb);
-      row.appendChild(info);
-      row.appendChild(del);
-      fileList.appendChild(row);
+      paintPhotoNotes();
+    });
+
+    fileList.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.getAttribute("data-menu") !== null && t.getAttribute("data-menu") !== undefined) {
+        var p = findPhoto(t.getAttribute("data-menu"));
+        if (p) { p.menu = t.value; updateOut(p); }
+      } else if (t.getAttribute("data-desc") !== null && t.getAttribute("data-desc") !== undefined) {
+        var q = findPhoto(t.getAttribute("data-desc"));
+        if (q) q.desc = t.value;
+      }
     });
   }
 
   function addFiles(list) {
     var tooBig = [];
     Array.prototype.forEach.call(list, function (f) {
-      var dup = picked.some(function (p) { return p.name === f.name && p.size === f.size; });
+      var dup = picked.some(function (p) { return p.file.name === f.name && p.file.size === f.size; });
       if (dup) return;
       if (f.size > MAX_FILE) { tooBig.push(f.name); return; }
-      picked.push(f);
+      photoSeq++;
+      picked.push({ id: "p" + photoSeq, file: f, menu: "", desc: "", stock: "", spice: "", url: "" });
     });
-    renderFiles();
+    renderPhotos();
     if (fileHint) {
       if (tooBig.length) {
         fileHint.textContent = "사진 한 장은 8MB까지 올릴 수 있습니다. " + tooBig.join(", ") + " 은(는) 카톡으로 보내 주세요.";
@@ -2029,19 +2254,41 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     lines.push("개인정보 수집·이용 동의: 동의함");
     lines.push("한 줄 메모: " + (memo || "(없음)"));
     lines.push("");
-    lines.push("사장님 3초 체크");
+    lines.push("사장님 3초 체크 (공통)");
     lines.push("1. 숨은 육수·원재료: " + (answers.stock === "O" ? "O (씁니다)" : "X (안 씁니다)"));
     lines.push("2. 맵기: " + (answers.spice || "(아직 안 골랐어요)"));
     lines.push("3. 1인분·최소 주문: " + (min || "(없음)"));
     lines.push("");
     if (picked.length) {
-      lines.push("올린 사진·파일: " + picked.length + "개");
-      picked.forEach(function (f) { lines.push(" - " + f.name); });
+      lines.push("올린 사진·파일: " + picked.length + "장");
+      picked.forEach(function (p, i) {
+        var menu = (p.menu || "").trim();
+        var desc = (p.desc || "").trim();
+        lines.push(" " + (i + 1) + ") " + outName(p, i));
+        lines.push("    메뉴: " + (menu || "(안 적음)") + (desc ? " / 설명: " + desc : "") +
+          " · 숨은육수 " + photoStock(p) + " · 맵기 " + (photoSpice(p) || "(없음)") +
+          (photoIsOwn(p) ? " (사진별)" : " (공통)"));
+      });
       lines.push("(사진 원본은 카톡에서 함께 보내 주세요)");
     } else {
       lines.push("사진: 아직 없음 (카톡에서 보내 주세요)");
     }
     return lines.join("\n");
+  }
+
+  /* 사진별 메뉴·설명·3초 체크를 memo 칸에 읽기 좋게 정리합니다 */
+  function photoMemoBlock() {
+    if (!picked.length) return "";
+    var out = ["[사진별 메뉴 · 3초 체크]"];
+    picked.forEach(function (p, i) {
+      var menu = (p.menu || "").trim();
+      var desc = (p.desc || "").trim();
+      out.push((i + 1) + ") " + outName(p, i));
+      out.push("   메뉴: " + (menu || "(안 적음)") + (desc ? " / 설명: " + desc : "") +
+        " / 숨은육수: " + photoStock(p) + " / 맵기: " + (photoSpice(p) || "(없음)") +
+        " (" + (photoIsOwn(p) ? "사진별" : "공통") + " 체크)");
+    });
+    return out.join("\n");
   }
 
   function autoSizeSummary() {
@@ -2123,7 +2370,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     }
 
     // 주소가 있을 때 → Apps Script로 JSON 전송 (Drive 저장 + Sheets 기록용)
-    var total = picked.reduce(function (n, f) { return n + f.size; }, 0);
+    var total = picked.reduce(function (n, p) { return n + p.file.size; }, 0);
     if (total > MAX_TOTAL) {
       showResult("사진이 조금 많습니다",
         "한 번에 올리는 사진은 합계 20MB까지입니다. 사진을 몇 장 빼고 다시 눌러 주시거나, 아래 요약을 복사해서 <b>카톡 상담방</b>에 사진과 함께 보내 주세요.", true);
@@ -2131,14 +2378,33 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     }
 
     var now = new Date();
+    var memoBase = (elMemo.value || "").trim();
+    var photoBlock = photoMemoBlock();
+    var memoAll = photoBlock ? (memoBase ? memoBase + "\n\n" + photoBlock : photoBlock) : memoBase;
+
     var payload = {
       storeName: name,
       contact: (elContact && elContact.value ? elContact.value : "").trim(),
-      memo: (elMemo.value || "").trim(),
+      // 한 줄 메모 뒤에 사진별 메뉴·설명·3초 체크를 정리해 함께 보냅니다(기존 시트 memo 칸 그대로 사용).
+      memo: memoAll,
+      memoPhotoCount: picked.length,
       hiddenBroth: answers.stock === "O" ? "O" : "X",
       spiceLevel: answers.spice || "",
       singleServing: (elMin.value || "").trim(),
       files: [],
+      // 사진별 값(백엔드가 읽지 않아도 무해한 추가 필드)
+      photos: picked.map(function (p, i) {
+        return {
+          order: i + 1,
+          fileName: outName(p, i),
+          originalName: p.file.name,
+          menu: (p.menu || "").trim(),
+          description: (p.desc || "").trim(),
+          hiddenBroth: photoStock(p),
+          spiceLevel: photoSpice(p),
+          checkFrom: photoIsOwn(p) ? "photo" : "common"
+        };
+      }),
       submittedAt: now.toISOString(),
       submittedAtKst: kstStamp(now),
       privacyConsent: "동의 (개인정보 수집·이용)",
@@ -2150,14 +2416,20 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     var label = submitBtn.innerHTML;
 
     var chain = Promise.resolve();
-    picked.forEach(function (f, i) {
+    picked.forEach(function (p, i) {
       chain = chain.then(function () {
         submitBtn.textContent = "사진 담는 중… (" + (i + 1) + "/" + picked.length + ")";
-        return readAsBase64(f).then(function (b64) {
+        return readAsBase64(p.file).then(function (b64) {
           payload.files.push({
-            name: f.name,
-            mimeType: f.type || "application/octet-stream",
-            size: f.size,
+            // 01_메뉴명_원본파일명 (메뉴 이름이 비어 있으면 원본 파일명 그대로)
+            name: outName(p, i),
+            originalName: p.file.name,
+            menu: (p.menu || "").trim(),
+            description: (p.desc || "").trim(),
+            hiddenBroth: photoStock(p),
+            spiceLevel: photoSpice(p),
+            mimeType: p.file.type || "application/octet-stream",
+            size: p.file.size,
             base64: b64
           });
         });
@@ -2189,8 +2461,11 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         showResult("접수되었습니다",
           "확인하는 대로 <b>" + (payload.contact ? "남겨 주신 연락처" : "카톡") + "</b>로 답장드리겠습니다. 첫 편은 <b>무료</b>로 만들어 보여 드립니다.", true);
         form.reset();
+        picked.forEach(function (p) {
+          if (p.url) { try { URL.revokeObjectURL(p.url); } catch (e) { /* 무시 */ } }
+        });
         picked = [];
-        renderFiles();
+        renderPhotos();
         answers = { stock: "X", spice: "" };
         paintDots();
         if (consentErr) consentErr.hidden = true;
