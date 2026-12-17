@@ -556,7 +556,7 @@ section[id],main[id]{scroll-margin-top:88px}
 .drop b{display:block;font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em}
 .drop small{display:block;font-size:11.5px;font-weight:600;color:var(--muted-2);margin-top:3px}
 .drop svg{display:block;color:var(--orange-deep);margin:0 auto 7px}
-/* 사진별 카드 (썸네일 + 메뉴 이름 / 한 줄 설명 + 사진별 3초 체크) */
+/* 사진별 카드 (썸네일 + 메뉴·설명 + 숨은육수·맵기·1인분) */
 .photos-wrap{margin-top:12px;min-width:0}
 .photos-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:8px}
 .photos-head b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
@@ -587,28 +587,7 @@ section[id],main[id]{scroll-margin-top:88px}
 .pc-seg button:hover{border-color:#FFC79E;color:var(--orange-ink)}
 .pc-seg button[aria-pressed="true"]{background:#FFF1E6;border-color:#FFB37F;color:var(--orange-ink);box-shadow:inset 0 0 0 1px #FFC79E}
 .pc-seg.spice button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 10px -6px rgba(255,107,26,.9)}
-.pc-note{margin:1px 0 0;font-size:10px;font-weight:600;color:var(--muted-2);line-height:1.45;overflow-wrap:anywhere}
-.pc-note b{color:var(--orange-ink);font-weight:800}
 
-.chk-note{margin-top:10px;font-size:11px;font-weight:600;color:var(--muted-2);line-height:1.6;overflow-wrap:anywhere}
-.chk-note b{font-weight:800;color:var(--ink-2)}
-.chk{margin-top:6px;padding:16px 14px 14px;border:1px solid #F7E3D2;border-radius:16px;background:linear-gradient(180deg,#FFFDFB,#FFF8F2);min-width:0}
-.chk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.chk-head b{font-size:13px;font-weight:800;letter-spacing:-.02em}
-.chk-head .dots{display:flex;gap:3px}
-.chk-head .dots i{width:14px;height:3px;border-radius:2px;background:#F4DCC9;display:block}
-.chk-head .dots i.on{background:var(--orange)}
-.chk-q{display:block;font-size:13px;font-weight:800;color:var(--ink);margin:14px 0 8px;letter-spacing:-.02em}
-.chk-q i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--orange-ink);background:#fff;border:1px solid var(--orange-line);
-  border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0}
-.seg.spice{grid-template-columns:repeat(4,minmax(0,1fr))}
-.seg button{width:100%;min-width:0;border:1px solid #EFDCCB;background:#fff;border-radius:11px;padding:9px 6px;
-  font-size:12.5px;font-weight:800;color:#9A8A7C;cursor:pointer;letter-spacing:-.02em;transition:all .16s ease;
-  white-space:normal;line-height:1.35;overflow-wrap:anywhere}
-.seg button:hover{border-color:#FFC79E;color:var(--orange-ink)}
-.seg button[aria-pressed="true"]{background:#FFF1E6;border-color:#FFB37F;color:var(--orange-ink);box-shadow:inset 0 0 0 1px #FFC79E}
-.seg.spice button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 10px -6px rgba(255,107,26,.9)}
 .f-hint{margin-top:8px;font-size:11px;font-weight:600;color:#B4551B}
 
 /* 개인정보 수집·이용 동의 */
@@ -1362,7 +1341,7 @@ body.modal-open{overflow:hidden}
           <div class="apply-left-inner">
           <span class="eyebrow">사장님 접수</span>
           <h2>사진 한 장과 몇 번의 선택이면,<br>이번 주 콘텐츠가 나옵니다.</h2>
-          <p class="lead">촬영 방문도, 편집 프로그램도 필요 없습니다. 아래에 매장 이름만 적고 3초 체크를 눌러 주세요.</p>
+          <p class="lead">촬영 방문도, 편집 프로그램도 필요 없습니다. 매장 이름을 적고 사진을 올리신 뒤, 사진마다 메뉴와 몇 가지만 골라 주세요.</p>
           <div class="steps">
             <div class="step"><span class="n">01</span><div><b>접수하기</b><span>사진과 매장 이름, 몇 가지 선택만 해 주세요.</span></div></div>
             <div class="step"><span class="n">02</span><div><b>첫 편을 무료로 제작</b><span>보정한 사진과 17초 릴스를 먼저 보여 드립니다. 고칠 곳은 말씀만 하세요.</span></div></div>
@@ -1376,24 +1355,17 @@ body.modal-open{overflow:hidden}
           <div class="apply-facts">
             <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>첫 편은 무료로 만들어 드립니다</div>
             <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>약정 0개월 · 위약금 0원</div>
-            <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>선착순 10곳 · 5개 국어 QR 메뉴판 무료</div>
           </div>
         </div>
 
         <form class="form-card" id="applyForm" novalidate>
           <div class="fc-head">
-            <b>사장님 접수 · 3초 체크</b>
-            <span>선착순 10곳</span>
+            <b>사장님 접수</b>
           </div>
 
           <div class="f-row">
             <label class="f-label" for="fStore">매장 이름 <small>필수</small></label>
             <input class="f-input" id="fStore" name="store" type="text" placeholder="예) 제주 ○○국수" autocomplete="organization">
-          </div>
-
-          <div class="f-row">
-            <label class="f-label" for="fContact">답장 받으실 곳 <small>카톡 닉네임 또는 연락처</small></label>
-            <input class="f-input" id="fContact" name="contact" type="text" placeholder="예) 카톡 닉네임 ○○○ (전화번호도 괜찮아요)" autocomplete="off">
           </div>
 
           <div class="f-row">
@@ -1413,39 +1385,11 @@ body.modal-open{overflow:hidden}
 
             <div class="photos-wrap" id="photosWrap" hidden>
               <div class="photos-head">
-                <b>사진마다 메뉴 이름을 적어 주세요</b>
+                <b>사진마다 메뉴와 3가지만 골라 주세요</b>
                 <span id="photoCount">0장</span>
               </div>
               <div class="photos" id="fileList"></div>
             </div>
-          </div>
-
-          <div class="f-row">
-            <span class="f-label">사장님 3초 체크 <small>답만 골라 주세요</small></span>
-            <div class="chk">
-              <div class="chk-head">
-                <b>가게 정보 확인</b>
-                <span class="dots" id="chkDots" aria-hidden="true"><i></i><i></i><i></i></span>
-              </div>
-
-              <span class="chk-q" id="q1"><i>1</i>숨은 육수(조미료)를 쓰시나요?</span>
-              <div class="seg" role="group" aria-labelledby="q1" data-group="stock">
-                <button type="button" data-value="O" aria-pressed="false">O · 씁니다</button>
-                <button type="button" data-value="X" aria-pressed="true">X · 안 씁니다</button>
-              </div>
-
-              <span class="chk-q" id="q2"><i>2</i>맵기는 어느 정도인가요?</span>
-              <div class="seg spice" role="group" aria-labelledby="q2" data-group="spice">
-                <button type="button" data-value="순한맛" aria-pressed="false">순한맛</button>
-                <button type="button" data-value="보통" aria-pressed="false">보통</button>
-                <button type="button" data-value="매운맛" aria-pressed="false">매운맛</button>
-                <button type="button" data-value="아주매운맛" aria-pressed="false">아주매운맛</button>
-              </div>
-
-              <span class="chk-q" id="q3"><i>3</i>1인분·최소 주문 안내</span>
-              <input class="f-input" id="fMin" name="minorder" type="text" placeholder="예) 1인 1메뉴 / 2인 이상 주문" aria-labelledby="q3">
-            </div>
-            <p class="chk-note">모든 사진이 같으면 여기서 한 번만 골라 주세요. 사진마다 다르면 <b>위 사진 카드</b>에서 한 장씩 따로 골라 주시면 됩니다(안 고른 사진은 이 공통 답이 그대로 쓰입니다).</p>
           </div>
 
           <div class="consent" id="consentBox">
@@ -1456,7 +1400,7 @@ body.modal-open{overflow:hidden}
             <a class="consent-more js-privacy" href="#privacy">개인정보처리방침 전문 보기</a>
             <ul class="consent-list">
               <li><b>목적</b> 무료 체험·제작 상담 답변</li>
-              <li><b>항목</b> 매장명, 연락처·카톡 닉네임, 첨부 사진·메모</li>
+              <li><b>항목</b> 매장명, 첨부 사진·메모(메뉴 이름·맵기 등 선택 입력)</li>
               <li><b>보유 기간</b> 상담·제작 완료 후 1년 또는 파기 요청 시 즉시 파기</li>
               <li><b>거부권</b> 동의 거부 시 온라인 접수 제한 (카톡 상담은 가능)</li>
             </ul>
@@ -1468,7 +1412,7 @@ body.modal-open{overflow:hidden}
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
               접수하기
             </button>
-            <p id="hint">선착순 10곳 · 1회 무료 체험 · 약정 없음</p>
+            <p id="hint">1회 무료 체험 · 약정 없음</p>
           </div>
 
           <!-- 접수 결과 / 카톡 안내 (자동 접수가 연결되지 않았을 때 여기에 요약이 나옵니다) -->
@@ -1579,13 +1523,13 @@ body.modal-open{overflow:hidden}
       <ul>
         <li>무료 체험 접수 확인 및 제작 상담 답변</li>
         <li>릴스·쇼츠, 다국어 QR 메뉴판 제작을 위한 자료 확인</li>
-        <li>접수 내용에 대한 안내·회신 (카카오톡 1:1 상담, 연락처)</li>
+        <li>접수 내용에 대한 안내·회신 (카카오톡 1:1 상담)</li>
       </ul>
 
       <h4>2. 수집하는 개인정보 항목</h4>
       <div class="pd-table">
-        <div class="tr"><div class="th">필수</div><div class="td">매장명, 답장 받으실 연락처(카카오톡 닉네임 또는 전화번호), 개인정보 수집·이용 동의 여부</div></div>
-        <div class="tr"><div class="th">선택</div><div class="td">한 줄 메모, 첨부 사진·파일(메뉴판 사진 등), 숨은 육수·맵기·최소 주문 등 가게 정보</div></div>
+        <div class="tr"><div class="th">필수</div><div class="td">매장명, 개인정보 수집·이용 동의 여부</div></div>
+        <div class="tr"><div class="th">선택</div><div class="td">한 줄 메모, 첨부 사진·파일(메뉴판 사진 등), 숨은 육수·맵기·1인분 가능 여부 등 가게 정보</div></div>
         <div class="tr"><div class="th">자동 수집</div><div class="td">접수 일시, 접수한 페이지 주소 (서비스 운영·오류 확인 목적)</div></div>
       </div>
       <p>주민등록번호, 계좌번호, 카드번호 같은 민감한 정보는 받지 않습니다. 사진에 그런 정보가 보이면 가려 주세요.</p>
@@ -1624,7 +1568,7 @@ body.modal-open{overflow:hidden}
       </ul>
 
       <h4>9. 방침의 변경</h4>
-      <p>내용이 바뀌면 이 페이지에 시행일과 함께 올립니다. 중요한 변경이면 접수해 주신 연락처로도 알려 드립니다.</p>
+      <p>내용이 바뀌면 이 페이지에 시행일과 함께 올립니다. 중요한 변경이면 이 페이지와 카카오톡 1:1 상담방으로 미리 알려 드립니다.</p>
     </div>
     <div class="pd-foot">
       <button class="btn btn-primary" id="privacyOk" type="button">확인했습니다</button>
@@ -1650,26 +1594,27 @@ body.modal-open{overflow:hidden}
 
    ▶ 전송 JSON 필드 규격
      {
-       "storeName":    "매장 이름",                    // 필수
-       "contact":      "카톡 닉네임 또는 연락처",        // 선택
+       "storeName":    "매장 이름",                    // 필수 (유일한 필수 입력)
+       "contact":      "",                            // 빈 값 고정 — 접수 폼에서 입력칸을 뺐지만
+                                                       //   기존 Apps Script가 오류 없이 받도록 빈 문자열로 보냅니다
        "memo":         "한 줄 메모",                    // 선택
                        //  사진을 올리면 메모 뒤에 아래 블록이 자동으로 붙습니다
                        //  [사진별 메뉴 · 3초 체크]
                        //  1) 01_몸국_IMG_1234.jpg
-                       //     메뉴: 몸국 / 설명: 제주 향토 해장국 / 숨은육수: X / 맵기: 보통 (공통 체크)
+                       //     메뉴: 몸국 / 설명: 제주 향토 해장국
+                       //     숨은육수: X / 맵기: 보통 / 1인분: 1인분 가능
        "memoPhotoCount": 3,                            // 메모에 정리된 사진 수(0이면 사진 없음)
-       "hiddenBroth":  "O" | "X",                     // 숨은 육수·원재료 — 공통 3초 체크 값
-       "spiceLevel":   "순한맛"|"보통"|"매운맛"|"아주매운맛" | "",   // 공통 3초 체크 값
-       "singleServing":"1인분·최소 주문 안내",          // 선택
+       "hiddenBroth":  "O" | "X",                     // 사진별 값 — 맨 앞 사진에 고른 값(공통 칸 없음, 없으면 빈 값)
+       "spiceLevel":   "순한맛"|"보통"|"매운맛"|"아주매운맛" | "",   // 맨 앞 사진에 고른 값
+       "singleServing":"1인분 가능"|"2인 이상만"|"",   // 맨 앞 사진에 고른 값
        "files": [ { "name":"01_몸국_IMG_1234.jpg",     // 01_메뉴명_원본파일명 (메뉴명 없으면 원본명)
                     "originalName":"IMG_1234.jpg",
                     "menu":"몸국", "description":"제주 향토 해장국",
-                    "hiddenBroth":"X", "spiceLevel":"보통",
+                    "hiddenBroth":"X", "spiceLevel":"보통", "singleServing":"1인분 가능",
                     "mimeType":"image/jpeg", "size":123456, "base64":"..." } ],
        "photos": [ { "order":1, "fileName":"01_몸국_IMG_1234.jpg", "originalName":"IMG_1234.jpg",
                      "menu":"몸국", "description":"제주 향토 해장국",
-                     "hiddenBroth":"X", "spiceLevel":"보통",
-                     "checkFrom":"common" | "photo" } ],   // 사진별 값(안 읽어도 무해)
+                     "hiddenBroth":"X", "spiceLevel":"보통", "singleServing":"1인분 가능" } ],   // 사진별 값(안 읽어도 무해)
        "submittedAt":  "2026-12-16T07:20:00.000Z",     // ISO 8601 (UTC)
        "submittedAtKst":"2026-12-16 16:20",           // 보기 편한 한국시간
        "privacyConsent":"동의 (개인정보 수집·이용)",     // 개인정보 수집·이용 동의
@@ -1900,9 +1845,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   if (!form) return;
 
   var elStore = document.getElementById("fStore");
-  var elContact = document.getElementById("fContact");
   var elMemo = document.getElementById("fMemo");
-  var elMin = document.getElementById("fMin");
   var elFiles = document.getElementById("fFiles");
   var fileList = document.getElementById("fileList");
   var fileHint = document.getElementById("fileHint");
@@ -1920,7 +1863,6 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   var consentBox = document.getElementById("consentBox");
   var consentCk = document.getElementById("fConsent");
   var consentErr = document.getElementById("consentErr");
-  var dots = document.querySelectorAll("#chkDots i");
 
   if (consentCk) {
     consentCk.addEventListener("change", function () {
@@ -1930,49 +1872,23 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     });
   }
 
-  var picked = [];            // 고른 사진·파일 { id, file, menu, desc, stock, spice, url }
+  var picked = [];            // 고른 사진·파일 { id, file, menu, desc, stock, spice, serve, url }
   var photoSeq = 0;
-  var answers = { stock: "X", spice: "" };   // 공통 3초 체크
   var photosWrap = document.getElementById("photosWrap");
   var photoCount = document.getElementById("photoCount");
 
-  /* 3초 체크 버튼 */
-  Array.prototype.forEach.call(document.querySelectorAll(".seg"), function (group) {
-    var key = group.getAttribute("data-group");
-    group.addEventListener("click", function (e) {
-      var btn = e.target.closest("button");
-      if (!btn) return;
-      Array.prototype.forEach.call(group.querySelectorAll("button"), function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      answers[key] = btn.getAttribute("data-value");
-      paintDots();
-    });
-  });
+  /* 사진별 카드에서 고른 값을 읽어옵니다 (사진마다 따로 고르므로 공통 답은 없습니다) */
+  function photoStock(p) { return p.stock || ""; }
+  function photoSpice(p) { return p.spice || ""; }
+  function photoServe(p) { return p.serve || ""; }
 
-  /* 공통 3초 체크를 처음 상태(X · 맵기 미선택)로 되돌립니다 */
-  function resetCommonCheck() {
-    Array.prototype.forEach.call(document.querySelectorAll(".seg"), function (group) {
-      var key = group.getAttribute("data-group");
-      Array.prototype.forEach.call(group.querySelectorAll("button"), function (b) {
-        var def = (key === "stock" && b.getAttribute("data-value") === "X");
-        b.setAttribute("aria-pressed", def ? "true" : "false");
-      });
-    });
+  /* top-level 호환 필드(hiddenBroth 등)에 올릴 값 — 맨 앞 사진의 답, 없으면 빈 값 */
+  function firstCheck(key) {
+    for (var i = 0; i < picked.length; i++) {
+      if (picked[i][key]) return picked[i][key];
+    }
+    return "";
   }
-
-  function paintDots() {
-    if (!dots.length) return;
-    var done = 0;
-    if (answers.stock) done++;
-    if (answers.spice) done++;
-    if (elMin && elMin.value.trim()) done++;
-    Array.prototype.forEach.call(dots, function (d, i) {
-      d.classList.toggle("on", i < done);
-    });
-    paintPhotoNotes();
-  }
-  if (elMin) elMin.addEventListener("input", paintDots);
 
   /* 파일 고르기 */
   /* 파일 이름에 쓸 수 없는 글자만 안전하게 바꿉니다 */
@@ -2002,36 +1918,6 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     var hit = null;
     picked.forEach(function (p) { if (String(p.id) === String(id)) hit = p; });
     return hit;
-  }
-
-  function photoStock(p) { return p.stock || answers.stock || "X"; }
-  function photoSpice(p) { return p.spice || answers.spice || ""; }
-  function photoIsOwn(p) { return !!(p.stock || p.spice); }
-  /* 사진별 / 공통 / 섞임 — 어디서 온 답인지 정확히 표시합니다 */
-  function photoSource(p) {
-    if (p.stock && p.spice) return "photo";
-    if (!p.stock && !p.spice) return "common";
-    return "mixed";
-  }
-  function sourceLabel(p) {
-    var src = photoSource(p);
-    return src === "photo" ? "사진별" : (src === "common" ? "공통" : "사진별+공통");
-  }
-
-  /* 사진 카드 안의 안내문 — 공통 답이 바뀌면 같이 새로 그립니다 */
-  function paintPhotoNotes() {
-    if (!fileList) return;
-    Array.prototype.forEach.call(fileList.querySelectorAll(".pc-note"), function (note) {
-      var p = findPhoto(note.getAttribute("data-for"));
-      if (!p) return;
-      if (!photoIsOwn(p)) {
-        note.innerHTML = "공통 체크 따름: 숨은육수 <b>" + esc(photoStock(p)) +
-          "</b> · 맵기 <b>" + esc(photoSpice(p) || "아직 없음") + "</b>";
-      } else {
-        note.innerHTML = "숨은육수 <b>" + esc(photoStock(p)) + "</b>" + (p.stock ? " (사진)" : " (공통)") +
-          " · 맵기 <b>" + esc(photoSpice(p) || "아직 없음") + "</b>" + (p.spice ? " (사진)" : " (공통)");
-      }
-    });
   }
 
   /* 전송 이름 미리보기 갱신 */
@@ -2145,17 +2031,13 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       body.appendChild(chipBlock("숨은 육수·조미료", "stock",
         [["O", "O · 씁니다"], ["X", "X · 안 씁니다"]], p.stock, p.id, false));
       body.appendChild(chipBlock("맵기", "spice",
-        [["순한맛", "순한"], ["보통", "보통"], ["매운맛", "매운"], ["아주매운맛", "아주매운"]], p.spice, p.id, true));
-
-      var note = document.createElement("p");
-      note.className = "pc-note";
-      note.setAttribute("data-for", p.id);
-      body.appendChild(note);
+        [["순한맛", "순한맛"], ["보통", "보통"], ["매운맛", "매운"], ["아주매운맛", "아주매운"]], p.spice, p.id, true));
+      body.appendChild(chipBlock("1인분 가능 여부", "serve",
+        [["1인분 가능", "1인분 가능"], ["2인 이상만", "2인 이상만"]], p.serve, p.id, false));
 
       card.appendChild(body);
       fileList.appendChild(card);
     });
-    paintPhotoNotes();
   }
 
   function removePhoto(id) {
@@ -2178,12 +2060,11 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       if (!p) return;
       var group = seg.getAttribute("data-group");
       var val = btn.getAttribute("data-value");
-      var next = (p[group] === val) ? "" : val;   // 한 번 더 누르면 해제(공통 답 따르기)
+      var next = (p[group] === val) ? "" : val;   // 한 번 더 누르면 해제
       p[group] = next;
       Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
         b.setAttribute("aria-pressed", (next && b.getAttribute("data-value") === next) ? "true" : "false");
       });
-      paintPhotoNotes();
     });
 
     fileList.addEventListener("input", function (e) {
@@ -2205,7 +2086,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       if (dup) return;
       if (f.size > MAX_FILE) { tooBig.push(f.name); return; }
       photoSeq++;
-      picked.push({ id: "p" + photoSeq, file: f, menu: "", desc: "", stock: "", spice: "", url: "" });
+      picked.push({ id: "p" + photoSeq, file: f, menu: "", desc: "", stock: "", spice: "", serve: "", url: "" });
     });
     renderPhotos();
     if (fileHint) {
@@ -2270,29 +2151,23 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   function buildSummary() {
     var name = (elStore.value || "").trim();
     var memo = (elMemo.value || "").trim();
-    var min = (elMin.value || "").trim();
     var lines = [];
-    var contact = (elContact && elContact.value ? elContact.value : "").trim();
     lines.push("[제주픽 AI 사장님 접수]");
     lines.push("매장 이름: " + (name || "(아직 안 적었어요)"));
-    lines.push("답장 받으실 곳: " + (contact || "(없음)"));
     lines.push("개인정보 수집·이용 동의: 동의함");
     lines.push("한 줄 메모: " + (memo || "(없음)"));
     lines.push("");
-    lines.push("사장님 3초 체크 (공통)");
-    lines.push("1. 숨은 육수·원재료: " + (answers.stock === "O" ? "O (씁니다)" : "X (안 씁니다)"));
-    lines.push("2. 맵기: " + (answers.spice || "(아직 안 골랐어요)"));
-    lines.push("3. 1인분·최소 주문: " + (min || "(없음)"));
-    lines.push("");
     if (picked.length) {
       lines.push("올린 사진·파일: " + picked.length + "장");
+      lines.push("[사진별 메뉴 · 3초 체크]");
       picked.forEach(function (p, i) {
         var menu = (p.menu || "").trim();
         var desc = (p.desc || "").trim();
         lines.push(" " + (i + 1) + ") " + outName(p, i));
-        lines.push("    메뉴: " + (menu || "(안 적음)") + (desc ? " / 설명: " + desc : "") +
-          " · 숨은육수 " + photoStock(p) + " · 맵기 " + (photoSpice(p) || "(없음)") +
-          " (" + sourceLabel(p) + " 체크)");
+        lines.push("    메뉴: " + (menu || "(안 적음)") + (desc ? " / 설명: " + desc : ""));
+        lines.push("    숨은육수: " + (photoStock(p) || "(안 고름)") +
+          " / 맵기: " + (photoSpice(p) || "(안 고름)") +
+          " / 1인분: " + (photoServe(p) || "(안 고름)"));
       });
       lines.push("(사진 원본은 카톡에서 함께 보내 주세요)");
     } else {
@@ -2309,9 +2184,10 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       var menu = (p.menu || "").trim();
       var desc = (p.desc || "").trim();
       out.push((i + 1) + ") " + outName(p, i));
-      out.push("   메뉴: " + (menu || "(안 적음)") + (desc ? " / 설명: " + desc : "") +
-        " / 숨은육수: " + photoStock(p) + " / 맵기: " + (photoSpice(p) || "(없음)") +
-        " (" + sourceLabel(p) + " 체크)");
+      out.push("   메뉴: " + (menu || "(안 적음)") + (desc ? " / 설명: " + desc : ""));
+      out.push("   숨은육수: " + (photoStock(p) || "(안 고름)") +
+        " / 맵기: " + (photoSpice(p) || "(안 고름)") +
+        " / 1인분: " + (photoServe(p) || "(안 고름)"));
     });
     return out.join("\n");
   }
@@ -2409,13 +2285,15 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
 
     var payload = {
       storeName: name,
-      contact: (elContact && elContact.value ? elContact.value : "").trim(),
+      // 답장 받으실 곳 칸은 폼에서 빠졌지만, 기존 Apps Script가 오류 없이 받도록 빈 값으로 보냅니다.
+      contact: "",
       // 한 줄 메모 뒤에 사진별 메뉴·설명·3초 체크를 정리해 함께 보냅니다(기존 시트 memo 칸 그대로 사용).
       memo: memoAll,
       memoPhotoCount: picked.length,
-      hiddenBroth: answers.stock === "O" ? "O" : "X",
-      spiceLevel: answers.spice || "",
-      singleServing: (elMin.value || "").trim(),
+      // 공통 체크 칸이 없어졌으므로, 첫 사진에 고른 값을 올려 보냅니다(고른 값이 없으면 빈 값).
+      hiddenBroth: firstCheck("stock"),
+      spiceLevel: firstCheck("spice"),
+      singleServing: firstCheck("serve"),
       files: [],
       // 사진별 값(백엔드가 읽지 않아도 무해한 추가 필드)
       photos: picked.map(function (p, i) {
@@ -2427,7 +2305,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
           description: (p.desc || "").trim(),
           hiddenBroth: photoStock(p),
           spiceLevel: photoSpice(p),
-          checkFrom: photoSource(p)
+          singleServing: photoServe(p)
         };
       }),
       submittedAt: now.toISOString(),
@@ -2453,6 +2331,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
             description: (p.desc || "").trim(),
             hiddenBroth: photoStock(p),
             spiceLevel: photoSpice(p),
+            singleServing: photoServe(p),
             mimeType: p.file.type || "application/octet-stream",
             size: p.file.size,
             base64: b64
@@ -2484,16 +2363,13 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         } catch (err) { /* 응답이 비어 있어도 전송은 된 것으로 봅니다 */ }
         if (!ok) throw new Error("server said no");
         showResult("접수되었습니다",
-          "확인하는 대로 <b>" + (payload.contact ? "남겨 주신 연락처" : "카톡") + "</b>로 답장드리겠습니다. 첫 편은 <b>무료</b>로 만들어 보여 드립니다.", true);
+          "확인하는 대로 <b>카톡</b>으로 답장드리겠습니다. 첫 편은 <b>무료</b>로 만들어 보여 드립니다.", true);
         form.reset();
         picked.forEach(function (p) {
           if (p.url) { try { URL.revokeObjectURL(p.url); } catch (e) { /* 무시 */ } }
         });
         picked = [];
         renderPhotos();
-        answers = { stock: "X", spice: "" };
-        resetCommonCheck();
-        paintDots();
         if (consentErr) consentErr.hidden = true;
         if (consentBox) consentBox.classList.remove("is-bad");
         if (fileHint) fileHint.hidden = true;
