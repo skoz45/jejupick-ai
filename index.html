@@ -2261,7 +2261,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       return;
     }
 
-    summary.value = buildSummary();
+    var sentSummary = summary.value = buildSummary();
 
     // 아직 주소가 비어 있을 때 → 조용히 카톡 안내로 넘어갑니다 (오류 화면 없음)
     if (!APPS_SCRIPT_URL) {
@@ -2365,6 +2365,8 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         showResult("접수되었습니다",
           "확인하는 대로 <b>카톡</b>으로 답장드리겠습니다. 첫 편은 <b>무료</b>로 만들어 보여 드립니다.", true);
         form.reset();
+        // 보낸 접수 내용을 성공 화면에 그대로 남겨 둡니다(카톡으로 다시 보낼 때 사용)
+        summary.value = sentSummary;
         picked.forEach(function (p) {
           if (p.url) { try { URL.revokeObjectURL(p.url); } catch (e) { /* 무시 */ } }
         });
