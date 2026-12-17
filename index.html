@@ -350,6 +350,22 @@ section[id],main[id]{scroll-margin-top:88px}
 .chlist .t small{display:block;font-size:11px;font-weight:600;color:var(--muted-2);margin-top:2px;letter-spacing:-.01em}
 .chlist .st{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:999px;padding:3px 8px}
 
+/* 보내 주실 것 */
+.send-guide{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--sh-1);padding:30px 32px 28px;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px 40px;align-items:start}
+.send-guide .sg-head .eyebrow{margin-bottom:12px}
+.send-guide .sg-head h3{font-size:clamp(19px,2.1vw,24px);font-weight:800;letter-spacing:-.04em;line-height:1.36}
+.send-guide .sg-head p{margin-top:10px;font-size:13.5px;line-height:1.72;color:var(--muted);font-weight:500}
+.send-guide .sg-list{display:grid;gap:0}
+.send-guide .sg-list li{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.send-guide .sg-list li:first-child{border-top:0;padding-top:0}
+.send-guide .sg-list .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:var(--orange-soft);color:var(--orange-ink);font-size:11.5px;font-weight:800;letter-spacing:.02em;margin-top:1px}
+.send-guide .sg-list b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.45}
+.send-guide .sg-list .tx{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.65;
+  margin-top:3px;letter-spacing:-.01em}
+
 /* ── work strip ────────────────────────────────── */
 .work-strip{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .work-card{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
@@ -715,6 +731,7 @@ body.modal-open{overflow:hidden}
   .work-strip{grid-template-columns:1fr 1fr}
   .showcase{grid-template-columns:1fr;gap:20px}
   .showcase .vid{max-width:260px;margin-inline:auto}
+  .send-guide{grid-template-columns:1fr;gap:22px;padding:26px 24px}
 }
 @media (max-width:720px){
   .wrap{width:calc(100% - 40px)}
@@ -749,6 +766,9 @@ body.modal-open{overflow:hidden}
   .qr-compare{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr;gap:10px}
   .showcase{padding:18px;border-radius:20px}
+  .send-guide{padding:22px 18px;border-radius:22px}
+  .send-guide .sg-list b{font-size:13px}
+  .send-guide .sg-list .tx{font-size:12px}
   .ba2{gap:8px}
   .ba2 figcaption{font-size:10.5px;padding:8px 9px;gap:6px}
   .ba2 .ba-tag{font-size:9px;padding:2px 6px}
@@ -1073,6 +1093,38 @@ body.modal-open{overflow:hidden}
           </a>
         </div>
       </article>
+    </div>
+
+    <!-- 보내 주실 것 안내 -->
+    <div class="send-guide">
+      <div class="sg-head">
+        <span class="eyebrow">보내 주실 것</span>
+        <h3>새로 찍으실 필요 없습니다.<br>있는 사진과 메뉴로 시작합니다.</h3>
+        <p>받은 사진과 메뉴는 저희가 다시 구성해 주기적으로 올려 드립니다. 새 메뉴가 나왔을 때만 짧게 찍어 보내 주세요.</p>
+      </div>
+      <ul class="sg-list">
+        <li>
+          <span class="n">01</span>
+          <div>
+            <b>기존 사진·메뉴 그대로</b>
+            <span class="tx">새로 찍지 않으셔도 됩니다. 가게에 있던 사진과 메뉴로 계속 새 콘텐츠를 만들어 올려 드립니다.</span>
+          </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div>
+            <b>새 메뉴는 10초 영상이면 충분합니다</b>
+            <span class="tx">주방에서 테이블까지 음식을 옮기며 한 손으로 찍은 것처럼, 연출 없이 자연스럽게 보내 주세요. 편집은 저희가 합니다.</span>
+          </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div>
+            <b>손님 얼굴은 모두 모자이크·삭제</b>
+            <span class="tx">손님 얼굴이 찍혀도 전부 모자이크·삭제 처리합니다. 손님께 따로 양해를 구하지 않고 찍으셔도 됩니다.</span>
+          </div>
+        </li>
+      </ul>
     </div>
 
     <!-- 이번 주 작업: 릴스 + 사진 -->
