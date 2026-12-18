@@ -267,13 +267,14 @@ section[id],main[id]{scroll-margin-top:88px}
 .card .card-foot a{display:inline-flex;align-items:center;gap:5px;color:var(--orange-deep);font-weight:800}
 .reel-media{position:relative;overflow:hidden;flex:0 0 auto;aspect-ratio:1/.72;background:#0d0a08}
 .reel-media img{width:100%;height:100%;object-fit:cover;object-position:center 14%}
+.reel-media video{width:100%;height:100%;object-fit:cover;object-position:center 0%}
 .reel-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 26%,transparent 62%,rgba(0,0,0,.55))}
 .reel-tag{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;
   padding:6px 10px;border-radius:999px;background:rgba(20,14,10,.6);backdrop-filter:blur(8px);
   color:#FFD9BC;font-size:10.5px;font-weight:800;letter-spacing:.02em}
 .reel-tag .live{width:5px;height:5px;border-radius:50%;background:#FF7A2F;box-shadow:0 0 0 3px rgba(255,122,47,.24)}
 .reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;width:52px;height:52px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff}
+  border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;text-decoration:none}
 .reel-body{padding:20px 22px 22px;color:#fff;display:flex;flex-direction:column;flex:1 1 auto}
 .reel-body .k{font-size:11px;font-weight:800;letter-spacing:.12em;color:#FF9B57}
 .reel-body h3{color:#fff;margin-top:8px}
@@ -1069,16 +1070,18 @@ body.modal-open{overflow:hidden}
       <article class="card card-reel">
         <div class="reel-media">
           <span class="reel-tag"><i class="live"></i>실제 발행 사례</span>
-          <span class="reel-play"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2c0 .9 1 1.5 1.8 1L20.2 13c.8-.5.8-1.6 0-2.1L9.8 4.4C9 3.9 8 4.5 8 5.4Z"/></svg></span>
-          <img src="assets/case-hyeongnim.jpg" alt="형님짬뽕 릴스 썸네일" loading="lazy">
+          <a class="reel-play" href="https://www.instagram.com/reel/DhE5-5Wg8jQ/" target="_blank" rel="noopener" aria-label="인스타그램에서 종달돌담피자 음료 릴스 보기"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2c0 .9 1 1.5 1.8 1L20.2 13c.8-.5.8-1.6 0-2.1L9.8 4.4C9 3.9 8 4.5 8 5.4Z"/></svg></a>
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/reel-jongdal-drink-poster.jpg" aria-label="종달돌담피자 수제 쉐이크 &amp; 에이드 릴스">
+            <source src="assets/reel-jongdal-drink.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="reel-body">
-          <span class="k">17초 세로 릴스 · 1080 × 1920</span>
-          <h3>형님짬뽕</h3>
-          <p>서귀포시 성산읍 · 중식</p>
+          <span class="k">15초 세로 릴스 · 1080 × 1920</span>
+          <h3>종달돌담피자</h3>
+          <p>제주시 구좌읍 · 수제 쉐이크 &amp; 에이드</p>
           <div class="reel-foot">
-            <span>자막 · 가격 · 위치 자동 삽입</span>
-            <a class="go" href="https://www.instagram.com/reel/Dg9LFmVsO4w/" target="_blank" rel="noopener">릴스 보기
+            <span>자막 · 메뉴명 · 위치 자동 삽입</span>
+            <a class="go" href="https://www.instagram.com/reel/DhE5-5Wg8jQ/" target="_blank" rel="noopener">릴스 보기
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </div>
@@ -1240,7 +1243,6 @@ body.modal-open{overflow:hidden}
     </div>
     <p class="past-reels">지난 릴스 더 보기 —
       <a href="https://www.instagram.com/reel/Dg7d-Fehs0O/" target="_blank" rel="noopener">종달돌담피자 ↗</a> ·
-      <a href="https://www.instagram.com/reel/Dg9LFmVsO4w/" target="_blank" rel="noopener">형님짬뽕 ↗</a> ·
       <a href="https://www.instagram.com/reel/Dg9h32pBXWs/" target="_blank" rel="noopener">아구듬뿍 &amp; 알곤마니 ↗</a>
     </p>
   </div>
