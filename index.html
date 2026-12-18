@@ -543,6 +543,7 @@ section[id],main[id]{scroll-margin-top:88px}
 .f-row{margin-top:16px}
 .f-label{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .f-label small{font-weight:600;color:var(--muted-2);font-size:11.5px;margin-left:5px;letter-spacing:0}
+.f-label .f-warn{display:inline-block;margin-left:6px;font-style:normal;font-size:11.5px;font-weight:800;color:#D7261B;letter-spacing:-.01em;line-height:1.35}
 .f-input,.f-textarea{display:block;width:100%;max-width:100%;min-width:0;margin-top:8px;border:1px solid var(--line-2);border-radius:12px;
   padding:12px 14px;font:inherit;font-size:14px;color:var(--ink);background:#FFFCF9;letter-spacing:-.01em;
   transition:border-color .18s ease, box-shadow .18s ease, background .18s ease}
@@ -589,6 +590,27 @@ section[id],main[id]{scroll-margin-top:88px}
 .pc-seg.spice button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 10px -6px rgba(255,107,26,.9)}
 
 .f-hint{margin-top:8px;font-size:11px;font-weight:600;color:#B4551B}
+
+/* 사진 카드 — 위→아래 순서대로 필수 항목을 확인합니다 */
+.pc-err{display:block;font-size:10.5px;font-weight:800;color:#D7261B;line-height:1.35;letter-spacing:-.01em;margin:0 0 1px}
+.pc-err[hidden]{display:none}
+.pcard.is-bad{border-color:#E2570B;box-shadow:0 0 0 4px rgba(226,87,11,.10)}
+.pc-seg.is-bad{border-radius:9px;box-shadow:0 0 0 3px rgba(226,87,11,.12)}
+.pc-seg.is-bad button{border-color:#E2570B;color:#B4551B}
+.pc-seg.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shake{animation:pcShake .36s ease}
+@keyframes pcShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+
+/* 화면 아래 잠깐 뜨는 안내 (반복 alert 대신) */
+.form-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:9999;
+  max-width:calc(100% - 28px);background:#20140E;color:#fff;border-radius:12px;padding:11px 15px;
+  font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;text-align:center;
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.65);opacity:0;pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease}
+.form-toast.on{opacity:1;transform:translate(-50%,0)}
+/* 모바일에서는 오른쪽 아래 떠 있는 버튼을 가리지 않게 조금 위에 띄웁니다 */
+@media (max-width:720px){.form-toast{bottom:96px}}
 
 /* 개인정보 수집·이용 동의 */
 .consent{margin-top:16px;padding:14px 14px 13px;border:1px solid var(--line-2);border-radius:14px;background:#FFFDFB;min-width:0;
@@ -1392,7 +1414,7 @@ body.modal-open{overflow:hidden}
           </div>
 
           <div class="f-row">
-            <label class="f-label" for="fStore">매장 이름 <small>필수</small></label>
+            <label class="f-label" for="fStore">매장 이름 <small>필수</small> <em class="f-warn">매장명은 정확히 넣으셔야 됩니다</em></label>
             <input class="f-input" id="fStore" name="store" type="text" placeholder="예) 제주 ○○국수" autocomplete="organization">
           </div>
 
@@ -1620,6 +1642,8 @@ body.modal-open{overflow:hidden}
   </div>
 </dialog>
 
+<div class="form-toast" id="formToast" role="status" aria-live="polite"></div>
+
 <script>
 /* ══════════════════════════════════════════════════════════════════
    ★ 접수 폼 전송 주소 (여기 한 곳만 바꾸면 됩니다)
@@ -1650,7 +1674,7 @@ body.modal-open{overflow:hidden}
        "memoPhotoCount": 3,                            // 메모에 정리된 사진 수(0이면 사진 없음)
        "hiddenBroth":  "O" | "X",                     // 사진별 값 — 맨 앞 사진에 고른 값(공통 칸 없음, 없으면 빈 값)
        "spiceLevel":   "순한맛"|"보통"|"매운맛"|"아주매운맛" | "",   // 맨 앞 사진에 고른 값
-       "singleServing":"1인분 가능"|"2인 이상만"|"",   // 맨 앞 사진에 고른 값
+       "singleServing":"1인분 가능"|"2인 이상만"|"단품 정량"|"",   // 맨 앞 사진에 고른 값
        "files": [ { "name":"01_몸국_IMG_1234.jpg",     // 01_메뉴명_원본파일명 (메뉴명 없으면 원본명)
                     "originalName":"IMG_1234.jpg",
                     "menu":"몸국", "description":"제주 향토 해장국",
@@ -1982,14 +2006,14 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   }
 
   /* 사진 한 장 = 카드 한 장 */
-  function chipBlock(label, group, opts, current, id, isSpice) {
+  function chipBlock(label, group, opts, current, id, mod) {
     var block = document.createElement("div");
     block.className = "pc-chipblock";
     var lb = document.createElement("span");
     lb.className = "pc-lbl";
     lb.textContent = label;
     var seg = document.createElement("div");
-    seg.className = "pc-seg" + (isSpice ? " spice" : "");
+    seg.className = "pc-seg" + (mod ? " " + mod : "");
     seg.setAttribute("data-group", group);
     seg.setAttribute("data-id", id);
     opts.forEach(function (o) {
@@ -2056,6 +2080,14 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       mi.setAttribute("autocomplete", "off");
       body.appendChild(mi);
 
+      var mErr = document.createElement("span");
+      mErr.className = "pc-err";
+      mErr.setAttribute("data-err", "menu");
+      mErr.setAttribute("role", "alert");
+      mErr.textContent = "메뉴 이름을 넣어 주세요.";
+      mErr.hidden = true;
+      body.appendChild(mErr);
+
       var di = document.createElement("input");
       di.type = "text";
       di.className = "f-input pc-input";
@@ -2072,12 +2104,22 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       if (safeMenu(p.menu)) out.textContent = "전송 이름: " + outName(p, idx);
       body.appendChild(out);
 
-      body.appendChild(chipBlock("숨은 육수·조미료", "stock",
-        [["O", "O · 씁니다"], ["X", "X · 안 씁니다"]], p.stock, p.id, false));
+      var stockBlock = chipBlock("숨은 육수·조미료", "stock",
+        [["O", "O · 씁니다"], ["X", "X · 안 씁니다"]], p.stock, p.id, "");
+      body.appendChild(stockBlock);
+
+      var sErr = document.createElement("span");
+      sErr.className = "pc-err";
+      sErr.setAttribute("data-err", "stock");
+      sErr.setAttribute("role", "alert");
+      sErr.textContent = "숨은 육수·조미료를 체크해 주세요.";
+      sErr.hidden = true;
+      body.appendChild(sErr);
+
       body.appendChild(chipBlock("맵기", "spice",
-        [["순한맛", "순한맛"], ["보통", "보통"], ["매운맛", "매운"], ["아주매운맛", "아주매운"]], p.spice, p.id, true));
+        [["순한맛", "순한맛"], ["보통", "보통"], ["매운맛", "매운"], ["아주매운맛", "아주매운"]], p.spice, p.id, "spice"));
       body.appendChild(chipBlock("1인분 가능 여부", "serve",
-        [["1인분 가능", "1인분 가능"], ["2인 이상만", "2인 이상만"]], p.serve, p.id, false));
+        [["1인분 가능", "1인분 가능"], ["2인 이상만", "2인 이상만"], ["단품 정량", "단품 정량"]], p.serve, p.id, "three"));
 
       card.appendChild(body);
       fileList.appendChild(card);
@@ -2092,8 +2134,138 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     renderPhotos();
   }
 
+  /* ───── 사진 카드 위→아래 순서 확인 ─────
+     칸 순서: 1) 메뉴 이름(필수) 2) 한 줄 설명(선택) 3) 숨은 육수·조미료(필수) 4) 맵기 5) 1인분
+     아래 칸을 누르거나 포커스하려 할 때, 그 위의 필수 칸이 비어 있으면 그 칸으로 되돌립니다. */
+  var formToast = document.getElementById("formToast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!formToast) return;
+    formToast.textContent = msg;
+    formToast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { formToast.classList.remove("on"); }, 3000);
+  }
+
+  function cardOf(el) {
+    var card = (el && el.closest) ? el.closest(".pcard") : null;
+    if (!card || !fileList || !fileList.contains(card)) return null;
+    var p = findPhoto(card.getAttribute("data-id"));
+    if (!p) return null;
+    return { card: card, p: p };
+  }
+
+  /* 카드 안에서 이 요소가 몇 번째 칸인지 (메뉴·빼기 버튼은 0) */
+  function stepOf(el) {
+    if (!el || !el.closest) return 0;
+    if (el.matches("[data-menu]")) return 1;
+    if (el.matches("[data-desc]")) return 2;
+    var seg = el.closest(".pc-seg");
+    if (!seg) return 0;
+    var g = seg.getAttribute("data-group");
+    if (g === "stock") return 3;
+    if (g === "spice") return 4;
+    if (g === "serve") return 5;
+    return 0;
+  }
+
+  function shake(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove("shake");
+    void el.offsetWidth;      /* 애니메이션을 다시 틀기 위한 한 번의 되그리기 */
+    el.classList.add("shake");
+  }
+
+  /* 경고를 지웁니다 — step 을 주면 그 칸만, 안 주면 카드 전체 */
+  function clearErr(card, step) {
+    if (!card) return;
+    var names = (step === 1) ? ["menu"] : (step === 3) ? ["stock"] : ["menu", "stock"];
+    names.forEach(function (n) {
+      var e = card.querySelector('[data-err="' + n + '"]');
+      if (e) e.hidden = true;
+    });
+    if (step === 1 || step === undefined) {
+      var mi = card.querySelector("[data-menu]");
+      if (mi) { mi.classList.remove("is-bad"); mi.removeAttribute("aria-invalid"); }
+    }
+    if (step === 3 || step === undefined) {
+      var seg = card.querySelector('.pc-seg[data-group="stock"]');
+      if (seg) seg.classList.remove("is-bad");
+    }
+    if (!card.querySelector(".pc-err:not([hidden])") && !card.querySelector(".f-input.is-bad")) {
+      card.classList.remove("is-bad");
+    }
+  }
+
+  /* 경고 문구 + 빨간 테두리 + 토스트 + 그 칸으로 스크롤·포커스 */
+  function warnCard(card, step) {
+    if (!card) return;
+    card.classList.add("is-bad");
+    var msg = (step === 1) ? "메뉴 이름을 넣어 주세요." : "숨은 육수·조미료를 체크해 주세요.";
+    var e = card.querySelector('[data-err="' + (step === 1 ? "menu" : "stock") + '"]');
+    if (e) e.hidden = false;
+    var target = null;
+    if (step === 1) {
+      target = card.querySelector("[data-menu]");
+      if (target) {
+        target.classList.add("is-bad");
+        target.setAttribute("aria-invalid", "true");
+      }
+    } else {
+      target = card.querySelector('.pc-seg[data-group="stock"]');
+      if (target) target.classList.add("is-bad");
+    }
+    shake(target);
+    showToast(msg);
+    if (target && target.scrollIntoView) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (step === 1 && target && target.focus) {
+      target.focus({ preventScroll: true });
+    } else if (target) {
+      var firstBtn = target.querySelector ? target.querySelector("button") : null;
+      if (firstBtn) firstBtn.focus({ preventScroll: true });
+    }
+  }
+
+  /* 위에서부터 순서대로 — 첫 번째 미입력 필수 칸(1 또는 3), 다 채우면 0 */
+  function firstInvalidStep(p) {
+    if (!(p.menu || "").trim()) return 1;   /* 2번 한 줄 설명은 선택이라 건너뜁니다 */
+    if (!photoStock(p)) return 3;
+    return 0;
+  }
+
+  /* 이 칸을 건드리려는데 그 위의 필수 칸이 비었으면 경고하고 막습니다 */
+  function gateCard(hit, targetStep) {
+    if (!hit || targetStep <= 1) return false;      /* 메뉴 이름 칸 자체는 막지 않습니다 */
+    if (!(hit.p.menu || "").trim()) { warnCard(hit.card, 1); return true; }
+    if (targetStep > 3 && !photoStock(hit.p)) { warnCard(hit.card, 3); return true; }
+    return false;
+  }
+
   /* 카드 안에서 빼기 · 사진별 칩 · 메뉴 이름 입력 */
   if (fileList) {
+    /* 누르는 순간과 포커스가 가는 순간 모두 확인합니다 */
+    fileList.addEventListener("pointerdown", function (e) {
+      var hit = cardOf(e.target);
+      if (!hit) return;
+      var step = stepOf(e.target);
+      if (!step) return;
+      if (gateCard(hit, step)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    fileList.addEventListener("focusin", function (e) {
+      var hit = cardOf(e.target);
+      if (!hit) return;
+      var step = stepOf(e.target);
+      if (!step) return;
+      gateCard(hit, step);
+    }, true);
+
     fileList.addEventListener("click", function (e) {
       var del = e.target.closest("[data-del]");
       if (del) { removePhoto(del.getAttribute("data-del")); return; }
@@ -2103,19 +2275,29 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       var p = findPhoto(seg.getAttribute("data-id"));
       if (!p) return;
       var group = seg.getAttribute("data-group");
+      var hit = cardOf(btn);
+      /* 위→아래 순서 강제: 메뉴 이름·숨은 육수·조미료를 건너뛰고 고를 수 없습니다 */
+      if (hit && gateCard(hit, stepOf(btn))) return;
       var val = btn.getAttribute("data-value");
       var next = (p[group] === val) ? "" : val;   // 한 번 더 누르면 해제
       p[group] = next;
       Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
         b.setAttribute("aria-pressed", (next && b.getAttribute("data-value") === next) ? "true" : "false");
       });
+      /* 고른 칸의 경고는 바로 지웁니다 */
+      if (hit && group === "stock" && next) clearErr(hit.card, 3);
     });
 
     fileList.addEventListener("input", function (e) {
       var t = e.target;
       if (t.getAttribute("data-menu") !== null && t.getAttribute("data-menu") !== undefined) {
         var p = findPhoto(t.getAttribute("data-menu"));
-        if (p) { p.menu = t.value; updateOut(p); }
+        if (p) {
+          p.menu = t.value;
+          updateOut(p);
+          var hit = cardOf(t);
+          if (hit && (t.value || "").trim()) clearErr(hit.card, 1);
+        }
       } else if (t.getAttribute("data-desc") !== null && t.getAttribute("data-desc") !== undefined) {
         var q = findPhoto(t.getAttribute("data-desc"));
         if (q) q.desc = t.value;
@@ -2357,6 +2539,16 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       return;
     }
     elStore.classList.remove("is-bad");
+
+    /* 사진 카드도 같은 순서로 검사합니다 — 미입력 카드가 있으면 확인 모달을 띄우지 않고
+       그 카드의 그 항목으로 이동해 경고합니다. (한 줄 설명만 비어 있으면 통과) */
+    for (var ci = 0; ci < picked.length; ci++) {
+      var cp = picked[ci];
+      var badStep = firstInvalidStep(cp);
+      if (!badStep) continue;
+      var badCard = fileList ? fileList.querySelector('.pcard[data-id="' + cp.id + '"]') : null;
+      if (badCard) { warnCard(badCard, badStep); return; }
+    }
 
     /* 개인정보 수집·이용 동의는 필수입니다 — 오류 화면 대신 체크박스 옆에 안내합니다 */
     if (!consented) {
