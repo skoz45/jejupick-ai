@@ -43,7 +43,7 @@ python3 -m http.server 8080
 
 ### 배포 후 반드시 확인할 것
 
-- 저장소 이름이 `jejupick-ai`가 아니면 `index.html`의 **canonical·og:url·og:image·JSON-LD 안의 URL 4곳**과 `robots.txt`·`sitemap.xml`의 주소를 실제 주소로 바꿔야 합니다. (현재 `https://skoz45.github.io/jejupick-ai/` 기준)
+- 저장소 이름이 `jejupick-ai`가 아니면 `index.html`의 **canonical·og:url·og:image·JSON-LD 안의 URL 4곳**과 `robots.txt`·`sitemap.xml`의 주소를 실제 주소로 바꿔야 합니다. (현재 `https://jejupick.ai.kr/` 기준)
 - 구글 **서치콘솔**·네이버 **서치어드바이저**에 사이트 등록 → sitemap 제출.
 - **구글 비즈니스 프로필 → 웹사이트** 칸에 이 주소 입력, **네이버 플레이스 → 홈페이지** 칸에도 입력.
 - 카톡·문자로 링크를 보냈을 때 미리보기 카드(제목·설명·이미지)가 제대로 나오는지 확인. 안 나오면 [카카오 디벨로퍼스 캐시 삭제 도구]로 초기화.
