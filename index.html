@@ -1950,6 +1950,35 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   function photoSpice(p) { return p.spice || ""; }
   function photoServe(p) { return p.serve || ""; }
 
+  /* 사진 카드의 필수 칸 — 위에서부터 ① 메뉴 이름 → ② 숨은 육수·조미료 → ③ 맵기 → ④ 1인분 가능 여부
+     (한 줄 설명만 선택 사항이라 검사에서 빠집니다. 처음에는 넷 다 미선택 상태로 시작합니다) */
+  var CARD_STEP_INFO = {
+    1: { group: "menu",  err: "menu",  msg: "메뉴 이름을 넣어 주세요." },
+    3: { group: "stock", err: "stock", msg: "숨은 육수·조미료를 체크해 주세요." },
+    4: { group: "spice", err: "spice", msg: "맵기를 선택해 주세요." },
+    5: { group: "serve", err: "serve", msg: "1인분 가능 여부를 선택해 주세요." }
+  };
+  var CARD_STEP_ORDER = [1, 3, 4, 5];
+
+  /* 그 칸이 비어 있는지 (2번 한 줄 설명은 선택이라 검사하지 않습니다) */
+  function stepMissing(p, step) {
+    if (!p) return true;
+    if (step === 1) return !(p.menu || "").trim();
+    if (step === 3) return !photoStock(p);
+    if (step === 4) return !photoSpice(p);
+    if (step === 5) return !photoServe(p);
+    return false;
+  }
+
+  /* 그 칸에 해당하는 요소 (메뉴는 입력칸, 나머지는 칩 묶음) */
+  function stepEl(card, step) {
+    if (!card) return null;
+    var info = CARD_STEP_INFO[step];
+    if (!info) return null;
+    if (step === 1) return card.querySelector("[data-menu]");
+    return card.querySelector('.pc-seg[data-group="' + info.group + '"]');
+  }
+
   /* top-level 호환 필드(hiddenBroth 등)에 올릴 값 — 맨 앞 사진의 답, 없으면 빈 값 */
   function firstCheck(key) {
     for (var i = 0; i < picked.length; i++) {
@@ -2108,18 +2137,16 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         [["O", "O · 씁니다"], ["X", "X · 안 씁니다"]], p.stock, p.id, "");
       body.appendChild(stockBlock);
 
-      var sErr = document.createElement("span");
-      sErr.className = "pc-err";
-      sErr.setAttribute("data-err", "stock");
-      sErr.setAttribute("role", "alert");
-      sErr.textContent = "숨은 육수·조미료를 체크해 주세요.";
-      sErr.hidden = true;
+      var sErr = cardErrSpan("stock", "숨은 육수·조미료를 체크해 주세요.");
       body.appendChild(sErr);
 
       body.appendChild(chipBlock("맵기", "spice",
         [["순한맛", "순한맛"], ["보통", "보통"], ["매운맛", "매운"], ["아주매운맛", "아주매운"]], p.spice, p.id, "spice"));
+      body.appendChild(cardErrSpan("spice", "맵기를 선택해 주세요."));
+
       body.appendChild(chipBlock("1인분 가능 여부", "serve",
         [["1인분 가능", "1인분 가능"], ["2인 이상만", "2인 이상만"], ["단품 정량", "단품 정량"]], p.serve, p.id, "three"));
+      body.appendChild(cardErrSpan("serve", "1인분 가능 여부를 선택해 주세요."));
 
       card.appendChild(body);
       fileList.appendChild(card);
@@ -2134,8 +2161,19 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     renderPhotos();
   }
 
+  /* 카드 안 경고 문구 한 줄 (기본은 숨김) */
+  function cardErrSpan(key, msg) {
+    var e = document.createElement("span");
+    e.className = "pc-err";
+    e.setAttribute("data-err", key);
+    e.setAttribute("role", "alert");
+    e.textContent = msg;
+    e.hidden = true;
+    return e;
+  }
+
   /* ───── 사진 카드 위→아래 순서 확인 ─────
-     칸 순서: 1) 메뉴 이름(필수) 2) 한 줄 설명(선택) 3) 숨은 육수·조미료(필수) 4) 맵기 5) 1인분
+     칸 순서: 1) 메뉴 이름(필수) 2) 한 줄 설명(선택) 3) 숨은 육수·조미료(필수) 4) 맵기(필수) 5) 1인분(필수)
      아래 칸을 누르거나 포커스하려 할 때, 그 위의 필수 칸이 비어 있으면 그 칸으로 되돌립니다. */
   var formToast = document.getElementById("formToast");
   var toastTimer = null;
@@ -2177,22 +2215,20 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     el.classList.add("shake");
   }
 
-  /* 경고를 지웁니다 — step 을 주면 그 칸만, 안 주면 카드 전체 */
+  /* 경고를 지웁니다 — step 을 주면 그 칸만, 안 주면 카드의 필수 칸 전체 */
   function clearErr(card, step) {
     if (!card) return;
-    var names = (step === 1) ? ["menu"] : (step === 3) ? ["stock"] : ["menu", "stock"];
-    names.forEach(function (n) {
-      var e = card.querySelector('[data-err="' + n + '"]');
+    var steps = step ? [step] : CARD_STEP_ORDER;
+    steps.forEach(function (s) {
+      var info = CARD_STEP_INFO[s];
+      if (!info) return;
+      var e = card.querySelector('[data-err="' + info.err + '"]');
       if (e) e.hidden = true;
+      var el = stepEl(card, s);
+      if (!el) return;
+      el.classList.remove("is-bad");
+      if (s === 1) el.removeAttribute("aria-invalid");
     });
-    if (step === 1 || step === undefined) {
-      var mi = card.querySelector("[data-menu]");
-      if (mi) { mi.classList.remove("is-bad"); mi.removeAttribute("aria-invalid"); }
-    }
-    if (step === 3 || step === undefined) {
-      var seg = card.querySelector('.pc-seg[data-group="stock"]');
-      if (seg) seg.classList.remove("is-bad");
-    }
     if (!card.querySelector(".pc-err:not([hidden])") && !card.querySelector(".f-input.is-bad")) {
       card.classList.remove("is-bad");
     }
@@ -2207,23 +2243,18 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     var repeat = (lastWarn.card === card && lastWarn.step === step && now - lastWarn.t < 600);
     lastWarn = { card: card, step: step, t: now };
     if (repeat) return;
+    var info = CARD_STEP_INFO[step];
+    if (!info) return;
     card.classList.add("is-bad");
-    var msg = (step === 1) ? "메뉴 이름을 넣어 주세요." : "숨은 육수·조미료를 체크해 주세요.";
-    var e = card.querySelector('[data-err="' + (step === 1 ? "menu" : "stock") + '"]');
+    var e = card.querySelector('[data-err="' + info.err + '"]');
     if (e) e.hidden = false;
-    var target = null;
-    if (step === 1) {
-      target = card.querySelector("[data-menu]");
-      if (target) {
-        target.classList.add("is-bad");
-        target.setAttribute("aria-invalid", "true");
-      }
-    } else {
-      target = card.querySelector('.pc-seg[data-group="stock"]');
-      if (target) target.classList.add("is-bad");
+    var target = stepEl(card, step);
+    if (target) {
+      target.classList.add("is-bad");
+      if (step === 1) target.setAttribute("aria-invalid", "true");
     }
     shake(target);
-    showToast(msg);
+    showToast(info.msg);
     if (target && target.scrollIntoView) {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -2235,18 +2266,22 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     }
   }
 
-  /* 위에서부터 순서대로 — 첫 번째 미입력 필수 칸(1 또는 3), 다 채우면 0 */
+  /* 위에서부터 순서대로 — 첫 번째 미입력 필수 칸(1·3·4·5), 다 채우면 0 */
   function firstInvalidStep(p) {
-    if (!(p.menu || "").trim()) return 1;   /* 2번 한 줄 설명은 선택이라 건너뜁니다 */
-    if (!photoStock(p)) return 3;
+    for (var i = 0; i < CARD_STEP_ORDER.length; i++) {
+      if (stepMissing(p, CARD_STEP_ORDER[i])) return CARD_STEP_ORDER[i];  /* 2번 한 줄 설명은 선택이라 건너뜁니다 */
+    }
     return 0;
   }
 
-  /* 이 칸을 건드리려는데 그 위의 필수 칸이 비었으면 경고하고 막습니다 */
+  /* 이 칸을 건드리려는데 그 위의 필수 칸이 비었으면, 가장 위에 비어 있는 칸으로 되돌립니다 */
   function gateCard(hit, targetStep) {
-    if (!hit || targetStep <= 1) return false;      /* 메뉴 이름 칸 자체는 막지 않습니다 */
-    if (!(hit.p.menu || "").trim()) { warnCard(hit.card, 1); return true; }
-    if (targetStep > 3 && !photoStock(hit.p)) { warnCard(hit.card, 3); return true; }
+    if (!hit || !targetStep) return false;
+    for (var i = 0; i < CARD_STEP_ORDER.length; i++) {
+      var s = CARD_STEP_ORDER[i];
+      if (s >= targetStep) break;                    /* 이 칸 자체는 막지 않습니다 */
+      if (stepMissing(hit.p, s)) { warnCard(hit.card, s); return true; }
+    }
     return false;
   }
 
@@ -2293,7 +2328,8 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         b.setAttribute("aria-pressed", (next && b.getAttribute("data-value") === next) ? "true" : "false");
       });
       /* 고른 칸의 경고는 바로 지웁니다 */
-      if (hit && group === "stock" && next) clearErr(hit.card, 3);
+      var gStep = (group === "stock") ? 3 : (group === "spice") ? 4 : (group === "serve") ? 5 : 0;
+      if (hit && gStep && next) clearErr(hit.card, gStep);
     });
 
     fileList.addEventListener("input", function (e) {
