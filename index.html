@@ -512,6 +512,29 @@ section[id],main[id]{scroll-margin-top:88px}
 .plan .cond{margin-top:12px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
 .tax-note{margin-top:18px;font-size:11.5px;font-weight:600;color:var(--muted-2)}
 
+/* ── cinematic ─────────────────────────────────── */
+.cine{margin-top:26px;max-width:900px;display:grid;gap:14px}
+.cine-def{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 24px;box-shadow:var(--sh-1)}
+.cine-def p{font-size:14.5px;line-height:1.75;font-weight:600;color:var(--ink-2);letter-spacing:-.02em}
+.cine-def p b{font-weight:800;color:var(--ink)}
+.cine-case{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--orange-line);border-radius:24px;padding:20px 24px 20px 20px;box-shadow:0 22px 46px -36px rgba(255,107,26,.7)}
+.cine-vid{position:relative;width:100%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#0d0a08;box-shadow:0 16px 30px -20px rgba(40,20,8,.8)}
+.cine-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cine-meta{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.cine-label{display:inline-flex;align-items:center;gap:7px;max-width:100%;font-size:11.5px;font-weight:800;color:var(--orange-ink);background:var(--orange-soft);border:1px solid var(--orange-line);border-radius:12px;padding:5px 11px;line-height:1.45}
+.cine-label .live{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(255,122,47,.22)}
+.cine-meta h3{font-size:clamp(17px,1.8vw,21px);font-weight:800;letter-spacing:-.035em;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+.cine-meta .sub{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.65}
+.cine-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+@media (max-width:720px){
+  .cine-def{padding:18px;border-radius:18px}
+  .cine-case{grid-template-columns:1fr;gap:18px;padding:18px 16px 20px}
+  .cine-vid{width:min(210px,72%);margin-inline:auto}
+  .cine-meta{align-items:stretch}
+  .cine-label{align-self:flex-start}
+  .cine-actions .btn{width:100%}
+}
+
 /* ── apply / form ──────────────────────────────── */
 .apply{padding-top:0}
 .apply-card{position:relative;overflow:hidden;border-radius:32px;background:
@@ -1368,6 +1391,7 @@ body.modal-open{overflow:hidden}
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>음식·매장 사진 보정 (보낸 컷 전부)</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>17초 릴스·쇼츠 제작 <b>월 8회</b></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>첫 회 <b>시네마틱 1회</b> 서비스(프로모션)</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>네이버 플레이스 소식 등록</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>구글 지도 · AI 검색 등록</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>매월 성과 리포트 1장</li>
@@ -1386,6 +1410,7 @@ body.modal-open{overflow:hidden}
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>스타터의 모든 구성 포함</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>콘텐츠 제작 두 배 <b>월 15회</b></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>시네마틱 5초 인트로</b> 월 2회 포함</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>릴스와 함께 <b>피드용 사진 세트</b></li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>매월 성과 리포트 1장</li>
         </ul>
@@ -1394,6 +1419,27 @@ body.modal-open{overflow:hidden}
       </article>
     </div>
     <p class="tax-note">모든 금액은 VAT 별도 · 매월 초 계좌이체 청구 · 해지 의사를 말씀하신 달까지만 진행합니다.</p>
+
+    <div class="cine">
+      <div class="cine-def">
+        <p><b>‘시네마틱’이란?</b> 매장 사진·대표 메뉴를 영화 예고편처럼 살아 움직이는 5초 AI 도입 영상으로 만들어, 릴스·쇼츠 맨 앞단에 붙여 시선을 확 사로잡아 주는 프리미엄 연출입니다.</p>
+      </div>
+      <div class="cine-case">
+        <div class="cine-vid">
+          <iframe src="https://www.youtube.com/embed/H97jF6tH0Bo" title="제주 구좌 종달리, 노릇한 제주 흑돼지 치즈피자🍕 | 종달돌담피자 #shorts" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="cine-meta">
+          <span class="cine-label"><i class="live"></i>실제 시네마틱 적용 예시 · 업로드 하루 만에 527회 돌파</span>
+          <h3>제주 구좌 종달리, 노릇한 제주 흑돼지 치즈피자🍕 | 종달돌담피자 #shorts</h3>
+          <p class="sub">제주픽 AI 유튜브 채널 <b>@jejupick-ai</b>에 실제로 올라간 쇼츠입니다.</p>
+          <div class="cine-actions">
+            <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/shorts/H97jF6tH0Bo" target="_blank" rel="noopener">유튜브에서 보기
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
