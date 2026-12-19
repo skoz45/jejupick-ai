@@ -8,11 +8,14 @@
 ```
 jejupick-ai-site/
 ├── index.html          # 전체 페이지 (본문 + CSS 링크 + JSON-LD 구조화 데이터)
+├── manifest.json       # 홈 화면 추가(PWA) 이름 "제주픽 AI"·아이콘 정의
 ├── assets/
 │   ├── style.css       # 디자인 시스템 (색·타이포·반응형)
 │   ├── logo.png        # 로고 512px (파비콘 원본)
 │   ├── favicon.png     # 64px 파비콘
-│   ├── apple-touch-icon.png
+│   ├── icon-192.png    # 홈 화면 아이콘 192px (귤 로고 + "제주픽" 텍스트)
+│   ├── icon-512.png    # 홈 화면 아이콘 512px (위와 동일 디자인)
+│   ├── apple-touch-icon.png # iOS 홈 화면 아이콘 180px (위와 동일 디자인)
 │   ├── og-image.jpg    # 카톡·SNS 링크 미리보기 1200×630
 │   ├── reel.mp4        # 히어로 폰 안에서 재생되는 실제 릴스 (720×1280, 무음, 1.6MB)
 │   ├── reel-poster.jpg # 위 영상의 포스터 (자동재생 차단 시 대체)

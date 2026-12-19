@@ -1,0 +1,17 @@
+{
+  "name": "제주픽 AI",
+  "short_name": "제주픽 AI",
+  "description": "제주 가게 AI 홍보 — 사진 한 장으로 릴스·쇼츠·다국어 QR 메뉴판까지",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF7",
+  "theme_color": "#FFFBF7",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
