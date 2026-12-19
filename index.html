@@ -1709,7 +1709,9 @@ body.modal-open{overflow:hidden}
        "submittedAtKst":"2026-12-16 16:20",           // 보기 편한 한국시간
        "privacyConsent":"동의 (개인정보 수집·이용)",     // 개인정보 수집·이용 동의
        "consentAtKst": "2026-12-16 16:20",           // 동의한 시각(한국시간)
-       "page":         "https://jejupick.ai.kr/"
+       "page":         "https://jejupick.ai.kr/?ref=d1#apply",
+       "ref":          "d1"                            // 전단 QR 유입 코드(d1/d2/d3, 없으면 빈 값).
+                                                       //   시트에는 memo 첫 줄 [소개: d1] 로도 함께 기록됩니다
      }
 
    - 비워 두면(지금 상태): 아무것도 전송하지 않고, 입력하신 내용을
@@ -1933,6 +1935,47 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   /* ───────── 3. 접수 폼 ───────── */
   var form = document.getElementById("applyForm");
   if (!form) return;
+
+  /* ── 3-0. 유입 경로(?ref=) 기억 — 배달대행 전단 QR(d1/d2/d3) 구분용 ──
+     예: https://jejupick.ai.kr/?ref=d1#apply → 'd1' 을 기억해
+     접수 메모 첫 줄([소개: d1])과 전송 JSON(ref)에 함께 남깁니다.
+     ※ 기존 Apps Script는 memo(요구사항) 칸에 그대로 기록하고, 모르는 키(ref)는 무시하므로 접수는 깨지지 않습니다. */
+  var REF_SS_KEY = "jejupick_ref";
+  var REF_LS_KEY = "jejupick_ref_v1";
+  var REF_MAX_AGE = 30 * 24 * 60 * 60 * 1000;   // 30일
+
+  function cleanRef(v) {
+    return String(v || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+  }
+  function readStoredRef() {
+    try {
+      var s = window.sessionStorage.getItem(REF_SS_KEY);
+      if (s) return cleanRef(s);
+    } catch (e) { /* 저장소가 막혀 있으면 무시 */ }
+    try {
+      var raw = window.localStorage.getItem(REF_LS_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.v && (Date.now() - (o.t || 0)) < REF_MAX_AGE) return cleanRef(o.v);
+      }
+    } catch (e2) { /* 무시 */ }
+    return "";
+  }
+  function captureRef() {
+    var fromUrl = "";
+    try {
+      fromUrl = cleanRef(new URLSearchParams(window.location.search).get("ref"));
+    } catch (e) { /* 구형 브라우저 대비 */ }
+    var r = fromUrl || readStoredRef();
+    if (r) {
+      try { window.sessionStorage.setItem(REF_SS_KEY, r); } catch (e3) { /* 무시 */ }
+      if (fromUrl) {
+        try { window.localStorage.setItem(REF_LS_KEY, JSON.stringify({ v: r, t: Date.now() })); } catch (e4) { /* 무시 */ }
+      }
+    }
+    return r;
+  }
+  var refCode = captureRef();
 
   var elStore = document.getElementById("fStore");
   var elMemo = document.getElementById("fMemo");
@@ -2446,6 +2489,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     var lines = [];
     lines.push("[제주픽 AI 사장님 접수]");
     lines.push("매장 이름: " + (name || "(아직 안 적었어요)"));
+    if (refCode) lines.push("소개: " + refCode);
     lines.push("개인정보 수집·이용 동의: 동의함");
     lines.push("한 줄 메모: " + (memo || "(없음)"));
     lines.push("");
@@ -2653,6 +2697,8 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
 
     var now = new Date();
     var memoBase = (elMemo.value || "").trim();
+    // 유입 경로(전단 QR)로 들어온 경우 메모 맨 첫 줄에 [소개: d1] 을 남깁니다(시트 '요구사항' 칸에 그대로 기록).
+    if (refCode) memoBase = "[소개: " + refCode + "]" + (memoBase ? "\n" + memoBase : "");
     var photoBlock = photoMemoBlock();
     var memoAll = photoBlock ? (memoBase ? memoBase + "\n\n" + photoBlock : photoBlock) : memoBase;
 
@@ -2660,6 +2706,8 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       storeName: name,
       // 답장 받으실 곳 칸은 폼에서 빠졌지만, 기존 Apps Script가 오류 없이 받도록 빈 값으로 보냅니다.
       contact: "",
+      // 유입 경로(전단 QR 코드: d1/d2/d3). 기존 Apps Script는 모르는 키를 무시하므로 접수에 영향 없음.
+      ref: refCode,
       // 한 줄 메모 뒤에 사진별 메뉴·설명·3초 체크를 정리해 함께 보냅니다(기존 시트 memo 칸 그대로 사용).
       memo: memoAll,
       memoPhotoCount: picked.length,
