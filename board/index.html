@@ -273,6 +273,10 @@ input,select,textarea{font:inherit;color:inherit}
 @keyframes slide{from{transform:translateY(14%);opacity:.6}to{transform:none;opacity:1}}
 .sheet .grip{width:40px;height:4px;border-radius:99px;background:rgba(11,27,51,.16);margin:2px auto 14px}
 .sheet h2{font-size:18px;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.sheet-head h2{margin-bottom:0;min-width:0}
+.sheet-head-actions{display:flex;gap:8px;flex:none}
+.sheet-head-actions .btn{width:auto;min-width:64px;min-height:44px;padding:0 14px;font-size:13.5px}
 .f-row{margin-bottom:13px}
 .f-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .f-label{display:block;font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.03em;margin-bottom:6px;text-transform:uppercase}
@@ -505,7 +509,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="../assets/apple-touch-icon.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v8</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v9</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -545,7 +549,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="../assets/apple-touch-icon.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v8</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v9</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -676,7 +680,13 @@ input,select,textarea{font:inherit;color:inherit}
 <div class="sheet-backdrop" id="backdrop" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div class="grip"></div>
-  <h2 id="sheetTitle">새 할 일</h2>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">새 할 일</h2>
+    <div class="sheet-head-actions">
+      <button class="btn ghost sm" id="cancelBtn" type="button">취소</button>
+      <button class="btn danger sm" id="deleteBtn" type="button" hidden>삭제</button>
+    </div>
+  </div>
   <div class="f-row">
     <label class="f-label" for="fTitle">할 일</label>
     <input class="f-input" id="fTitle" placeholder="예) 네이버 플레이스 소식 새로 올리기" maxlength="140" enterkeyhint="done">
@@ -721,10 +731,6 @@ input,select,textarea{font:inherit;color:inherit}
   </div>
   <div class="sheet-actions">
     <button class="btn primary sm" id="saveBtn" type="button">저장</button>
-    <div class="row">
-      <button class="btn ghost sm" id="cancelBtn" type="button">취소</button>
-      <button class="btn danger sm" id="deleteBtn" type="button" hidden>삭제</button>
-    </div>
   </div>
 </div>
 
@@ -885,7 +891,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v8";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v9";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
