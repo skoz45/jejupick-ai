@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주픽 AI 서비스 이용약관 (초안)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFBF7">
+<meta name="description" content="제주픽 AI 서비스 이용약관 (초안) — 제주 지역 매장 사장님을 위한 월간 홍보 대행·5개 국어 QR 메뉴판·AI 전용 매장 데이터 서비스 이용 조건.">
+<meta property="og:title" content="제주픽 AI 서비스 이용약관 (초안)">
+<meta property="og:description" content="제주픽 AI 서비스 이용약관 초안입니다. 제1조 목적 및 서비스 범위 ~ 제7조 개인정보 처리 및 분쟁 해결.">
+<link rel="icon" href="../assets/favicon.png" sizes="64x64" type="image/png">
+<link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{
+  --orange:#FF6B1A;
+  --orange-deep:#E2570B;
+  --orange-ink:#B8460A;
+  --orange-soft:#FFF0E4;
+  --orange-line:#FFD9BE;
+  --cream:#FFFBF7;
+  --cream-2:#FDF5ED;
+  --cream-3:#FBEBDC;
+  --ink:#18181B;
+  --ink-2:#3D3833;
+  --muted:#6E655D;
+  --muted-2:#928880;
+  --line:#F0E1D4;
+  --line-2:#E7D3C2;
+  --white:#FFFFFF;
+  --green:#1E9E62;
+  --green-soft:#EAF8F0;
+  --link:#0284C7;
+  --sh-1:0 1px 2px rgba(60,35,15,.04), 0 10px 26px -18px rgba(90,55,20,.30);
+  --sh-2:0 2px 4px rgba(60,35,15,.04), 0 26px 54px -32px rgba(120,70,20,.40);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;background:var(--cream);color:var(--ink);
+  font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.75;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+ul,ol,li{margin:0;padding:0;list-style:none}
+button{font:inherit}
+::selection{background:#FFD7BC;color:var(--ink)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 100% -12%,rgba(255,120,40,.15),rgba(255,150,80,.04) 60%,transparent 72%),
+    radial-gradient(720px 540px at -22% 22%,rgba(255,196,140,.24),transparent 70%),
+    linear-gradient(180deg,#FFFBF7 0%,#FFF9F4 46%,#FFF6EE 100%);
+}
+
+/* ── top bar ─────────────────────────────────── */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,251,247,.88);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid rgba(240,225,212,.85)}
+.top-inner{width:min(760px,100% - 32px);margin-inline:auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:32px;height:32px;object-fit:contain;flex:none}
+.brand .wm{display:flex;flex-direction:column;line-height:1.05}
+.brand .wm b{font-size:17px;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.brand .wm b i{font-style:normal;color:var(--orange-deep)}
+.brand .wm small{font-size:8px;font-weight:800;letter-spacing:.24em;color:var(--muted-2);margin-top:3px}
+.top-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--orange-ink);
+  background:var(--orange-soft);border:1px solid var(--orange-line);padding:6px 11px;border-radius:999px;white-space:nowrap;flex:none}
+.top-pill svg{flex:none}
+.top-cta{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--orange-deep);
+  background:#fff;border:1px solid var(--orange-line);padding:7px 12px;border-radius:999px;white-space:nowrap;flex:none;
+  box-shadow:0 1px 2px rgba(60,35,15,.04)}
+.top-cta:hover{background:var(--orange-soft)}
+
+/* ── layout ──────────────────────────────────── */
+.wrap{width:min(760px,100% - 32px);margin-inline:auto;padding:28px 0 64px}
+.hero{padding:8px 2px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--orange-ink)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--orange);display:block}
+.hero h1{margin:14px 0 0;font-size:clamp(27px,7.4vw,40px);font-weight:800;line-height:1.22;letter-spacing:-.05em}
+.hero h1 span{display:block}
+.hero h1 em{font-style:normal;color:var(--orange-deep);position:relative;z-index:0;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:.04em;bottom:.04em;height:.15em;border-radius:3px;
+  background:linear-gradient(90deg,#FFD3B4,#FFE9D8);z-index:-1}
+.hero h1 .draft-badge{display:inline-block;vertical-align:middle;font-style:normal;font-size:.32em;font-weight:800;
+  color:var(--orange-ink);background:var(--orange-soft);border:1px solid var(--orange-line);
+  padding:.35em .7em;border-radius:999px;margin-left:.5em;letter-spacing:0;line-height:1.2;white-space:nowrap}
+.hero .lead{margin-top:16px;max-width:600px;font-size:16px;line-height:1.8;color:var(--muted);font-weight:500}
+.meta-row{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:999px;box-shadow:0 1px 2px rgba(60,35,15,.04)}
+.meta-pill svg{color:var(--orange);flex:none}
+
+.draft-note{margin-top:20px;display:flex;align-items:flex-start;gap:11px;padding:15px 16px;border-radius:18px;
+  background:linear-gradient(180deg,#FFF9F4,#FFF4EA);border:1px solid var(--orange-line);box-shadow:var(--sh-1)}
+.draft-note .dn-ico{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--orange-line);color:var(--orange-deep)}
+.draft-note p{font-size:14px;line-height:1.72;color:var(--ink-2);font-weight:600;letter-spacing:-.015em}
+.draft-note p b{color:var(--orange-ink);font-weight:800}
+
+/* ── 빠른 목차 ───────────────────────────────── */
+.toc-box{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-1);overflow:hidden}
+.toc-box summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 17px;-webkit-tap-highlight-color:transparent}
+.toc-box summary::-webkit-details-marker{display:none}
+.toc-box summary .ts-l{display:flex;align-items:center;gap:10px;min-width:0}
+.toc-box summary .ts-t{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.toc-box summary .ts-sub{display:block;font-size:11.5px;font-weight:700;color:var(--muted-2);margin-top:1px}
+.toc-box summary .ts-ic{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--orange-soft);border:1px solid var(--orange-line);color:var(--orange-ink);transition:transform .2s}
+.toc-box[open] summary .ts-ic{transform:rotate(180deg)}
+.toc-box[open] summary{border-bottom:1px solid var(--line)}
+.toc{margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px}
+.toc a{display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:13px;background:var(--cream);
+  border:1px solid var(--line);font-size:12.5px;font-weight:800;
+  color:var(--ink-2);letter-spacing:-.02em;line-height:1.35;transition:border-color .15s, transform .15s, box-shadow .15s}
+.toc a:hover{border-color:var(--orange-line);background:#fff;transform:translateY(-1px);box-shadow:var(--sh-1)}
+.toc a b{flex:none;font-size:10.5px;font-weight:800;color:var(--orange-ink);background:var(--orange-soft);
+  border:1px solid var(--orange-line);border-radius:7px;padding:2px 5px;white-space:nowrap}
+
+/* ── 표·문단 ─────────────────────────────────── */
+.tp{margin-top:6px;font-size:15.5px;line-height:1.8;color:var(--ink-2);font-weight:500;letter-spacing:-.012em}
+.tp + .cl,.tp + .bl,.tp + .tbl-wrap,.cl + .tp,.bl + .tp{margin-top:10px}
+.tp b{font-weight:800;color:var(--ink)}
+.tp code,.cl code,.bl code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink-2);
+  background:var(--cream-2);border:1px solid var(--line);border-radius:5px;padding:0 4px;word-break:break-all}
+.tp a,.cl a,.bl a{color:var(--link);font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;word-break:break-all}
+.tbl-wrap{margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff}
+.tbl{width:100%;border-collapse:collapse;min-width:0;font-size:12.5px;line-height:1.55;letter-spacing:-.01em}
+.tbl th{background:var(--cream-2);color:var(--ink);font-weight:800;text-align:left;padding:10px 11px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 11px;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:600;vertical-align:top;word-break:keep-all}
+.tbl tr:last-child td{border-bottom:0}
+.tbl b{font-weight:800;color:var(--ink)}
+@media (max-width:640px){
+  .tbl-wrap{border:0;border-radius:0;overflow:visible;background:transparent}
+  .tbl{display:block;font-size:13.5px}
+  .tbl thead{display:none}
+  .tbl tbody{display:grid;gap:9px}
+  .tbl tr{display:block;border:1px solid var(--line);border-radius:15px;background:var(--cream);overflow:hidden}
+  .tbl td{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.65;font-weight:600}
+  .tbl td:last-child{border-bottom:0}
+  .tbl td::before{content:attr(data-label);flex:0 0 84px;padding-top:1px;font-size:11.5px;font-weight:800;color:var(--orange-ink);line-height:1.8}
+  .tbl td:first-child{background:var(--cream-2);color:var(--ink);font-weight:800;font-size:14px;padding:10px 12px}
+  .tbl td:first-child::before{display:none}
+  .tbl td:empty{display:none}
+}
+.bl{margin-top:8px;display:grid;gap:7px}
+.bl li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.72;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+.bl li::before{content:"";position:absolute;left:3px;top:10px;width:5px;height:5px;border-radius:50%;background:#E7B48F}
+.bl b{color:var(--ink-2);font-weight:800}
+
+/* ── 핵심 요약 ───────────────────────────────── */
+.summary{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  box-shadow:var(--sh-1);position:relative}
+.summary::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#FFB27D,#FF6B1A 55%,#E2570B)}
+.summary-in{padding:24px 20px 20px}
+.summary .s-top{display:flex;align-items:center;gap:10px}
+.summary .s-ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:var(--orange-soft);border:1px solid var(--orange-line);color:var(--orange-deep);flex:none}
+.summary h2{font-size:19px;font-weight:800;letter-spacing:-.04em}
+.summary .s-sub{display:block;font-size:12px;font-weight:700;color:var(--muted-2);margin-top:2px}
+.summary ul{margin-top:14px;display:grid;gap:9px}
+.summary li{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.65;color:var(--ink-2);font-weight:600}
+.summary li svg{flex:none;margin-top:4px;color:var(--orange)}
+.summary li b{font-weight:800;color:var(--ink)}
+
+/* ── 조항 카드 ───────────────────────────────── */
+.article{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;
+  box-shadow:var(--sh-1);scroll-margin-top:78px}
+.art-head{margin-bottom:14px}
+.art-no{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(180deg,#FF7C33,#F2610F);padding:5px 11px;border-radius:999px;
+  box-shadow:0 8px 16px -9px rgba(255,107,26,.85)}
+.article h2{margin-top:10px;font-size:20.5px;font-weight:800;letter-spacing:-.045em;line-height:1.34;color:var(--ink)}
+.cl{margin-top:4px;display:grid;gap:11px;counter-reset:cl}
+.cl > li{position:relative;padding-left:26px;font-size:15.5px;line-height:1.8;color:var(--ink-2);font-weight:500;letter-spacing:-.012em}
+.cl > li::before{counter-increment:cl;content:counter(cl);position:absolute;left:0;top:2px;width:19px;height:19px;
+  border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--orange-ink);
+  background:var(--orange-soft);border:1px solid var(--orange-line);line-height:1;margin-top:2px}
+.cl b{font-weight:800;color:var(--ink)}
+.hl{background:linear-gradient(transparent 58%,#FFE3CC 58%);padding:0 1px;font-weight:800;color:var(--ink);border-radius:2px}
+.cl .sub{margin-top:8px;display:grid;gap:6px}
+.cl .sub li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.72;color:var(--muted);font-weight:600;letter-spacing:-.01em}
+.cl .sub li::before{content:"";position:absolute;left:3px;top:10px;width:5px;height:5px;border-radius:50%;background:#E7B48F}
+.cl .sub b{color:var(--ink-2);font-weight:800}
+
+/* 요금제 표 */
+.price-list{margin-top:10px;display:grid;gap:8px}
+.price-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 13px;
+  border:1px solid var(--line);border-radius:15px;background:var(--cream)}
+.price-row.reco{border-color:var(--orange-line);background:linear-gradient(180deg,#FFF9F4,#fff)}
+.price-row .pr-l{min-width:0;flex:1}
+.price-row .pr-name{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:15.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.price-row .pr-tag{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fff;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.price-row.reco .pr-tag{background:var(--orange);border-color:var(--orange);color:#fff}
+.price-row .pr-desc{margin-top:4px;font-size:13px;line-height:1.6;color:var(--muted);font-weight:600}
+.price-row .pr-r{flex:none;text-align:right;line-height:1.2;padding-top:1px}
+.price-row .pr-r b{display:block;font-size:16px;font-weight:800;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-row .pr-r small{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--muted-2);white-space:nowrap}
+.tax-note{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--muted-2);line-height:1.6}
+
+/* 예시 박스 */
+.example{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--cream-2);border:1px dashed var(--line-2);
+  font-size:13px;line-height:1.7;color:var(--muted);font-weight:600}
+.example b{color:var(--ink-2);font-weight:800}
+.example code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;word-break:break-all}
+
+/* 문의 카드 */
+.contact-card{margin-top:18px;border-radius:24px;padding:24px 20px;
+  background:linear-gradient(180deg,#1B1613,#2A211C);color:#fff;box-shadow:var(--sh-2);position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-160px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,107,26,.35),transparent 70%);pointer-events:none}
+.contact-card .cc-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#FFB27D}
+.contact-card .cc-eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:#FF8A3D}
+.contact-card h2{margin-top:8px;font-size:20px;font-weight:800;letter-spacing:-.04em}
+.contact-card p{margin-top:8px;font-size:14px;line-height:1.75;color:#D9CFC7;font-weight:500}
+.contact-card .cc-btns{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}
+.contact-card .cc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:13px 18px;border-radius:14px;
+  font-size:14.5px;font-weight:800;letter-spacing:-.02em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;
+  transition:background .15s, transform .15s}
+.contact-card .cc-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.contact-card .cc-btn.kakao{background:linear-gradient(180deg,#FF7C33,#FF6B1A 55%,#F2610F);border-color:transparent;
+  box-shadow:0 14px 28px -14px rgba(255,107,26,.95), inset 0 1px 0 rgba(255,255,255,.28)}
+.contact-card .cc-btn.kakao:hover{background:linear-gradient(180deg,#FF8A47,#FF7426 55%,#F86A18)}
+
+.addendum{margin-top:18px;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);
+  font-size:13.5px;line-height:1.75;color:var(--muted);font-weight:600}
+.addendum b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+
+/* ── footer ──────────────────────────────────── */
+.foot{margin-top:8px;border-top:1px solid var(--line);background:var(--cream-2);padding:30px 0 38px}
+.foot-in{width:min(760px,100% - 32px);margin-inline:auto}
+.foot-brand{display:flex;align-items:center;gap:9px}
+.foot-brand img{width:28px;height:28px;object-fit:contain}
+.foot-brand b{font-size:16px;font-weight:800;letter-spacing:-.035em}
+.foot-brand b i{font-style:normal;color:var(--orange-deep)}
+.foot-desc{margin-top:10px;font-size:13px;line-height:1.75;color:var(--muted);font-weight:500;max-width:460px}
+.foot-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.foot-links a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--link);
+  text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:rgba(2,132,199,.32);text-underline-offset:3px;
+  padding:7px 12px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.foot-links a:hover{color:#0EA5E9;text-decoration-color:#0EA5E9;border-color:var(--orange-line)}
+.foot-note{margin-top:16px;font-size:11.5px;line-height:1.7;color:var(--muted-2);font-weight:600}
+.foot-hidden{margin-top:6px;font-size:11.5px;line-height:1.7;color:var(--muted-2);font-weight:600}
+
+@media (min-width:720px){
+  .wrap{padding-top:38px}
+  .toc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .article{padding:28px 28px 24px}
+  .summary-in{padding:28px 26px 24px}
+  .contact-card{padding:32px 30px}
+}
+@media (max-width:380px){
+  .top-pill{display:none}
+  .wrap,.top-inner,.foot-in{width:calc(100% - 24px)}
+  .article{padding:20px 15px 18px}
+  .summary-in{padding:22px 15px 18px}
+  .price-row{flex-direction:column;gap:6px}
+  .price-row .pr-r{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="https://jejupick.ai.kr" aria-label="제주픽 AI 공식 홈페이지">
+      <img src="../assets/logo_mark.png" alt="제주픽 AI 로고">
+      <span class="wm"><b>제주픽 <i>AI</i></b><small>JEJUPICK AI</small></span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">서비스 이용약관 · 초안</span>
+    <h1>
+      <span>제주픽 AI</span>
+      <span><em>서비스 이용약관</em> <span class="draft-badge">초안</span></span>
+    </h1>
+    <p class="lead">제주픽 AI(이하 “회사”)가 제주 지역 매장 사장님(이하 “이용자”)에게 드리는 사진·릴스 월간 대행, 5개 국어 QR 메뉴판, AI 전용 매장 데이터, 시네마틱 AI 연출 등 제반 서비스의 이용 조건을 빠짐없이 정리한 표준 초안입니다.</p>
+    <div class="meta-row">
+      <span class="meta-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        시행일 · 2026년 12월 20일 (초안)
+      </span>
+      <span class="meta-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        상호 · 제주픽 AI (제주특별자치도 서귀포시 성산읍)
+      </span>
+    </div>
+  </section>
+
+  <aside class="draft-note" role="note">
+    <span class="dn-ico" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>
+    </span>
+    <p><b>이 문서는 초안입니다.</b> 첫 유료 계약 전 대표님 확인을 거쳐 문구가 다듬어지며, 확정된 시행일과 함께 이 페이지에 게시됩니다. 지금 보시는 내용에 의견이 있으시면 카카오톡 1:1 상담방으로 편하게 말씀해 주세요.</p>
+  </aside>
+
+  <section class="summary" aria-labelledby="summaryTitle">
+    <div class="summary-in">
+      <div class="s-top">
+        <span class="s-ico" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.9L12 3Z"/></svg>
+        </span>
+        <div>
+          <h2 id="summaryTitle">30초 핵심 요약</h2>
+          <span class="s-sub">바쁘신 사장님은 이 다섯 줄만 먼저 봐 주세요</span>
+        </div>
+      </div>
+      <ul>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>약정 기간·위약금 없이 <b>월 단위</b>로 이용하고, 언제든 다음 결제 전까지 해지할 수 있습니다.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>보내주신 사진·메뉴 자료의 <b>권리와 사실 확인은 사장님 책임</b>입니다.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>QR 메뉴판과 AI 전용 데이터 하단에는 <b>“Powered by 제주픽 AI”</b> 운영사 표기가 1줄 들어갑니다.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>이미 <b>작업에 착수했거나 발행을 마친 회차</b>는 환불 대상에서 제외됩니다.</span></li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>매출·방문자 수를 보장하지 않으며, <b>외부 플랫폼 정책·알고리즘 변동</b>에는 책임을 지지 않습니다.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <details class="toc-box">
+    <summary>
+      <span class="ts-l"><span class="ts-t">전체 목차 보기<span class="ts-sub">24개 조항 + 별표 3 + 부칙 · 눌러서 펼치기</span></span></span>
+      <span class="ts-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    </summary>
+    <nav class="toc" aria-label="약관 조항 바로가기">
+      <a href="#a1"><b>제1조</b> 목적</a>
+      <a href="#a2"><b>제2조</b> 정의</a>
+      <a href="#a3"><b>제3조</b> 약관의 게시와 효력</a>
+      <a href="#a4"><b>제4조</b> 약관의 변경</a>
+      <a href="#a5"><b>제5조</b> 계약의 성립</a>
+      <a href="#a6"><b>제6조</b> 서비스의 내용 및 범위</a>
+      <a href="#a7"><b>제7조</b> 무료 체험 및 프로모션</a>
+      <a href="#a8"><b>제8조</b> 요금제 및 이용료</a>
+      <a href="#a9"><b>제9조</b> 결제 및 연체</a>
+      <a href="#a10"><b>제10조</b> 이용자의 자료 제공 의무 및 책임</a>
+      <a href="#a11"><b>제11조</b> 지식재산권 및 결과물의 사용</a>
+      <a href="#a12"><b>제12조</b> AI 연출 이미지 및 표시·광고 기준</a>
+      <a href="#a13"><b>제13조</b> 운영사 표기 — Powered by 제주픽 AI</a>
+      <a href="#a14"><b>제14조</b> 청약 철회·해지·환불</a>
+      <a href="#a15"><b>제15조</b> 서비스의 변경·중지·제한</a>
+      <a href="#a16"><b>제16조</b> 외부 플랫폼 및 제3자 서비스</a>
+      <a href="#a17"><b>제17조</b> 성과 보장의 부인</a>
+      <a href="#a18"><b>제18조</b> 개인정보 보호 및 비밀유지</a>
+      <a href="#a19"><b>제19조</b> 이용자의 금지 행위</a>
+      <a href="#a20"><b>제20조</b> 손해배상 및 책임의 한도</a>
+      <a href="#a21"><b>제21조</b> 계약의 해제·해지</a>
+      <a href="#a22"><b>제22조</b> 분쟁 해결 및 관할</a>
+      <a href="#a23"><b>제23조</b> 통지 및 연락처</a>
+      <a href="#a24"><b>제24조</b> 약관의 해석 및 특칙</a>
+      <a href="#apx1"><b>별표 1</b> 요금제별 포함 범위 (예시)</a>
+      <a href="#apx2"><b>별표 2</b> 개인정보 수집·이용 안내 (요약)</a>
+      <a href="#apx3"><b>별표 3</b> AI 연출·운영사 표기 기준</a>
+    </nav>
+  </details>
+
+  <article class="article" id="a1" aria-labelledby="a1t">
+    <div class="art-head">
+      <span class="art-no">제1조</span>
+        <h2 id="a1t">목적</h2>
+    </div>
+    <ol class="cl">
+      <li>이 약관은 제주픽 AI(이하 "회사")가 제주 지역 매장 사장님(이하 "이용자")에게 제공하는 온라인 홍보 대행 및 관련 제반 서비스(이하 "서비스")의 이용 조건, 절차, 회사와 이용자의 권리·의무 및 책임 사항을 정하는 것을 목적으로 합니다.</li>
+      <li>이 약관은 회사의 공식 홈페이지(<a href="https://jejupick.ai.kr" target="_blank" rel="noopener">https://jejupick.ai.kr</a>) 및 서비스 안내 페이지에 게시된 내용과 함께, 개별 계약 체결 시 작성·전송되는 간편 계약서(전자계약), 상담 과정에서 안내·확정된 내용, 개인정보 처리 안내에 함께 적용됩니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a2" aria-labelledby="a2t">
+    <div class="art-head">
+      <span class="art-no">제2조</span>
+        <h2 id="a2t">정의</h2>
+    </div>
+    <p class="tp">이 약관에서 사용하는 용어의 뜻은 다음과 같습니다.</p>
+      <ol class="cl">
+      <li><b>"회사"</b>란 제주픽 AI(JejuPick AI)를 말하며, 상호·사업자 정보는 계약서 및 공식 홈페이지에 표시된 내용에 따릅니다.</li>
+      <li><b>"이용자"</b>란 회사가 제공하는 서비스를 신청·이용하는 제주 지역 매장의 대표자 또는 사업자(이하 "사장님")를 말합니다.</li>
+      <li><b>"서비스"</b>란 회사가 제공하는 다음 각 목의 서비스 및 이와 부수되는 제반 업무를 말합니다.<ul class="sub"><li>가. <b>사진·릴스 월간 대행</b>: 매장·음식 사진 보정, 15~20초 내외의 짧은 릴스·쇼츠 영상 제작, 네이버 플레이스 소식·구글 지도·인스타그램·유튜브 등 채널 게시 및 월간 성과 리포트</li><li>나. <b>5개 국어 QR 메뉴판</b>: 한국어·영어·일본어·중국어·스페인어 메뉴판의 제작·호스팅(menu.jejupick.ai.kr 등 회사가 지정한 주소)</li><li>다. <b>AI 전용 매장 데이터</b>: AI 검색·AI 비서가 매장 정보를 정확히 읽을 수 있도록 정리한 공개 데이터(llms.txt, menu.json 등, all-data-for-ai.jejupick.ai.kr 등 회사가 지정한 주소)의 구축·운영</li><li>라. <b>시네마틱 AI 연출</b>: 매장 사진·대표 메뉴를 AI로 연출한 5초 내외의 도입 영상(시네마틱 인트로) 등 프리미엄 영상 연출</li><li>마. <b>단건 및 기타 서비스</b>: 배달앱 사진 보정·소개글, 카카오톡·인스타그램 자동응대 세팅, 리뷰 답글 비서, 사업자 약관·제안서 PDF 제작, 그 밖에 상담을 통해 정한 서비스</li></ul></li>
+      <li><b>"콘텐츠"</b>란 회사가 서비스 제공 과정에서 제작·보정·편집·합성하거나 게시한 사진, 영상(릴스·쇼츠), 문구, 메뉴판, AI 전용 매장 데이터 일체를 말합니다.</li>
+      <li><b>"회차"</b>란 요금제에서 정한 콘텐츠 1편(릴스·쇼츠 1편 또는 요금제에서 정한 단위)을 1회로 계산한 단위를 말합니다.</li>
+      <li><b>"작업 착수"</b>란 이용자가 보낸 자료의 확인, 촬영·편집·보정·문안 작성·AI 연출 등 회사가 해당 회차의 제작을 실질적으로 시작한 시점을 말합니다.</li>
+      <li><b>"발행"</b>이란 회사가 제작한 콘텐츠를 인스타그램·유튜브·네이버 플레이스·구글 지도·당근 등 외부 플랫폼 또는 회사의 QR 메뉴판 페이지에 게시·등록 완료한 상태를 말합니다.</li>
+      <li><b>"외부 플랫폼"</b>이란 유튜브, 인스타그램, 네이버, 구글, 당근, 카카오톡, 크몽 및 AI 검색 서비스 등 회사가 직접 운영하지 않는 제3자의 서비스·채널·알고리즘을 말합니다.</li>
+      <li><b>"운영사 표기"</b>란 회사가 제작·호스팅 또는 운영하는 QR 메뉴판 및 AI 전용 매장 데이터의 맨 하단에 표시되는 "Powered by 제주픽 AI" 문구와 공식 홈페이지 주소를 말합니다.</li>
+      <li><b>"전자계약(간편 계약서)"</b>란 이용자가 회사의 온라인 간편 계약서 페이지에서 중요 사항을 확인하고 매장 정보·대표자 성함·연락처·전자서명·동의 체크를 남겨 제출하는 방식의 간편 계약서를 말합니다.</li>
+      <li><b>"무료 체험"</b>이란 회사가 정한 선착순·상담 조건에 따라 이용자에게 1회 제공하는 무상 샘플 제작 서비스를 말합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a3" aria-labelledby="a3t">
+    <div class="art-head">
+      <span class="art-no">제3조</span>
+        <h2 id="a3t">약관의 게시와 효력</h2>
+    </div>
+    <ol class="cl">
+      <li>이 약관은 회사 공식 홈페이지의 서비스 이용약관 페이지(<a href="https://jejupick.ai.kr/terms/" target="_blank" rel="noopener">https://jejupick.ai.kr/terms/</a>, 이하 "약관 페이지")에 게시하여 이용자가 언제든지 확인할 수 있도록 합니다.</li>
+      <li>이 약관은 회사와 이용자 사이의 서비스 이용에 관하여 동등한 효력을 가지며, 회사와 이용자가 별도의 간편 계약서·개별 약정을 체결한 경우 그 개별 약정이 이 약관에 우선합니다.</li>
+      <li>이 약관에 정하지 않은 사항은 관련 법령(「전자상거래 등에서의 소비자보호에 관한 법률」, 「약관의 규제에 관한 법률」, 「전자문서 및 전자거래 기본법」, 「전자서명법」, 「개인정보 보호법」, 「표시·광고의 공정화에 관한 법률」 등), 회사의 개인정보 처리 안내 및 상관례에 따릅니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a4" aria-labelledby="a4t">
+    <div class="art-head">
+      <span class="art-no">제4조</span>
+        <h2 id="a4t">약관의 변경</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 필요한 경우 관련 법령을 위반하지 않는 범위에서 이 약관을 개정할 수 있습니다.</li>
+      <li>회사가 약관을 개정할 때에는 개정 사유와 적용 일자를 명시하여, 시행일로부터 최소 7일 전까지 약관 페이지에 공지합니다. 다만 이용자에게 불리하거나 중요한 내용의 변경은 최소 30일 전에 약관 페이지에 공지하고, 카카오톡 1:1 상담방 또는 이용자가 제공한 연락처로 개별 안내합니다.</li>
+      <li>이용자가 변경된 약관의 적용에 동의하지 않는 경우 이용자는 서비스 이용을 중단하고 해지할 수 있습니다. 이용자가 시행일 이후에도 서비스를 계속 이용하는 경우 변경된 약관에 동의한 것으로 봅니다. (관련 법령에서 정한 절차에 따르며, 이용자에게 불리한 변경의 경우 이용자에게 동의 여부를 확인하는 절차를 거릴 수 있습니다.)</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a5" aria-labelledby="a5t">
+    <div class="art-head">
+      <span class="art-no">제5조</span>
+        <h2 id="a5t">계약의 성립</h2>
+    </div>
+    <ol class="cl">
+      <li>서비스 이용 계약은 이용자가 서비스 신청 또는 간편 계약서(전자계약)를 작성·제출하고, 회사가 그 내용을 확인한 뒤 카카오톡 등으로 접수·수락을 안내(또는 요금 납부 확인)함으로써 성립합니다.</li>
+      <li>간편 계약서는 이용자가 매장명, 대표자 성함, 연락처, 선택 플랜, 월 결제 희망일·특약 메모(선택), 손글씨 전자서명을 입력하고 <code>[필수] 위 중요 4가지 안내 및 상세 이용약관에 동의합니다</code> 및 <code>[필수] 개인정보 수집·이용에 동의합니다</code> 항목에 체크·제출하는 방식으로 다룹니다.</li>
+      <li>회사가 접수한 계약서 내용이 사실과 다르거나 서비스 제공이 곤란한 경우(예: 요금 안내와의 불일치, 상이한 업종·지역, 제공 불가 일정 등) 회사는 지체 없이 이용자에게 알리고 협의하여 계약 내용을 수정하거나 계약을 취소할 수 있습니다.</li>
+      <li>무료 체험의 신청 및 진행은 계약 성립 여부와 무관하며, 무료 체험만으로 유료 월간 구독 계약이 성립하지 않습니다.</li>
+      <li>전자적으로 작성·제출된 간편 계약서(전자서명 포함)는 「전자문서 및 전자거래 기본법」 및 「전자서명법」에 따른 전자문서·전자서명으로서 종이 문서와 동일한 효력을 가집니다. 회사는 접수 일시·내용·서명 이미지·동의 시각을 보관합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a6" aria-labelledby="a6t">
+    <div class="art-head">
+      <span class="art-no">제6조</span>
+        <h2 id="a6t">서비스의 내용 및 범위</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 이용자에게 다음 각 호의 서비스를 제공합니다. 세부 제공량과 내용은 이용자가 선택한 요금제와 상담·계약서에 적힌 조건에 따릅니다.<ul class="sub"><li><b>사진·릴스 월간 대행</b>: 매장·음식 사진 보정(보낸 컷 기준), 15~20초 내외의 릴스·쇼츠 제작, 네이버 플레이스 소식·구글 지도·인스타그램·유튜브 등 채널 게시, 월간 성과 리포트(요금제에 포함된 경우)</li><li><b>5개 국어 QR 메뉴판</b>: 한국어·영어·일본어·중국어·스페인어 메뉴판 제작 및 호스팅. 1회 제작 후 메뉴·가격 변경 반영 범위(신메뉴·가격 인상 등)는 요금제 또는 상담에서 정한 내용에 따릅니다.</li><li><b>AI 전용 매장 데이터 구축·운영</b>: AI 검색·비서가 읽을 수 있도록 정리한 공개 데이터(llms.txt, menu.json 등)의 제작·갱신. 회사는 AI 검색에서의 노출·추천·순위를 보장하지 않습니다.</li><li><b>시네마틱 AI 연출</b>: 스탠다드 요금제는 월 2회까지, 스타터 요금제는 첫 회 1회 서비스 프로모션으로 제공될 수 있으며, 그 밖의 제공 횟수는 상담·계약서에 따릅니다. (스탠다드 99,000원 요금제에 한하여 5개 국어 QR 메뉴판 무료 포함이 확정 원칙이며, 스타터 49,000원 요금제의 QR 무료 제공은 프로모션 또는 상담·계약서에 적힌 경우에 한합니다.)</li><li><b>단건 및 기타 서비스</b>: 배달앱 사진 보정·소개글, 카카오톡·인스타그램 자동응대 세팅, 리뷰 답글 비서, 사업자 약관·제안서 PDF 등은 별도 단건 상품으로 제공되며, 가격·범위는 상담 시 안내합니다.</li></ul></li>
+      <li><b>QR 메뉴판 실물 비치 범위</b>: 회사는 QR 메뉴판의 웹페이지 제작·호스팅, 인쇄용 파일 제공 및 테이블 비치 안내까지 담당합니다. <b>실물 출력물 제작(방수 라벨·아크릴 거치대 등)과 매장 내 실제 설치·비치는 회사의 서비스 범위에 포함되지 않으며</b>, 이용자가 직접 제작·비치하거나 상담을 통해 별도로 협의합니다.</li>
+      <li><b>타 업종 납품의 분리</b>: 철물점·유통 등 제주픽 AI의 공식 채널(@jejupick_ai 등)과 성격이 다른 업종의 영상·홍보물은 회사 공식 채널에 게시하지 않고 별도 납품 형태로만 제공될 수 있으며, 해당 상품의 범위·가격·게시 채널은 상담·계약서에서 따로 정합니다.</li>
+      <li><b>제3자 중개 플랫폼을 통한 계약</b>: 이용자가 크몽·당근 등 제3자 중개 플랫폼을 통해 계약하는 경우, 해당 플랫폼의 결제·분쟁·환불 절차 및 약관이 우선 적용될 수 있으며, 이 약관은 그 범위에서 보충적으로 적용됩니다.</li>
+      <li>회사는 서비스 품질 향상을 위해 구성·제공 방식을 변경할 수 있으며, 이용자에게 중요한 변경이 있는 경우 제4조에 따라 사전에 안내합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a7" aria-labelledby="a7t">
+    <div class="art-head">
+      <span class="art-no">제7조</span>
+        <h2 id="a7t">무료 체험 및 프로모션</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 선착순 10곳 등 회사가 정한 조건에 따라 이용자에게 1회 무료 체험(예: 릴스 1편 제작 + 사진 보정 3장)을 제공할 수 있습니다. 무료 체험의 정확한 내용은 상담 시 안내된 내용에 따릅니다.</li>
+      <li>무료 체험은 1회성으로 제공되며, 무료 체험의 결과물을 이용자가 매장 홍보 목적으로 자유롭게 사용하는 것은 허용됩니다. 다만 무료 체험 결과물의 저작권 및 포트폴리오 사용에 관하여는 제10조 내지 제11조를 따릅니다.</li>
+      <li>구독 전환 프로모션(예: 요금제 가입 시 5개 국어 QR 메뉴판 무료 제공 등)의 내용·기간·조건은 회사가 정한 안내에 따르며, 프로모션 조건이 충족되지 않거나 이용자가 프로모션 기간 전에 해지하는 경우 프로모션 제공이 중단되거나 정상 요금이 청구될 수 있습니다. 이 경우 회사는 프로모션 조건과 정상 요금을 사전에 명확히 안내합니다.</li>
+      <li>무료 체험에도 제9조(자료 제공 의무), 제10조(지식재산권), 제11조(AI 연출 표기), 제16조(면책)가 적용됩니다.</li>
+      <li>회사는 무료 체험의 내용을 사전 고지 없이 변경하거나 종료할 수 있으며, 이미 신청·진행 중인 무료 체험에는 변경·종료 전 조건을 적용합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a8" aria-labelledby="a8t">
+    <div class="art-head">
+      <span class="art-no">제8조</span>
+        <h2 id="a8t">요금제 및 이용료</h2>
+    </div>
+    <ol class="cl">
+      <li>회사의 유료 요금제는 다음 각 호와 같으며, 표시 금액은 모두 <b>부가가치세(VAT) 별도</b>입니다.</li>
+      </ol>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>요금제</th><th>금액</th><th>주요 내용</th></tr></thead><tbody><tr><td data-label="요금제">스타터</td><td data-label="금액">49,000원 / 월</td><td data-label="주요 내용">월 8회 콘텐츠(주 2회), 사진 보정·릴스·쇼츠·채널 게시, 첫 회 시네마틱 1회 서비스 프로모션, 월간 성과 리포트</td></tr><tr><td data-label="요금제">스탠다드(추천)</td><td data-label="금액">99,000원 / 월</td><td data-label="주요 내용">월 15회 콘텐츠(주 3~4회), 시네마틱 5초 인트로 월 2회, 5개 국어 QR 메뉴판 무료 포함, 피드용 사진 세트, 월간 성과 리포트</td></tr><tr><td data-label="요금제">라이트</td><td data-label="금액">29,000원 / 월</td><td data-label="주요 내용">월 4회 콘텐츠(주 1회), 사장님 인스타그램 채널 전용 (상담 시 안내)</td></tr><tr><td data-label="요금제">QR 메뉴판 단독</td><td data-label="금액">39,000원 / 1회</td><td data-label="주요 내용">5개 국어 QR 메뉴판 1회 제작·세팅 (월 구독과 별개 단건)</td></tr><tr><td data-label="요금제">기타 협의</td><td data-label="금액">상담 후 결정</td><td data-label="주요 내용">매장 상황에 맞춘 맞춤 구성</td></tr></tbody></table></div>
+      <ol class="cl">
+      <li>모든 월간 요금제는 <b>약정 기간이 없는 무약정 구독</b>이며, 중도 해지 위약금이 없습니다.</li>
+      <li>회차 수는 콘텐츠 1편(릴스·쇼츠 또는 요금제에서 정한 단위)을 1회로 계산합니다. 이용자가 보낸 자료가 여러 장이더라도 1편의 콘텐츠로 제작되는 경우에는 1회로 계산합니다.</li>
+      <li>이용자가 자료를 보내지 않거나 의사 확인이 되지 않아 진행하지 못한 회차의 이월·조정 여부와 기준은 상담을 통해 정하며, 회사는 관련 내용을 카카오톡 등으로 안내합니다.</li>
+      <li>회사가 요금제의 가격·구성을 변경할 때에는 제4조에 따라 최소 7일 전 안내하며, 변경 전에 이미 결제한 결제 주기의 요금과 조건은 해당 주기가 끝날 때까지 그대로 적용합니다.</li>
+      <li>단건 서비스(QR 메뉴판 단독, 사진 보정, 자동응대 세팅, 제안서·약관 PDF 등)의 구체적인 가격과 제공 범위는 상담·안내 또는 계약서에 적힌 내용에 따릅니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a9" aria-labelledby="a9t">
+    <div class="art-head">
+      <span class="art-no">제9조</span>
+        <h2 id="a9t">결제 및 연체</h2>
+    </div>
+    <ol class="cl">
+      <li>월간 구독 이용료는 매월 초 또는 상담·계약서에서 정한 결제일에 <b>다음 달분을 미리 납부(선납)</b>하는 방식으로 청구하며, 계좌이체 등 회사가 안내한 방법으로 납부합니다.</li>
+      <li>이용료의 납부기한은 회사가 발송(카카오톡·문자·안내 등)하는 청구 안내에 정한 날짜로 합니다. 다음 결제일 전까지 해지 의사가 없으면 매월 같은 조건으로 계약이 자동 갱신됩니다.</li>
+      <li>이용자가 세금계산서 또는 현금영수증 발급을 원하는 경우, 사업자 정보 또는 요청 정보를 회사에 제공하면 관련 법령에 따라 발급합니다. (발급에 필요한 정보가 제공되지 않아 발생하는 불이익은 이용자에게 있습니다.)</li>
+      <li>이용자가 납부기한을 넘겨 이용료를 납부하지 않는 경우, 회사는 상당한 기간을 정하여 이행을 최고(催告)한 뒤 서비스 제공을 일시 중지할 수 있습니다. 연체 기간에 대하여는 관련 법령에서 허용하는 범위 내에서 상법상 상사법정이율 등 법정 이율에 따른 지연손해금을 청구할 수 있습니다.</li>
+      <li>이용자가 결제 수단·계좌·결제일 변경을 원하는 경우 카카오톡 1:1 상담방로 요청할 수 있으며, 회사는 가능한 범위에서 조정합니다.</li>
+      <li>회사의 귀책사유로 서비스를 제공하지 못한 회차에 대하여는 해당 회차 금액을 환불하거나 다음 달로 이월합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a10" aria-labelledby="a10t">
+    <div class="art-head">
+      <span class="art-no">제10조</span>
+        <h2 id="a10t">이용자의 자료 제공 의무 및 책임</h2>
+    </div>
+    <ol class="cl">
+      <li>이용자는 회사에 서비스 제공에 필요한 매장 사진, 메뉴·가격, 원산지·성분·알레르기 정보, 영업시간, 이벤트 정보 등 자료(이하 "제공 자료")를 카카오톡 1:1 상담방, 접수 페이지 또는 회사가 안내한 방법으로 제공합니다.</li>
+      <li>이용자는 제공 자료에 대하여 정당한 권리(저작권·소유권·사용권 등)를 가지고 있음을 확인하며, 제공 자료의 내용(가격·원산지·성분·알레르기·영업시간·효능·효과 등)이 <b>사실과 부합하는지 확인할 책임</b>을 집니다. 「표시·광고의 공정화에 관한 법률」 등 관련 법령상 허위·과장 표시·광고에 해당하지 않도록 할 책임은 이용자에게 있습니다.</li>
+      <li>이용자는 다음 각 호의 자료를 제공하기 전에 관련 권리자(사진작가, 디자이너, 다른 매장, 초상권자 등)의 사용 허락을 받아야 하며, 이를 제공함으로써 발생하는 초상권·저작권·상표권·디자인권 등 제3자의 권리 침해 분쟁에 대한 책임은 이용자에게 있습니다.<ul class="sub"><li>타인이 촬영·제작한 사진·영상·디자인</li><li>얼굴을 알아볼 수 있게 나오는 사진·영상(특히 손님·종업원·미성년자)</li><li>다른 가게의 상호·상표·메뉴판·간판이 크게 나오는 자료</li></ul></li>
+      <li>이용자가 자료 제공을 지연하거나 제공하지 않아 발생하는 일정 지연·회차 소멸·품질 저하에 대하여 회사는 책임을 지지 않으며, 이용자의 사정으로 진행하지 못한 회차는 상담을 통해 이월·조정합니다.</li>
+      <li>회사는 제공 자료를 서비스 제공 목적(사진 보정, 영상 제작, 메뉴판 제작, AI 전용 데이터 정리·게시, 상담·계약 이행)으로만 사용하며, 이용자의 사전 동의 없이 제3자에게 판매·제공하지 않습니다.</li>
+      <li>이용자는 제공 자료 중 민감한 개인정보(주민등록번호, 계좌번호, 카드번호 등)가 포함되지 않도록 주의해야 하며, 사진에 그러한 정보가 보이는 경우 가리거나 삭제하여 제공해야 합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a11" aria-labelledby="a11t">
+    <div class="art-head">
+      <span class="art-no">제11조</span>
+        <h2 id="a11t">지식재산권 및 결과물의 사용</h2>
+    </div>
+    <ol class="cl">
+      <li>회사가 서비스 제공 과정에서 제작·보정·편집·합성한 콘텐츠(사진, 릴스·쇼츠, 문구, QR 메뉴판, AI 전용 매장 데이터, 시네마틱 인트로 등)의 저작권 및 지식재산권은 회사 또는 회사에 정당한 사용 권한을 부여한 권리자에게 귀속됩니다.</li>
+      <li>이용자는 서비스 이용 기간 동안 및 서비스 종료 이후에도 완성 콘텐츠를 <b>자기 매장의 홍보 목적</b>(매장 내 게시, 인스타그램·유튜브·네이버 플레이스·구글 지도·홈페이지 등 매장 관련 채널 게시, 인쇄물 제작 등)으로 자유롭게 사용할 수 있습니다. 이 허락은 비독점적이며 기간·지역의 제한이 없습니다.</li>
+      <li>이용자는 회사의 사전 서면(또는 카카오톡 등 전자적 방식 포함) 동의 없이 완성 콘텐츠의 저작권을 제3자에게 양도·판매·대여하거나, 일반 광고대행·콘텐츠 제작·재판매 목적으로 사용할 수 없습니다.</li>
+      <li>회사는 완성 콘텐츠를 <b>포트폴리오, 홈페이지, 크몽, SNS(인스타그램·유튜브·당근 등), 제안서 등 회사의 서비스 홍보 목적</b>으로 사용할 수 있습니다. 이용자가 원하지 않는 경우 언제든지 카카오톡 1:1 상담방으로 알려 주시면 회사는 지체 없이 해당 이용의 중단 및 게시물 삭제 등 필요한 조치를 취합니다. (다만 이미 제3자에게 복제·전송된 부분이나 백업 등 회사가 통제하기 어려운 부분은 예외로 합니다.)</li>
+      <li>회사는 콘텐츠 제작에 사용하는 폰트·음원·이미지·AI 도구 등이 정당한 라이선스 범위 내에 있도록 관리하며, 이용자는 회사가 지정한 범위 내에서 해당 콘텐츠를 사용합니다.</li>
+      <li>제3자가 제공한 자료나 이용자가 제공한 자료를 기반으로 생성된 결과물에 관하여 제3자의 권리 주장이 제기되는 경우, 이용자는 회사에 즉시 통지하고 회사와 협력하여 대응합니다. 다만 이용자가 제공한 자료의 권리 문제로 발생하는 책임은 제10조에 따라 이용자에게 있습니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a12" aria-labelledby="a12t">
+    <div class="art-head">
+      <span class="art-no">제12조</span>
+        <h2 id="a12t">AI 연출 이미지 및 표시·광고 기준</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 시네마틱 인트로 등 <b>AI로 생성·합성·연출한 이미지·영상</b>을 콘텐츠에 포함할 수 있으며, 해당 콘텐츠에는 <b>'AI 연출 이미지'(또는 이와 유사한 표기)</b>를 자막 또는 설명란 등에 표시합니다.</li>
+      <li>AI 연출 이미지·영상은 실제 매장의 모습, 조리 과정, 재료, 양 등과 다를 수 있으며, 회사는 그 차이로 인한 오해가 발생하지 않도록 표기 의무를 성실히 이행합니다.</li>
+      <li>이용자는 회사가 표시한 'AI 연출 이미지' 등의 표기를 임의로 삭제·변조하거나, AI 연출 콘텐츠를 실제 매장의 모습인 것처럼 허위·과장하여 표시·광고하여서는 안 됩니다.</li>
+      <li>회사는 이용자가 제공한 정보(가격·원산지·성분·알레르기·영업시간 등)를 바탕으로 콘텐츠를 제작하며, 해당 정보의 사실 여부를 별도로 조사·검증할 의무를 지지 않습니다. 이용자가 제공한 정보의 오류로 발생하는 소비자 분쟁·행정처분·손해는 이용자가 책임을 집니다.</li>
+      <li>회사는 관련 법령(「표시·광고의 공정화에 관한 법률」, 「식품 등의 표시·광고에 관한 법률」 등)과 외부 플랫폼의 광고 정책을 준수하는 범위에서 콘텐츠를 제작합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a13" aria-labelledby="a13t">
+    <div class="art-head">
+      <span class="art-no">제13조</span>
+        <h2 id="a13t">운영사 표기 — Powered by 제주픽 AI</h2>
+    </div>
+    <ol class="cl">
+      <li>회사가 제작·호스팅 또는 운영하는 <b>5개 국어 QR 메뉴판</b> 및 <b>AI 전용 매장 데이터</b>(all-data-for-ai.jejupick.ai.kr 등)의 맨 하단에는 운영사 표기 <b>"Powered by 제주픽 AI"</b>와 공식 홈페이지 주소(<a href="https://jejupick.ai.kr" target="_blank" rel="noopener">https://jejupick.ai.kr</a>)가 1줄로 포함됩니다.<ul class="sub"><li>표시 예시: <code>Powered by 제주픽 AI (https://jejupick.ai.kr) — 제주 소상공인 릴스·다국어 QR 메뉴판·AI 전용 매장 데이터 구축·운영</code></li></ul></li>
+      <li>운영사 표기는 회사가 제작·관리하는 데이터임을 밝히는 최소한의 출처 표기이며, 회사는 매장 메뉴 정보나 손님 안내를 가리거나 방해하지 않도록 문서 맨 아래에 간략하게(1줄 이내)만 표시합니다.</li>
+      <li>이용자는 서비스 이용 기간 동안 회사가 정한 형식의 운영사 표기가 유지되는 것에 동의합니다. 표기의 형식·문구·위치 변경이 필요한 경우 회사와 상담하여 조정할 수 있습니다.</li>
+      <li>회사는 운영사 표기가 스팸으로 보이거나 서비스 품질을 해치지 않도록 관련 법령과 검색·AI 서비스의 일반 원칙을 준수하여 관리합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a14" aria-labelledby="a14t">
+    <div class="art-head">
+      <span class="art-no">제14조</span>
+        <h2 id="a14t">청약 철회·해지·환불</h2>
+    </div>
+    <ol class="cl">
+      <li><b>무약정 월간 구독의 해지</b>: 이용자는 언제든지 다음 결제일 전까지 카카오톡 1:1 상담방 등으로 해지 의사를 밝히면 해지할 수 있으며, 해지 위약금은 없습니다. 해지하시면 다음 달부터 이용료가 청구되지 않습니다.</li>
+      <li><b>환불 기준(월간 구독)</b>: 이미 결제한 이용료에 대하여는 다음 각 호의 기준에 따라 환불합니다.<ul class="sub"><li><b>작업 착수 전</b>: 아직 해당 회차의 작업에 착수하지 않은 경우, 이용자가 결제일로부터 7일 이내에 청약 철회 또는 환불을 요청하면 해당 금액 전액을 환불합니다. (단, 이용자의 사정으로 자료 제공이 이루어지지 않아 작업이 착수되지 않은 경우에도 동일하게 적용합니다.)</li><li><b>작업 착수 후 발행 전(진행 중)</b>: 이미 작업에 착수한 회차는 그 진행 정도에 따른 제작 비용 및 실제 사용한 자료·AI 생성 비용·인건비 등을 공제한 잔액을 환불합니다. 회사는 공제 내역을 이용자에게 안내합니다.</li><li><b>발행 완료 회차</b>: 이미 게시·발행을 마친 회차 및 그에 준하여 완성된 회차는 환불 대상에서 제외됩니다.</li><li><b>이용자 귀책으로 소멸한 회차</b>: 이용자가 자료를 제공하지 않거나 의사 확인에 응하지 않아 진행하지 못한 회차는 환불 대상에서 제외될 수 있습니다.</li></ul></li>
+      <li><b>회사의 귀책</b>: 회사의 사유로 서비스를 제공하지 못한 회차(착수 전 포함)는 이용자의 선택에 따라 해당 회차 금액을 환불하거나 다음 달로 이월합니다.</li>
+      <li><b>단건 서비스의 환불</b>: QR 메뉴판 단독 등 단건 서비스는 제작에 착수하기 전까지 전액 환불하며, 착수 후에는 진행 정도에 따라 상담을 통해 환불액을 정합니다. 디지털 콘텐츠의 특성상 이미 발급·전달이 완료된 파일(메뉴판 HTML·이미지·PDF 등)은 환불 대상에서 제외될 수 있습니다.</li>
+      <li><b>해지·환불 예시 표</b></li>
+      </ol>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>상황</th><th>처리</th></tr></thead><tbody><tr><td data-label="상황">결제 직후, 작업 착수 전 해지</td><td data-label="처리">결제 금액 전액 환불 (또는 다음 달 이월 선택)</td></tr><tr><td data-label="상황">1~2회차 착수·발행 후, 남은 회차 해지</td><td data-label="처리">발행 완료·착수 회차 제외, 미착수 회차 금액 환불 또는 이월</td></tr><tr><td data-label="상황">이용자가 자료를 보내지 않아 한 달 내내 진행 불가</td><td data-label="처리">이월·조정 협의 (환불은 회사 귀책이 아닌 한 제한)</td></tr><tr><td data-label="상황">회사가 일정·제작 사유로 회차 제공 못 함</td><td data-label="처리">해당 회차 환불 또는 이월</td></tr><tr><td data-label="상황">QR 메뉴판 단독: 제작 착수 전</td><td data-label="처리">전액 환불</td></tr><tr><td data-label="상황">QR 메뉴판 단독: 제작 완료·파일 전달 후</td><td data-label="처리">환불 제외 (오류 수정은 무상 보완)</td></tr></tbody></table></div>
+      <ol class="cl">
+      <li><b>관련 법령 우선</b>: 이 조항은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관계 법령에서 정한 소비자의 권리를 제한하지 않으며, 관계 법령과 이 약관이 다를 경우 관계 법령이 우선합니다.</li>
+      <li><b>해지 후 처리</b>: 해지 후에도 이용자가 받은 QR 메뉴판·게시물은 일정 기간 그대로 유지될 수 있으며, 호스팅을 종료해야 하는 경우 회사는 미리 안내합니다. 회사는 해지 후 일정 기간(예: 30일) 경과 후 QR 메뉴판 호스팅 및 AI 전용 매장 데이터 게시를 종료할 수 있습니다.</li>
+      <li><b>해지 의사 확인</b>: 해지는 카카오톡 1:1 상담방 또는 회사가 안내한 방법으로 접수하며, 회사는 해지 접수 사실과 효력 발생일을 이용자에게 확인해 드립니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a15" aria-labelledby="a15t">
+    <div class="art-head">
+      <span class="art-no">제15조</span>
+        <h2 id="a15t">서비스의 변경·중지·제한</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 서비스의 내용·운영 방식을 변경하거나 일부 또는 전부를 중지할 수 있으며, 이 경우 원칙적으로 사전에 이용자에게 안내합니다. 다만 긴급한 점검·보안·장애 대응 등 부득이한 경우 사후에 안내할 수 있습니다.</li>
+      <li>다음 각 호의 사유가 발생한 경우 회사는 서비스 제공을 일시 중지할 수 있습니다.<ul class="sub"><li>시스템 점검·교체·증설 또는 통신·전산 장애</li><li>천재지변, 전쟁, 테러, 감염병 등 불가항력</li><li>외부 플랫폼의 장애·정책 변경·계정 제한</li><li>이용자의 약관 위반 또는 이용료 연체</li></ul></li>
+      <li>회사의 귀책 없는 사유로 서비스가 중지된 기간은 이용자의 요청에 따라 서비스 기간을 연장하거나 회차를 조정합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a16" aria-labelledby="a16t">
+    <div class="art-head">
+      <span class="art-no">제16조</span>
+        <h2 id="a16t">외부 플랫폼 및 제3자 서비스</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 유튜브, 인스타그램, 네이버, 구글, 당근, 카카오톡, 크몽 및 AI 검색 서비스 등 외부 플랫폼을 통해 콘텐츠를 게시·등록하거나 서비스를 제공합니다. 외부 플랫폼의 이용약관, 정책, 알고리즘, 심사 기준, 기술적 제한은 회사가 통제할 수 없습니다.</li>
+      <li>외부 플랫폼의 정책·알고리즘·심사 기준 변경, 게시물 노출 제한·삭제, 계정 정지·제재, 서비스 중단 등으로 발생하는 노출 감소·손해에 대하여 회사는 책임을 지지 않습니다. 다만 회사는 대안 채널 안내 등 합리적인 보완 조치를 취합니다.</li>
+      <li>AI 검색·AI 비서(AI 검색, 생성형 AI 등)의 답변·노출·추천은 해당 서비스의 자체 알고리즘에 따라 달라지며, 회사는 AI 검색에서의 노출·추천·순위를 보장하지 않습니다. AI 전용 매장 데이터는 AI가 매장 정보를 정확히 이해할 수 있도록 돕는 보조 자료일 뿐입니다.</li>
+      <li>외부 플랫폼 계정의 소유권·관리 권한은 원칙적으로 이용자에게 있습니다. 회사가 이용자의 위임을 받아 계정에 접근·게시하는 경우, 이용자는 회사가 업무를 수행할 수 있도록 필요한 권한·인증에 협조해야 하며, 인증 미비·계정 보안 사고로 발생하는 지연·손해에 대하여 회사는 책임을 지지 않습니다.</li>
+      <li>이용자가 제공하는 사진·영상·문구가 외부 플랫폼의 규정(저작권, 커뮤니티 가이드, 광고 정책 등)에 위반되어 게시가 거절·삭제·제재되는 경우, 회사는 그 책임을 지지 않으며 이용자는 필요한 수정에 협조합니다.</li>
+      <li>회사는 외부 플랫폼·제3자 서비스의 유료화, 요금 인상, API 정책 변경 등으로 서비스 제공이 곤란해진 경우 이용자에게 안내하고 대안을 협의합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a17" aria-labelledby="a17t">
+    <div class="art-head">
+      <span class="art-no">제17조</span>
+        <h2 id="a17t">성과 보장의 부인</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 서비스 제공을 위해 성실하게 노력할 의무를 부담하되, <b>매출, 방문자 수, 예약 건수, 조회수, 좋아요·팔로워 수, 광고 수익 등 구체적인 성과를 보장하지 않습니다.</b></li>
+      <li>회사가 제공하는 성과 리포트·통계 수치(조회수·클릭·방문 등)는 외부 플랫폼 또는 자체 집계 기준에 따른 참고 자료이며, 집계 시점·방식·중복·지연 등으로 실제와 차이가 있을 수 있습니다.</li>
+      <li>회사가 제안·설명한 예시·사례·수치는 과거의 결과 또는 예시일 뿐이며, 이용자의 매장에 동일한 결과를 보장하지 않습니다.</li>
+      <li>제1항부터 제3항에도 불구하고, 회사가 계약서·별도 서면 등에 특정 성과를 명시적으로 보장한 경우에는 그 보장 내용에 따릅니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a18" aria-labelledby="a18t">
+    <div class="art-head">
+      <span class="art-no">제18조</span>
+        <h2 id="a18t">개인정보 보호 및 비밀유지</h2>
+    </div>
+    <ol class="cl">
+      <li>회사는 이용자의 개인정보를 「개인정보 보호법」 등 관련 법령 및 회사의 개인정보 처리 안내에 따라 수집·이용·보관·파기합니다.</li>
+      <li>회사는 서비스 계약 체결·이행과 상담을 위해 다음 각 호의 정보를 수집합니다.<ul class="sub"><li><b>필수</b>: 매장명, 대표자 성함, 연락처, 전자서명, 약관·개인정보 수집·이용 동의 여부 및 동의 시각</li><li><b>선택</b>: 월 결제 희망일, 특약 메모</li><li><b>자동 수집</b>: 제출 일시, 접수·제출한 페이지 주소, 서비스 이용 기록</li></ul></li>
+      <li>수집한 개인정보는 계약 체결·이행, 제작·상담 답변, 요금 청구·결제 확인, 계약 관련 안내 목적으로만 사용하며, 제3자에게 판매·제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법하게 요구하는 경우에는 예외로 합니다.</li>
+      <li>회사는 원활한 서비스 제공을 위해 개인정보 처리 업무의 일부를 다음과 같이 위탁합니다.<ul class="sub"><li>Google LLC: Google Drive(접수·계약 기록 및 서명 이미지 보관), Google Sheets(접수·계약 대장), Google Apps Script(계약서 전송 처리)</li><li>GitHub, Inc.: GitHub Pages(홈페이지 호스팅)</li><li>그 밖에 회사가 서비스 운영에 사용하는 클라우드·메시징 서비스(해당 서비스 이용 시 사전 안내)</li></ul></li>
+      <li>개인정보는 계약·상담이 끝난 날부터 <b>1년</b> 보관한 뒤 지체 없이 파기합니다. 이용자가 파기를 요청하면 즉시 파기합니다. 다만 관련 법령에서 보존을 요구하는 계약·대금 청구 기록 등은 해당 법정 기간 동안 보관합니다.</li>
+      <li>이용자는 언제든지 본인 정보의 열람·정정·삭제·처리 정지를 요청할 수 있으며, 회사는 지체 없이 조치합니다. 요청은 카카오톡 1:1 상담방으로 접수합니다.</li>
+      <li>회사와 이용자는 서비스 제공 과정에서 알게 된 상대방의 영업 비밀, 제조·조리·가격·원가 정보, 내부 자료, 이용자·손님 관련 정보 등을 제3자에게 누설하거나 서비스 목적 외로 사용하지 않으며, 이 의무는 계약 종료 후에도 <b>3년간</b> 존속합니다. 다만 공개된 정보, 적법하게 제3자로부터 취득한 정보, 법령에 따라 공개가 요구되는 정보는 예외로 합니다.</li>
+      <li>회사는 전자계약 기록(이용자 정보, 동의 시각, 전자서명 이미지 등)을 「전자문서 및 전자거래 기본법」 등 관련 법령에 따라 안전하게 보관·관리합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a19" aria-labelledby="a19t">
+    <div class="art-head">
+      <span class="art-no">제19조</span>
+        <h2 id="a19t">이용자의 금지 행위</h2>
+    </div>
+    <p class="tp">이용자는 서비스 이용과 관련하여 다음 각 호의 행위를 하여서는 안 됩니다.</p>
+      <ol class="cl">
+      <li>허위·과장되거나 타인의 권리를 침해하는 자료를 제공하는 행위</li>
+      <li>회사의 서비스, 콘텐츠, QR 메뉴판, AI 전용 데이터를 무단으로 복제·수정·배포·재판매하거나 유사 서비스에 이용하는 행위</li>
+      <li>회사의 시스템·데이터에 무단으로 접근하거나 크롤링·자동 수집 도구로 부하를 주는 행위</li>
+      <li>외부 플랫폼의 약관·정책을 위반하는 방식으로 서비스를 이용하는 행위</li>
+      <li>회사의 직원·협력사·다른 이용자를 비방하거나 업무를 방해하는 행위</li>
+      <li>그 밖에 관련 법령 또는 공서양속에 반하는 행위</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a20" aria-labelledby="a20t">
+    <div class="art-head">
+      <span class="art-no">제20조</span>
+        <h2 id="a20t">손해배상 및 책임의 한도</h2>
+    </div>
+    <ol class="cl">
+      <li>회사 또는 이용자가 이 약관 또는 관련 법령을 위반하여 상대방에게 손해를 입힌 경우, 귀책사유 있는 당사자는 그 손해를 배상할 책임이 있습니다.</li>
+      <li>회사의 <b>고의 또는 중대한 과실</b>로 인한 손해에 대하여는 회사가 전부 배상합니다. 회사의 경과실로 인한 손해에 대하여는 회사가 <b>손해 발생일 또는 청구일 기준 직전 3개월간 이용자가 회사에 실제 지급한 이용료의 합계액</b>(단건 서비스의 경우 해당 단건의 이용료)을 한도로 배상합니다.</li>
+      <li>제2항의 책임 한도는 인적·물적 손해 중 생명·신체에 대한 손해에는 적용되지 않습니다.</li>
+      <li>이용자가 제공한 자료의 권리 침해·허위 정보 제공·외부 플랫폼 약관 위반 등 이용자의 귀책사유로 회사에 손해(제3자 배상금, 행정처분, 소송비용 포함)가 발생한 경우, 이용자는 회사가 입은 손해를 배상합니다.</li>
+      <li>천재지변, 전쟁, 국가적 재난, 통신·전산 장애, 외부 플랫폼의 정책·알고리즘 변경, 해킹 등 회사가 합리적으로 통제할 수 없는 사유로 인한 손해에 대하여 회사는 책임을 지지 않습니다.</li>
+      <li>회사는 이용자 또는 제3자의 귀책사유로 발생한 손해, 이용자 제공 정보의 오류로 인한 손해, 이용자의 계정 관리 소홀로 인한 손해에 대하여 책임을 지지 않습니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a21" aria-labelledby="a21t">
+    <div class="art-head">
+      <span class="art-no">제21조</span>
+        <h2 id="a21t">계약의 해제·해지</h2>
+    </div>
+    <ol class="cl">
+      <li>회사 또는 이용자는 상대방이 이 약관 또는 계약서의 중요한 내용을 위반하고, 상당한 기간을 정하여 이행을 최고한 뒤에도 이행하지 않는 경우 계약을 해지할 수 있습니다.</li>
+      <li>천재지변 등 불가항력으로 계약 목적을 달성할 수 없는 경우 각 당사자는 계약을 해지할 수 있습니다.</li>
+      <li>회사는 이용자가 다음 각 호에 해당하는 경우 즉시 서비스 제공을 중지하거나 계약을 해지할 수 있습니다.<ul class="sub"><li>허위·불법 정보 제공, 타인의 권리 침해, 외부 플랫폼 정책 위반으로 게시가 불가능한 경우</li><li>회사·직원·다른 이용자에 대한 심각한 모욕·위협·업무 방해</li><li>이용료 연체 후 상당한 기간 이행을 하지 않는 경우</li></ul></li>
+      <li>계약이 종료된 경우에도 제10조 내지 제13조, 제16조 내지 제20조, 제22조 내지 제24조의 규정은 효력이 존속합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a22" aria-labelledby="a22t">
+    <div class="art-head">
+      <span class="art-no">제22조</span>
+        <h2 id="a22t">분쟁 해결 및 관할</h2>
+    </div>
+    <ol class="cl">
+      <li>이 약관은 대한민국 법률을 준거법으로 합니다.</li>
+      <li>회사와 이용자 사이에 분쟁이 발생한 경우, 양 당사자는 먼저 상호 존중과 성실한 협의로 해결하기 위해 노력합니다.</li>
+      <li>협의가 이루어지지 않는 경우, 회사는 이용자의 사업장 소재지 권역(제주특별자치도)의 관할 법원(제주지방법원 등)을 포함하여 관련 법령에 정한 관할 법원에 소를 제기할 수 있으며, 이용자가 소비자로서 「소비자기본법」 등 관련 법령에 따라 분쟁 조정을 신청하거나 관할 법원을 선택하는 권리를 행사하는 경우에는 그에 따릅니다.</li>
+      <li>회사는 이용자의 문의·불만·분쟁을 카카오톡 1:1 상담방(<a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">https://open.kakao.com/o/sLMm1z1i</a>) 등으로 접수하며, 접수일로부터 7일 이내에 처리 결과를 안내하기 위해 노력합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="a23" aria-labelledby="a23t">
+    <div class="art-head">
+      <span class="art-no">제23조</span>
+        <h2 id="a23t">통지 및 연락처</h2>
+    </div>
+    <ol class="cl">
+      <li>회사가 이용자에게 하는 통지(청구, 해지 확인, 약관 변경, 서비스 안내 등)는 이용자가 제공하거나 계약서에 기재된 연락처(카카오톡·문자 등) 또는 이용자가 사용하는 카카오톡 1:1 상담방로 합니다.</li>
+      <li>이용자는 연락처·사업자 정보·매장 정보가 변경된 경우 지체 없이 회사에 알려야 하며, 변경을 알리지 않아 발생하는 불이익은 이용자가 부담합니다.</li>
+      <li>회사의 공개 문의처는 다음과 같습니다.<ul class="sub"><li>공식 홈페이지: <a href="https://jejupick.ai.kr" target="_blank" rel="noopener">https://jejupick.ai.kr</a></li><li>카카오톡 1:1 상담방: <a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">https://open.kakao.com/o/sLMm1z1i</a></li></ul></li>
+      </ol>
+  </article>
+
+  <article class="article" id="a24" aria-labelledby="a24t">
+    <div class="art-head">
+      <span class="art-no">제24조</span>
+        <h2 id="a24t">약관의 해석 및 특칙</h2>
+    </div>
+    <ol class="cl">
+      <li>이 약관의 조항 중 어느 하나가 관련 법령에 위반되어 무효로 판단되더라도, 나머지 조항은 계속하여 유효하게 적용됩니다.</li>
+      <li>이 약관에 명시되지 않은 사항은 관련 법령, 간편 계약서·개별 약정, 회사의 서비스 안내 페이지 및 상관례에 따릅니다.</li>
+      <li>간편 계약서·개별 약정·상담에서 확정한 내용이 이 약관과 다르면 그 개별 약정이 이 약관에 우선합니다.</li>
+      <li>이 약관은 한국어로 작성되었으며, 외국어로 번역된 경우 해석상 차이가 있을 때에는 한국어본을 우선합니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="addendum">
+    <div class="art-head">
+      <span class="art-no">부칙</span>
+    </div>
+    <ol class="cl">
+      <li>이 약관은 2026년 12월 20일 <b>초안(v0.1)</b>으로 작성되었으며, 대표님 검토 및 법률 검토를 거쳐 확정된 날부터 시행합니다.</li>
+      <li>시행일 및 개정 내용은 약관 페이지(<a href="https://jejupick.ai.kr/terms/" target="_blank" rel="noopener">https://jejupick.ai.kr/terms/</a>)에 게시합니다.</li>
+      <li>이 초안은 회사 내부 검토용이며, 정식 게시 전까지는 대외 계약에 적용되지 않습니다.</li>
+      </ol>
+  </article>
+
+  <article class="article" id="apx1" aria-labelledby="apx1t">
+    <div class="art-head">
+      <span class="art-no">별표 1</span>
+        <h2 id="apx1t">요금제별 포함 범위 (예시)</h2>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>구분</th><th>스타터 49,000원/월</th><th>스탠다드 99,000원/월</th><th>라이트 29,000원/월</th><th>QR 단독 39,000원</th></tr></thead><tbody><tr><td data-label="구분">콘텐츠</td><td data-label="스타터 49,000원/월">월 8회(주 2회)</td><td data-label="스탠다드 99,000원/월">월 15회(주 3~4회)</td><td data-label="라이트 29,000원/월">월 4회(주 1회)</td><td data-label="QR 단독 39,000원">—</td></tr><tr><td data-label="구분">사진 보정</td><td data-label="스타터 49,000원/월">보낸 컷 전부</td><td data-label="스탠다드 99,000원/월">포함</td><td data-label="라이트 29,000원/월">포함</td><td data-label="QR 단독 39,000원">—</td></tr><tr><td data-label="구분">릴스·쇼츠</td><td data-label="스타터 49,000원/월">포함</td><td data-label="스탠다드 99,000원/월">포함</td><td data-label="라이트 29,000원/월">포함(본인 인스타 전용)</td><td data-label="QR 단독 39,000원">—</td></tr><tr><td data-label="구분">시네마틱 인트로</td><td data-label="스타터 49,000원/월">첫 회 1회 프로모션</td><td data-label="스탠다드 99,000원/월">월 2회</td><td data-label="라이트 29,000원/월">—</td><td data-label="QR 단독 39,000원">—</td></tr><tr><td data-label="구분">5개 국어 QR 메뉴판</td><td data-label="스타터 49,000원/월">상담·프로모션 기준</td><td data-label="스탠다드 99,000원/월">무료 포함</td><td data-label="라이트 29,000원/월">—</td><td data-label="QR 단독 39,000원">1회 제작·세팅</td></tr><tr><td data-label="구분">AI 전용 매장 데이터</td><td data-label="스타터 49,000원/월">상담 기준</td><td data-label="스탠다드 99,000원/월">상담 기준</td><td data-label="라이트 29,000원/월">상담 기준</td><td data-label="QR 단독 39,000원">상담 기준</td></tr><tr><td data-label="구분">월간 성과 리포트</td><td data-label="스타터 49,000원/월">포함</td><td data-label="스탠다드 99,000원/월">포함</td><td data-label="라이트 29,000원/월">—</td><td data-label="QR 단독 39,000원">—</td></tr><tr><td data-label="구분">월간 대행 채널</td><td data-label="스타터 49,000원/월">네이버 플레이스·구글 지도·인스타·유튜브 등</td><td data-label="스탠다드 99,000원/월">동일</td><td data-label="라이트 29,000원/월">사장님 인스타그램 전용</td><td data-label="QR 단독 39,000원">—</td></tr></tbody></table></div>
+      <p class="tp">※ 모든 금액은 VAT 별도, 약정 0개월·위약금 0원입니다. 실제 계약 내용은 상담·간편 계약서에 적힌 내용이 우선합니다.</p>
+  </article>
+
+  <article class="article" id="apx2" aria-labelledby="apx2t">
+    <div class="art-head">
+      <span class="art-no">별표 2</span>
+        <h2 id="apx2t">개인정보 수집·이용 안내 (요약)</h2>
+    </div>
+    <ul class="bl">
+      <li><b>수집·이용 목적</b>: 서비스 계약 체결 및 계약 내용 확인·이행, 제작·상담 답변, 요금 청구·결제 확인 및 계약 관련 안내</li>
+      <li><b>수집 항목</b></li>
+      <li>필수: 매장명, 대표자 성함, 연락처, 전자서명, 약관·개인정보 수집·이용 동의 여부 및 동의 시각</li>
+      <li>선택: 월 결제 희망일, 특약 메모</li>
+      <li>자동 수집: 제출 일시, 제출한 페이지 주소, 서비스 이용 기록</li>
+      <li><b>보유·이용 기간</b>: 계약·상담 종료 후 1년 보관 뒤 파기. 요청 시 즉시 파기. 관련 법령에 따른 계약·대금 청구 기록은 해당 법정 기간 보관</li>
+      <li><b>제3자 제공·처리 위탁</b>: Google LLC(Google Drive·Sheets·Apps Script), GitHub, Inc.(GitHub Pages) 등. 판매·제공 안 함(법령에 따른 적법 요구 예외)</li>
+      <li><b>동의 거부 권리</b>: 동의는 선택이며, 필수 항목 미동의 시 온라인 전자계약 불가(카카오톡 상담으로 안내)</li>
+      <li><b>문의처</b>: 공식 홈페이지 <a href="https://jejupick.ai.kr" target="_blank" rel="noopener">https://jejupick.ai.kr</a> · 카카오톡 1:1 상담방 <a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">https://open.kakao.com/o/sLMm1z1i</a></li>
+      </ul>
+  </article>
+
+  <article class="article" id="apx3" aria-labelledby="apx3t">
+    <div class="art-head">
+      <span class="art-no">별표 3</span>
+        <h2 id="apx3t">AI 연출·운영사 표기 기준</h2>
+    </div>
+    <ol class="cl">
+      <li><b>AI 연출 표기</b>: 시네마틱 인트로 등 AI로 생성·합성한 이미지·영상에는 'AI 연출 이미지'를 자막 또는 설명란에 표시합니다. 이용자는 표기를 임의로 삭제하지 않습니다.</li>
+      <li><b>운영사 표기</b>: 회사가 제작·호스팅·운영하는 5개 국어 QR 메뉴판 및 AI 전용 매장 데이터 하단에 <code>Powered by 제주픽 AI (https://jejupick.ai.kr) — 제주 소상공인 릴스·다국어 QR 메뉴판·AI 전용 매장 데이터 구축·운영</code> 형식의 1줄 표기를 넣습니다. 매장 본문 정보는 방해하지 않습니다.</li>
+      <li><b>QR 메뉴판 실물 비치</b>: 회사는 웹페이지·인쇄 파일·비치 안내까지만 담당하며, 실물 출력물 제작 및 매장 설치·비치는 이용자 또는 별도 협의에 따릅니다.</li>
+      <li><b>타 업종 납품</b>: 철물점·유통 등 공식 채널과 성격이 다른 업종 영상은 공식 채널(@jejupick_ai)에 섞지 않고 별도 납품 형태로만 제공될 수 있습니다.</li>
+      </ol>
+  </article>
+
+  <section class="contact-card" aria-labelledby="contactTitle">
+    <span class="cc-eyebrow">문의 · 상담</span>
+    <h2 id="contactTitle">궁금한 점은 카카오톡으로 편하게 물어보세요.</h2>
+    <p>약관 내용이 이해되지 않거나, 조정이 필요한 부분이 있으시면 공식 홈페이지와 카카오톡 1:1 상담방으로 연락해 주세요. 사장님 눈높이에 맞춰 하나씩 설명해 드립니다.</p>
+    <div class="cc-btns">
+      <a class="cc-btn kakao" href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.6c0 4.4-4 8-8.9 8a10 10 0 0 1-3.3-.6L4 20.6l1.5-3.8A7.3 7.3 0 0 1 3.2 11.6c0-4.4 4-8 8.9-8s8.9 3.6 8.9 8Z"/></svg>
+        카카오톡 1:1 상담방
+      </a>
+      <a class="cc-btn" href="https://jejupick.ai.kr" target="_blank" rel="noopener">공식 홈페이지</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="../assets/logo_mark.png" alt="">
+      <b>제주픽 <i>AI</i></b>
+    </div>
+    <p class="foot-desc">제주 로컬 가게의 사진 한 장을 릴스·다국어 QR 메뉴판·AI 검색 노출로 바꾸는 AI 마케팅 파트너입니다.</p>
+    <div class="foot-links">
+      <a href="https://jejupick.ai.kr" target="_blank" rel="noopener">공식 홈페이지 https://jejupick.ai.kr</a>
+      <a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
+    </div>
+    <p class="foot-note">제주픽 AI · 제주특별자치도 서귀포시 성산읍 · © 2026 제주픽 AI.</p>
+    <p class="foot-hidden">이 페이지는 제주픽 AI 서비스 이용약관 초안 페이지이며, 검색엔진에는 노출되지 않도록 설정되어 있습니다.</p>
+  </div>
+</footer>
+</body>
+</html>

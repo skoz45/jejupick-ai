@@ -771,6 +771,8 @@ section[id],main[id]{scroll-margin-top:88px}
 .foot-privacy{font-size:12px;font-weight:800;color:#0284C7;text-decoration:underline;text-decoration-thickness:1.5px;
   text-decoration-color:rgba(2,132,199,.32);text-underline-offset:3px}
 .foot-privacy:hover{color:#0EA5E9;text-decoration-color:#0EA5E9}
+.foot-legal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.foot-sep{color:var(--line-2)}
 .foot-bot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 26px;
   align-items:center;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
 .foot-bot .biz{display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -1743,6 +1745,7 @@ body.modal-open{overflow:hidden}
           <li><a href="#pricing">요금제 안내</a></li>
           <li><a href="#apply">사장님 접수</a></li>
           <li><a class="js-privacy" href="#privacy">개인정보처리방침</a></li>
+          <li><a href="/terms/">이용약관</a></li>
         </ul>
       </div>
     </div>
@@ -1759,7 +1762,7 @@ body.modal-open{overflow:hidden}
         <span><b>영업지역</b> 제주특별자치도 전역</span>
       </div>
       <span>© 2026 제주픽 AI. All rights reserved.</span>
-      <span><a class="foot-privacy js-privacy" href="#privacy">개인정보처리방침</a></span>
+      <span class="foot-legal"><a class="foot-privacy js-privacy" href="#privacy">개인정보처리방침</a><span class="foot-sep" aria-hidden="true">·</span><a class="foot-privacy" href="/terms/">이용약관</a></span>
     </div>
   </div>
 </footer>
