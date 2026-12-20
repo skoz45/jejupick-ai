@@ -255,6 +255,80 @@ section[id],main[id]{scroll-margin-top:88px}
 .channel-strip .items span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:-.015em;opacity:.9}
 .channel-strip .items svg{color:var(--muted-2)}
 
+/* ── official store #1 · AI data banner ───────── */
+.aidata{position:relative;padding:26px 0 0}
+.aidata-card{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:34px;align-items:center;
+  background:linear-gradient(135deg,#FFF9F3 0%,#FFFDFB 52%,#FFF6EC 100%);
+  border:1px solid var(--orange-line);border-radius:28px;padding:30px 32px;
+  box-shadow:0 26px 54px -38px rgba(120,70,20,.5), inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
+.aidata-card::before{content:"";position:absolute;left:0;top:0;width:48%;height:100%;pointer-events:none;
+  background:radial-gradient(420px 260px at 0% 0%,rgba(255,122,47,.16),transparent 70%)}
+.aidata-copy{position:relative;z-index:1;min-width:0}
+.aidata-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+  background:linear-gradient(180deg,#FF7C33,#F2610F);color:#fff;font-size:12px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 12px 22px -14px rgba(255,107,26,.95)}
+.aidata-badge .dot{position:relative;flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#fff}
+.aidata-badge .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);
+  animation:aidPing 2s ease-out infinite}
+@keyframes aidPing{0%{transform:scale(.6);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
+.aidata-title{margin-top:13px;font-size:clamp(21px,2.3vw,30px);font-weight:800;line-height:1.28;letter-spacing:-.045em;color:var(--ink)}
+.aidata-sub{margin-top:9px;font-size:clamp(14px,1.25vw,16px);font-weight:800;line-height:1.55;letter-spacing:-.025em;color:var(--ink-2)}
+.aidata-sub b{color:var(--orange-deep)}
+.aidata-sub .ai{display:inline-block;color:#FFE3CE;background:var(--dark);padding:0 7px;border-radius:6px;font-size:.94em;line-height:1.5;letter-spacing:-.01em;vertical-align:1px}
+.aidata-lead{margin-top:9px;font-size:13.5px;line-height:1.72;color:var(--muted);font-weight:500;letter-spacing:-.012em}
+.aidata-lead b{color:var(--ink-2);font-weight:800}
+.aidata-store{margin-top:13px;display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:8px 13px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(60,35,15,.04)}
+.aidata-store .k{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--orange-ink);background:var(--orange-soft);border-radius:7px;padding:3px 7px}
+.aidata-store b{font-size:14.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.aidata-store small{font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
+.aidata-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.aidata-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;border-radius:13px;
+  font-size:14px;font-weight:800;letter-spacing:-.015em;white-space:nowrap;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.aidata-btn svg{flex:0 0 auto}
+.aidata-btn code{font-family:ui-monospace,"SFMono-Regular",Consolas,Menlo,monospace;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.aidata-btn.primary{background:linear-gradient(180deg,#FF7C33,#FF6B1A 55%,#F2610F);color:#fff;
+  box-shadow:0 12px 24px -12px rgba(255,107,26,.85), inset 0 1px 0 rgba(255,255,255,.28)}
+.aidata-btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(255,107,26,.9)}
+.aidata-btn.primary code{background:rgba(255,255,255,.2);border-radius:6px;padding:1px 6px}
+.aidata-btn.ghost{background:#fff;border:1px solid var(--line-2);color:var(--ink-2);box-shadow:0 1px 2px rgba(60,35,15,.05)}
+.aidata-btn.ghost:hover{border-color:#D9BEA8;transform:translateY(-2px);box-shadow:0 10px 20px -16px rgba(90,55,20,.5)}
+.aidata-btn.ghost code{color:var(--orange-ink)}
+.aidata-note{margin-top:8px;font-size:11px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
+
+/* dark terminal card */
+.aidata-term{position:relative;z-index:1;min-width:0;background:#16110E;border:1px solid #30251E;border-radius:20px;overflow:hidden;
+  box-shadow:0 34px 64px -34px rgba(30,16,6,.75), 0 0 0 1px rgba(255,255,255,.04) inset;color:#F3E9DF}
+.aidata-term::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(360px 180px at 92% 0%,rgba(255,107,26,.22),transparent 70%)}
+.aidata-term-bar{position:relative;display:flex;align-items:center;gap:10px;padding:10px 13px;background:#1E1712;border-bottom:1px solid #2C221B}
+.aidata-term-bar .dots{display:flex;gap:5px;flex:0 0 auto}
+.aidata-term-bar .dots i{width:8px;height:8px;border-radius:50%;background:#4A3B31}
+.aidata-term-bar .dots i:first-child{background:#FF6B1A}
+.aidata-term-bar .dots i:nth-child(2){background:#FFB37F}
+.aidata-url{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;
+  font-family:ui-monospace,"SFMono-Regular",Consolas,Menlo,monospace;font-size:10.5px;font-weight:600;color:#A99A8C;letter-spacing:-.01em}
+.aidata-url b{color:#FFC79C;font-weight:700}
+.aidata-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+  background:rgba(30,158,98,.16);border:1px solid rgba(30,158,98,.45);color:#7BE0AC;font-size:9.5px;font-weight:800;letter-spacing:.08em}
+.aidata-live i{width:5px;height:5px;border-radius:50%;background:#43D68B;box-shadow:0 0 0 3px rgba(67,214,139,.18)}
+.aidata-code{position:relative;margin:0;padding:14px 16px 10px;overflow-x:auto;
+  font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  font-size:11.3px;line-height:1.62;color:#EDE2D6;letter-spacing:0;tab-size:2}
+.aidata-code code{font:inherit;white-space:pre}
+.aidata-code .k{color:#FFB37F}
+.aidata-code .s{color:#B9E39B}
+.aidata-code .n{color:#FFD48A}
+.aidata-code .p{color:#8C7D70}
+.aidata-code .c{color:#7E7064;font-style:italic}
+.aidata-code .cur{display:inline-block;width:7px;height:13px;margin-left:1px;vertical-align:-2px;background:#FF8A3D;animation:aidBlink 1.15s steps(1,end) infinite}
+@keyframes aidBlink{0%,52%{opacity:1}53%,100%{opacity:0}}
+.aidata-term-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid #2C221B;background:#1A1410}
+.aidata-term-foot span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#A99A8C;letter-spacing:-.01em;white-space:nowrap}
+.aidata-term-foot b{color:#FFC79C;font-weight:800}
+.aidata-term-foot svg{color:#FF9B57;flex:0 0 auto}
+
 /* ── bento ─────────────────────────────────────── */
 .bento{margin-top:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   grid-auto-rows:auto;gap:18px;align-items:stretch;grid-auto-flow:dense}
@@ -891,6 +965,28 @@ body.modal-open{overflow:hidden}
   .pd-foot{padding:12px 16px 14px}
   .pd-foot .btn{width:100%}
 }
+@media (max-width:900px){
+  .aidata{padding-top:22px}
+  .aidata-card{grid-template-columns:1fr;gap:22px;padding:24px 22px 24px;border-radius:24px}
+}
+@media (max-width:720px){
+  .aidata{padding-top:18px}
+  .aidata-card{padding:20px 16px 20px;border-radius:22px;gap:18px}
+  .aidata-badge{font-size:11px;padding:6px 11px}
+  .aidata-title{font-size:22px;margin-top:12px}
+  .aidata-sub{font-size:14px}
+  .aidata-lead{font-size:13px}
+  .aidata-store{padding:7px 11px;gap:7px}
+  .aidata-store b{font-size:13.5px}
+  .aidata-store small{font-size:10.5px}
+  .aidata-actions{gap:8px;margin-top:14px}
+  .aidata-btn{width:100%;padding:13px 12px;font-size:13.5px}
+  .aidata-url{font-size:9.5px}
+  .aidata-url .host{display:none}
+  .aidata-code{font-size:clamp(7.8px,2.45vw,9.7px);line-height:1.62;padding:12px 10px 9px}
+  .aidata-term-foot{padding:8px 12px}
+  .aidata-term-foot span{font-size:9.5px}
+}
 @media (max-width:400px){
   .fcard-qr{left:-14px}
   .fcard-check{right:-14px}
@@ -1027,6 +1123,64 @@ body.modal-open{overflow:hidden}
       <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>유튜브 <b>@jejupick-ai</b></span>
       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16M6.5 4h11l1.5 3.5H5z"/><path d="M5.8 7.5l1.1 11.2A1.6 1.6 0 0 0 8.5 20.2h7a1.6 1.6 0 0 0 1.6-1.5l1.1-11.2"/><path d="M10 12.5v4M14 12.5v4"/></svg>네이버 플레이스 소식</span>
       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>구글 지도</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OFFICIAL STORE #1 · AI DATA BANNER ══ -->
+<section class="aidata" id="ai-data" aria-labelledby="aidataTitle">
+  <div class="wrap">
+    <div class="aidata-card">
+      <div class="aidata-copy">
+        <span class="aidata-badge"><i class="dot" aria-hidden="true"></i>공식 1호 매장 · AI 전용 데이터 라이브</span>
+        <h2 class="aidata-title" id="aidataTitle">제주픽 AI는 무엇이 다를까요?</h2>
+        <p class="aidata-sub">감정이 있는 <b>사람</b>은 <b>릴스·쇼츠·5개 국어 메뉴판</b>으로,<br><span class="ai">AI</span>는 <b>0.01초 기계어 코드</b>로 끌어옵니다.</p>
+        <p class="aidata-lead">요즘 손님들은 지도 앱뿐 아니라 챗GPT·제미나이 같은 AI 비서에게 먼저 “종달 찐맛집 추천해 줘”라고 묻습니다. 사진과 릴스로 사람의 마음을 끌고, AI가 0.01초 만에 읽고 정확히 추천하는 <b>전용 기계어 코드</b>까지 있어야 진짜 매출로 이어집니다.</p>
+        <div class="aidata-store">
+          <span class="k">공식 1호 매장</span>
+          <b>종달돌담피자</b>
+          <small>제주 구좌 종달 · 58개 메뉴 · 5개 국어</small>
+        </div>
+        <div class="aidata-actions">
+          <a class="aidata-btn primary" href="https://all-data-for-ai.jejupick.ai.kr/jongdal-doldam-pizza/menu.json" target="_blank" rel="noopener" aria-label="종달돌담피자 AI 전용 데이터 menu.json 새 창에서 열기">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg>
+            <code>menu.json</code> AI 전용 코드 보기
+          </a>
+          <a class="aidata-btn ghost" href="https://all-data-for-ai.jejupick.ai.kr/jongdal-doldam-pizza/llms.txt" target="_blank" rel="noopener" aria-label="종달돌담피자 AI 전용 데이터 llms.txt 요약 스냅샷 새 창에서 열기">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7a1.8 1.8 0 0 0-1.8 1.8v13.4A1.8 1.8 0 0 0 7 20.5h10a1.8 1.8 0 0 0 1.8-1.8V8.3z"/><path d="M14 3.5v4.8h4.8M8.8 12.5h6.4M8.8 16h4.4"/></svg>
+            <code>llms.txt</code> 요약 스냅샷 보기
+          </a>
+        </div>
+        <p class="aidata-note">버튼을 누르면 새 창에서 종달돌담피자의 실제 공개 데이터가 열립니다.</p>
+      </div>
+
+      <div class="aidata-term">
+        <div class="aidata-term-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="aidata-url"><span class="host">all-data-for-ai.jejupick.ai.kr</span><b>/jongdal-doldam-pizza/menu.json</b></span>
+          <span class="aidata-live"><i></i>LIVE</span>
+        </div>
+        <pre class="aidata-code" aria-label="종달돌담피자 AI 전용 데이터 menu.json 코드 미리보기"><code><span class="p">{</span>
+  <span class="k">"schema"</span><span class="p">:</span> <span class="s">"jejupick-store-menu/1"</span><span class="p">,</span>
+  <span class="k">"store"</span><span class="p">:</span> <span class="p">{</span>
+    <span class="k">"id"</span><span class="p">:</span> <span class="s">"jongdal-doldam-pizza"</span><span class="p">,</span>
+    <span class="k">"name"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"ko"</span><span class="p">:</span> <span class="s">"종달돌담피자"</span> <span class="p">},</span>
+    <span class="k">"hours"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"daily"</span><span class="p">:</span> <span class="s">"10:30-21:30"</span> <span class="p">},</span>
+    <span class="k">"languages"</span><span class="p">:</span> <span class="p">[</span><span class="s">"ko"</span><span class="p">,</span><span class="s">"en"</span><span class="p">,</span><span class="s">"ja"</span><span class="p">,</span><span class="s">"zh"</span><span class="p">,</span><span class="s">"es"</span><span class="p">]</span>
+  <span class="p">},</span>
+  <span class="k">"counts"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"items"</span><span class="p">:</span> <span class="n">58</span><span class="p">,</span> <span class="k">"categories"</span><span class="p">:</span> <span class="n">7</span> <span class="p">},</span>
+  <span class="k">"items"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="k">"name"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"ko"</span><span class="p">:</span> <span class="s">"제주 흑돗피자"</span> <span class="p">},</span>
+    <span class="k">"price_text_ko"</span><span class="p">:</span> <span class="s">"R 26,900원 / L 32,900원"</span> <span class="p">},</span>
+    <span class="p">{</span> <span class="k">"name"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"ko"</span><span class="p">:</span> <span class="s">"새비 생복피자"</span> <span class="p">},</span> … <span class="p">}</span>
+  <span class="p">],</span>
+  <span class="k">"allergens"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"pork"</span><span class="p">:</span> <span class="p">{</span> <span class="k">"ko"</span><span class="p">:</span> <span class="s">"돼지고기"</span> <span class="p">}</span> <span class="p">}</span><span class="cur" aria-hidden="true"></span>
+<span class="p">}</span></code></pre>
+        <div class="aidata-term-foot">
+          <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>58</b>개 메뉴 · <b>7</b>개 분류 · <b>5</b>개 국어</span>
+          <span>JSON · UTF-8</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
