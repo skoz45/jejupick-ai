@@ -412,6 +412,23 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 .rate-card li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px;font-weight:500;color:var(--muted)}
 .rate-card li:last-child{border-bottom:0}
 .rate-card li b{font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--navy);white-space:nowrap}
+.bonus-box{margin-top:14px;padding:14px 13px 13px;border:1px solid var(--orange-line);border-radius:var(--r-md);background:linear-gradient(180deg,#FFF8F2 0%,#FDEBE0 100%)}
+@media(min-width:520px){.bonus-box{padding:16px 16px 15px}}
+.bonus-head{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap}
+.bonus-tag{display:inline-flex;align-items:center;font-size:13.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35;color:#fff;background:var(--orange-deep);border-radius:999px;padding:5px 12px}
+.bonus-cap{font-size:11.5px;font-weight:700;color:var(--orange-deep)}
+.bonus-base{margin-top:9px;font-size:12.5px;line-height:1.65;color:var(--ink-2);font-weight:500}
+.bonus-base b{color:var(--navy);font-weight:900}
+.bonus-tiers{margin-top:9px;display:grid;gap:7px}
+.bonus-tiers li{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;padding:9px 11px;border:1px solid #fff;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(12,27,44,.04)}
+.bt-goal{font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.bt-goal b{font-size:15px;font-weight:900;letter-spacing:-.03em;color:var(--navy);margin-right:2px}
+.bt-pay{font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.bt-pay b{font-size:15px;font-weight:900;letter-spacing:-.03em;color:var(--orange-deep)}
+.bonus-tiers li.bonus-hi{border-color:var(--orange-line);background:linear-gradient(180deg,#FFFFFF 0%,#FFF4EC 100%)}
+.bt-ex{flex:1 1 100%;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:500;line-height:1.55;color:var(--muted)}
+.bt-ex b{color:var(--orange-deep);font-weight:900}
+.bonus-note{margin-top:10px;padding-top:10px;border-top:1px solid rgba(188,66,28,.16);font-size:11.5px;line-height:1.65;color:var(--ink-2);font-weight:500}
 .pay-notes{margin-top:12px;display:grid;gap:9px}
 .note{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--cream)}
 .note-ico{flex:none;width:32px;height:32px;border-radius:10px;background:var(--orange-soft);border:1px solid var(--orange-line);color:var(--orange-deep);display:grid;place-items:center;font-size:13px;font-weight:900}
@@ -796,7 +813,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
               <h2>수당 기준표</h2>
               <span class="sub">플랜과 유지 개월 차에 따라 달라집니다</span>
             </div>
-            <span class="badge-ex">＊예시 기준</span>
+            <span class="badge-ex">＊확정 기준</span>
           </div>
           <div class="rate-grid">
             <div class="rate-card">
@@ -816,7 +833,21 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
               </ul>
             </div>
           </div>
-          <p class="fine">＊위 수당 기준과 금액은 화면 안내용 예시 기준입니다. 실제 수당·정산 조건은 위촉 계약 내용을 따릅니다.</p>
+          <p class="fine">＊위 수당 기준과 금액은 확정된 기준의 안내입니다. 실제 수당·정산 조건은 위촉 계약 내용을 따릅니다.</p>
+
+          <div class="bonus-box" aria-label="목표 달성 특별 보너스">
+            <div class="bonus-head">
+              <span class="bonus-tag">목표 달성 특별 보너스</span>
+              <span class="bonus-cap">각 구간 최초 달성 시 1회 지급</span>
+            </div>
+            <p class="bonus-base"><b>누적 달성 기준</b> · 최초 유료 결제 완료 매장 누적 기준 (무료 체험 제외, 이후 이탈 매장 포함 카운트)</p>
+            <ul class="bonus-tiers" aria-label="목표 달성 특별 보너스 3단계">
+              <li><span class="bt-goal"><b>10곳</b> 달성</span><span class="bt-pay">현재 유지 매장 × <b>5,000원</b></span></li>
+              <li><span class="bt-goal"><b>50곳</b> 달성</span><span class="bt-pay">현재 유지 매장 × <b>7,000원</b></span></li>
+              <li class="bonus-hi"><span class="bt-goal"><b>100곳</b> 달성</span><span class="bt-pay">현재 유지 매장 × <b>11,000원</b></span><span class="bt-ex">예: 90곳 유지 시 <b>990,000원</b> 일시 지급 (90곳 × 11,000원)</span></li>
+            </ul>
+            <p class="bonus-note">＊기존 매월 지급되는 유지 수당과는 별도로, 각 구간(10·50·100곳) 최초 달성 시 1회에 한해 지급되는 일회성 특별 보너스입니다. (3.3% 원천징수 후 지급)</p>
+          </div>
         </div>
 
         <div class="card">
