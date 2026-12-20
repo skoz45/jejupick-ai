@@ -1,0 +1,17 @@
+{
+  "name": "제주픽 AI 파트너",
+  "short_name": "제주픽 파트너",
+  "description": "제주픽 AI 영업 파트너 전용 공간 — 내 실적·정산과 영업 매뉴얼",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/partner/",
+  "scope": "/partner/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF5",
+  "theme_color": "#FFFBF5",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
