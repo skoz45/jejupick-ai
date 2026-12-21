@@ -22,7 +22,8 @@ jejupick-ai-site/
 │   ├── reel-jongdal-drink.mp4        # '실제 발행 사례' 카드 릴스 — 종달돌담피자 수제 쉐이크 & 에이드 (720×1280, 무음, 15초)
 │   ├── reel-jongdal-drink-poster.jpg # 위 영상의 포스터 (첫 프레임)
 │   ├── case-*.jpg      # 실제 제작 사례 썸네일 3장 (4:5)
-│   └── proof-*.jpg     # 보정 전/후 비교 컷 2장
+│   ├── proof-*.jpg     # 보정 전/후 비교 컷 2장
+│   └── mascot-roa-*.jpg # 공식 마스코트 제피로아(로아) 4컷 — 윙크(wink)·귤(tangerine)·성산(seongsan)·점프(jump)
 ├── robots.txt
 └── sitemap.xml
 ```
@@ -63,6 +64,7 @@ python3 -m http.server 8080
 | 자주 묻는 질문 | `id="faq"` 안의 `<details>` + head의 `FAQPage` JSON-LD (둘을 같이 고쳐야 검색에 반영) |
 | 연락처 | 카카오톡 1:1 오픈채팅 `https://open.kakao.com/o/sLMm1z1i` (index.html 안 `open.kakao.com` 링크 전부 교체) |
 | 검색·SNS 미리보기 | head의 `og:*` / `twitter:*` |
+| 공식 마스코트 제피로아(로아) | `id="mascot"` 소개 섹션 · 히어로 `.hero-mascot` · QR 헤드 `.qr-mascot` · 접수 `.apply-mascot` |
 
 ## 들어간 실제 정보 (허위 수치 없음)
 

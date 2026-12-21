@@ -870,9 +870,67 @@ body.modal-open{overflow:hidden}
 .cfm-actions .btn-ghost{color:var(--ink-2)}
 .cfm-actions .btn:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
 
+/* ── mascot · 제피로아(로아) ───────────────────── */
+.hero-mascot{position:absolute;left:-18px;bottom:-10px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
+.hero-mascot img{width:126px;height:auto;border-radius:20px;border:1px solid var(--line);background:#fff;
+  box-shadow:0 22px 44px -26px rgba(90,50,15,.6);transform:rotate(-4deg);animation:float 9s ease-in-out infinite}
+.hero-mascot-bubble{margin-left:58px;padding:7px 12px;border-radius:14px 14px 14px 4px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 10px 24px -18px rgba(90,55,20,.6);font-size:11.5px;font-weight:700;color:var(--ink-2);line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
+.hero-mascot-bubble b{font-weight:800;color:var(--orange-deep)}
+
+.mascot{padding:76px 0 0;position:relative}
+.mascot-card{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:44px;align-items:center;
+  background:linear-gradient(135deg,#FFF9F3 0%,#FFFDFB 54%,#FFF4E8 100%);border:1px solid var(--orange-line);border-radius:28px;
+  padding:36px 40px;box-shadow:0 26px 54px -38px rgba(120,70,20,.5), inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
+.mascot-card::before{content:"";position:absolute;left:0;top:0;width:48%;height:100%;pointer-events:none;
+  background:radial-gradient(420px 260px at 0% 0%,rgba(255,122,47,.14),transparent 70%)}
+.mascot-copy{position:relative;z-index:1;min-width:0}
+.mascot-copy .eyebrow{margin-bottom:18px}
+.mascot-copy .h2{margin-bottom:16px}
+.mascot-copy .h2 em{font-style:normal;color:var(--orange-deep)}
+.mascot-alias{display:inline-flex;align-items:center;vertical-align:middle;margin-left:10px;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(180deg,#FF7C33,#F2610F);color:#fff;font-size:13px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 10px 20px -12px rgba(255,107,26,.9)}
+.mascot-copy .lead{max-width:560px}
+.mascot-copy .lead b{font-weight:800;color:var(--ink-2)}
+.mascot-story{margin-top:14px;max-width:560px;font-size:14.5px;line-height:1.78;color:var(--muted);font-weight:500;letter-spacing:-.012em}
+.mascot-story b{font-weight:800;color:var(--ink-2)}
+.mascot-facts{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.mascot-facts li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:12px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.mascot-facts li span{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--orange-ink);background:var(--orange-soft);border-radius:6px;padding:2px 6px}
+.mascot-facts li b{font-weight:800;color:var(--ink)}
+.mascot-photo{position:relative;z-index:1;justify-self:center;width:min(300px,100%);isolation:isolate}
+.mascot-photo::before{content:"";position:absolute;inset:20px -14px -16px 18px;border-radius:32px;background:linear-gradient(160deg,#FFE3CC,#FFD0AA);transform:rotate(-5deg);z-index:-1}
+.mascot-photo img{width:100%;height:auto;border-radius:26px;border:1px solid var(--line);background:#fff;
+  box-shadow:0 26px 50px -30px rgba(120,70,20,.55);transform:rotate(2.5deg)}
+.mascot-tag{position:absolute;left:-14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  background:#1B1613;color:#FFE3CE;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 14px 28px -18px rgba(20,10,5,.8)}
+
+.qr-head{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:44px;align-items:center}
+.qr-head .section-head{max-width:660px}
+.qr-mascot{position:relative;margin:0;justify-self:end;width:206px}
+.qr-mascot img{width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 46px -28px rgba(60,35,15,.55);transform:rotate(2deg)}
+.qr-mascot figcaption{position:absolute;left:-16px;bottom:-12px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 12px 26px -18px rgba(60,35,15,.6);font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap}
+
+.apply-mascot{margin-top:24px;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.apply-mascot img{flex:0 0 auto;width:72px;height:auto;border-radius:14px;background:#fff;transform:rotate(-3deg);
+  box-shadow:0 14px 26px -16px rgba(0,0,0,.6)}
+.apply-mascot .am-t{min-width:0}
+.apply-mascot b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.apply-mascot span{display:block;font-size:12px;font-weight:500;color:#B9AEA5;line-height:1.55;margin-top:2px}
+
 /* ── responsive ────────────────────────────────── */
 @media (max-width:1080px){
   .hero-grid{gap:24px}
+  .hero-mascot{left:-26px;bottom:-6px}
+  .hero-mascot img{width:112px}
+  .hero-mascot-bubble{margin-left:48px;font-size:11px}
+  .qr-head{grid-template-columns:minmax(0,1fr) 190px;gap:28px}
+  .qr-mascot{width:180px}
   .service-head{grid-template-columns:minmax(0,1fr) 260px;gap:40px}
   .fcard-qr{left:-6px}
   .fcard-check{right:-10px}
@@ -1013,6 +1071,27 @@ body.modal-open{overflow:hidden}
   .fcard-check{right:-14px}
   .hero h1{font-size:27px}
 }
+@media (max-width:900px){
+  .mascot{padding-top:44px}
+  .mascot-card{grid-template-columns:1fr;gap:28px;padding:28px 24px}
+  .mascot-photo{width:min(250px,72%)}
+  .qr-head{grid-template-columns:1fr;gap:20px}
+  .qr-mascot{justify-self:center;width:170px;margin-bottom:14px}
+}
+@media (max-width:720px){
+  .hero-mascot{left:-18px;bottom:-8px}
+  .hero-mascot img{width:96px;border-radius:16px}
+  .hero-mascot-bubble{margin-left:36px;font-size:10px;padding:5px 9px}
+  .mascot-card{padding:24px 18px 26px;border-radius:24px;gap:24px}
+  .mascot-alias{font-size:12px;padding:4px 10px;margin-left:8px}
+  .mascot-story{font-size:13.5px}
+  .mascot-photo{width:min(210px,68%)}
+  .mascot-tag{font-size:10px;left:-10px}
+  .qr-mascot{width:150px}
+  .qr-mascot figcaption{font-size:10px;left:-10px;bottom:-10px}
+  .apply-mascot{padding:10px 12px 10px 10px;gap:12px}
+  .apply-mascot img{width:60px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
@@ -1134,6 +1213,11 @@ body.modal-open{overflow:hidden}
           <small>오늘 답변 완료 · 메뉴 설명 자동 작성</small>
         </div>
       </div>
+
+      <div class="hero-mascot" aria-label="제주픽 AI 공식 마스코트 로아">
+        <span class="hero-mascot-bubble">안녕하세요, <b>로아</b>예요!</span>
+        <img src="assets/mascot-roa-wink.jpg" alt="윙크하며 손을 흔드는 제주픽 AI 공식 마스코트 제피로아(로아)" width="605" height="647" decoding="async">
+      </div>
     </div>
   </div>
 
@@ -1201,6 +1285,29 @@ body.modal-open{overflow:hidden}
           <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>58</b>개 메뉴 · <b>7</b>개 분류 · <b>5</b>개 국어</span>
           <span>JSON · UTF-8</span>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MASCOT · 제피로아(로아) ══ -->
+<section class="mascot" id="mascot" aria-labelledby="mascotTitle">
+  <div class="wrap">
+    <div class="mascot-card">
+      <div class="mascot-copy">
+        <span class="eyebrow">제주픽 AI 공식 마스코트</span>
+        <h2 class="h2" id="mascotTitle">제주에서 태어난 작은 소녀 요정,<br><em>제피로아</em><span class="mascot-alias">애칭 로아</span></h2>
+        <p class="lead">안녕하세요! 제주픽 AI의 공식 마스코트, <b>제피로아(Jepiroa)</b>예요. 편하게 <b>‘로아’</b>라고 불러 주세요.</p>
+        <p class="mascot-story">제주공항에 막 도착한 로아는 설레는 마음으로 첫 목적지 <b>성산일출봉</b>으로 출발했어요. 앞으로 제주 곳곳의 숨은 로컬 맛집과 예쁜 가게, 명소들을 직접 발로 뛰며 찾아갈 예정이에요.</p>
+        <ul class="mascot-facts" aria-label="제피로아 소개">
+          <li><span>이름</span><b>제피로아 (Jepiroa)</b></li>
+          <li><span>애칭</span><b>로아</b></li>
+          <li><span>태어난 곳</span><b>제주</b></li>
+        </ul>
+      </div>
+      <div class="mascot-photo">
+        <img src="assets/mascot-roa-tangerine.jpg" alt="감귤을 들고 앉아 있는 제주픽 AI 공식 마스코트 제피로아(로아)" width="604" height="647" loading="lazy" decoding="async">
+        <span class="mascot-tag">🍊 귤 한 입 · 로아</span>
       </div>
     </div>
   </div>
@@ -1463,10 +1570,16 @@ body.modal-open{overflow:hidden}
 <!-- ══ QR MENU (자세히) ══ -->
 <section class="section qr-sec" id="qr">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">QR 메뉴판</span>
-      <h2 class="h2">번역기에 그대로 돌리면,<br>손님은 무엇을 먹는지 모릅니다.</h2>
-      <p class="lead">제주 향토음식 ‘몸국’을 번역기에 넣으면 ‘Body Soup(몸 수프)’이 됩니다. 저희는 재료와 조리법을 알고 번역하고, 알레르기까지 적어 드립니다.</p>
+    <div class="qr-head">
+      <div class="section-head">
+        <span class="eyebrow">QR 메뉴판</span>
+        <h2 class="h2">번역기에 그대로 돌리면,<br>손님은 무엇을 먹는지 모릅니다.</h2>
+        <p class="lead">제주 향토음식 ‘몸국’을 번역기에 넣으면 ‘Body Soup(몸 수프)’이 됩니다. 저희는 재료와 조리법을 알고 번역하고, 알레르기까지 적어 드립니다.</p>
+      </div>
+      <figure class="qr-mascot">
+        <img src="assets/mascot-roa-seongsan.jpg" alt="성산일출봉과 돌하르방이 보이는 바닷가를 선글라스와 카메라를 메고 걷는 제주픽 AI 공식 마스코트 제피로아(로아)" width="605" height="647" loading="lazy" decoding="async">
+        <figcaption>📍 성산일출봉을 걷는 로아</figcaption>
+      </figure>
     </div>
 
     <div class="qr-top">
@@ -1657,6 +1770,13 @@ body.modal-open{overflow:hidden}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.5 17.4A1.9 1.9 0 0 0 4.2 20h15.6a1.9 1.9 0 0 0 1.7-2.6L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/></svg>
             사진 없이 매장 이름만 먼저 보내셔도 됩니다. 상담하면서 하나씩 채워 드립니다.
           </p>
+          <div class="apply-mascot">
+            <img src="assets/mascot-roa-jump.jpg" alt="별표와 함께 점프하는 제주픽 AI 공식 마스코트 제피로아(로아)" width="604" height="647" loading="lazy" decoding="async">
+            <div class="am-t">
+              <b>로아가 기다리고 있어요!</b>
+              <span>매장 이름과 사진만 남겨 주시면, 첫 편은 무료로 만들어 보여 드립니다.</span>
+            </div>
+          </div>
           </div>
           <div class="apply-facts">
             <div class="f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>첫 편은 무료로 만들어 드립니다</div>
