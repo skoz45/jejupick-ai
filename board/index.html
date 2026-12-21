@@ -450,6 +450,25 @@ input,select,textarea{font:inherit;color:inherit}
 }
 .clip-copy:active{transform:translateY(1px)}
 .clip-copy.copied{background:var(--emerald)}
+.clip-file{margin-top:9px;border:1px solid #CFE3DD;background:#F1F8F5;border-radius:12px;padding:11px 12px}
+.clip-file-info{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.clip-file-ico{flex:none;font-size:20px;line-height:1.25}
+.clip-file-meta{min-width:0;flex:1}
+.clip-file-name{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.clip-file-path{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
+.clip-get{
+  margin-top:10px;width:100%;min-height:48px;padding:0 16px;border-radius:12px;
+  background:var(--emerald);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.02em;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:var(--shadow-s);transition:.15s;
+}
+.clip-get:active{transform:translateY(1px)}
+.clip-get:disabled{opacity:.65}
+.clip-card.has-file .clip-actions{margin-top:8px}
+@media (min-width:760px){
+  .clip-file{display:flex;align-items:center;gap:14px}
+  .clip-file-info{flex:1}
+  .clip-get{margin-top:0;width:auto;min-width:200px;flex:none}
+}
 .f-area.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6;min-height:190px;letter-spacing:0}
 
 /* 탭은 9개: 폰에서는 5칸 × 2줄로 고정해 줄바꿈·스크롤 없이 모두 보이게 한다 */
@@ -509,7 +528,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="icon-180.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v9</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v10</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -549,7 +568,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v9</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v10</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -647,11 +666,11 @@ input,select,textarea{font:inherit;color:inherit}
       <div class="sec-head">
         <div>
           <h2 class="sec-title">📋 전달함</h2>
-          <p class="sec-sub" id="clipSummary">폰에서 저장 → 노트북에서 한 번에 복사</p>
+          <p class="sec-sub" id="clipSummary">폰에서 저장 → 노트북에서 복사·파일 바로 받기</p>
         </div>
         <button class="btn sm-plus" id="addClipBtn" type="button">＋ 새 메모/코드 추가</button>
       </div>
-      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. <b>📋 복사</b>를 누르면 전체가 클립보드에 담깁니다.</p>
+      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. <b>📋 복사</b>는 클립보드에 담고, <b>📥 파일 바로 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
       <div class="clip-list" id="clipList"></div>
     </section>
 
@@ -891,7 +910,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v9";        // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v10";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -1781,12 +1800,100 @@ function clipWhen(iso) {
 function clipSorted() {
   return (state.clips || []).slice().sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0));
 }
+
+/* ---------------- 전달함: 파일 바로 받기 (비공개 저장소 → 노트북 다운로드) ---------------- */
+/** file_path를 GitHub Contents API 경로로 안전하게 만든다. 비정상 경로는 빈 문자열 */
+function clipFilePath(n) {
+  const p = String((n && n.file_path) || "").trim().replace(/^\/+/, "");
+  if (!p) return "";
+  const parts = p.split("/");
+  if (parts.some(s => !s || s === "." || s === ".." || s.indexOf("\\") !== -1)) return "";
+  return parts.map(encodeURIComponent).join("/");
+}
+function clipDownloadName(n) {
+  const fallback = String((n && n.file_path) || "").split("/").pop() || "download";
+  const raw = String((n && n.file_name) || fallback);
+  const safe = raw.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim();
+  return safe || fallback.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_") || "download";
+}
+function clipBase64ToBlob(b64) {
+  const clean = String(b64 || "").replace(/\s/g, "");
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes]);
+}
+/** raw(바이트) 우선 → raw+json → JSON base64 폴백. 실패 시 AppError */
+async function fetchClipFile(filePath) {
+  const url = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + filePath + "?ref=" + encodeURIComponent(CFG.branch);
+  const accepts = ["application/vnd.github.raw", "application/vnd.github.raw+json"];
+  for (let i = 0; i < accepts.length; i++) {
+    let r;
+    try { r = await fetch(url, { headers: Object.assign({}, apiHeaders(), { Accept: accepts[i] }), cache: "no-store" }); }
+    catch (e) { throw new AppError("net", "네트워크에 연결하지 못했어요. 인터넷을 확인해 주세요."); }
+    if (r.ok) return await r.blob();
+    if (r.status === 401 || r.status === 403 || r.status === 404) throw mapError(r.status, "파일 내려받기");
+    // 406·415 등 미디어 타입 거부면 다음 방식으로
+  }
+  // 폴백: Contents API 기본 JSON(base64) 응답을 바이트로 직접 디코딩
+  let r;
+  try { r = await fetch(url, { headers: apiHeaders(), cache: "no-store" }); }
+  catch (e) { throw new AppError("net", "네트워크에 연결하지 못했어요. 인터넷을 확인해 주세요."); }
+  if (!r.ok) throw mapError(r.status, "파일 내려받기");
+  let j;
+  try { j = await r.json(); } catch (e) { throw new AppError("format", "파일 응답을 해석하지 못했어요."); }
+  if (!j || j.type !== "file" || typeof j.content !== "string" || j.encoding !== "base64") {
+    throw new AppError("format", "파일 형식이 아니에요. 파일 크기(100MB 이하)를 확인해 주세요.");
+  }
+  const blob = clipBase64ToBlob(j.content);
+  if (typeof j.size === "number" && j.size > 0 && blob.size !== j.size) {
+    throw new AppError("format", "내려받은 파일 크기가 원본과 달라요.");
+  }
+  return blob;
+}
+function triggerBlobDownload(blob, fileName) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  a.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+  document.body.appendChild(a);
+  try { a.click(); } finally {
+    document.body.removeChild(a);
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+  }
+}
+async function downloadClipFile(id, btn) {
+  const n = (state.clips || []).find(x => String(x.id) === String(id));
+  if (!n) return;
+  if (state.mode === "demo") { toast("샘플 미리보기입니다. 토큰을 연결하면 파일을 받을 수 있습니다."); return; }
+  if (state.mode !== "ready" || !state.token) { toast("보드 토큰을 연결하면 파일을 받을 수 있습니다."); return; }
+  const filePath = clipFilePath(n);
+  if (!filePath) { toast("파일 경로가 올바르지 않아요."); return; }
+  if (btn && btn.disabled) return;
+  const name = clipDownloadName(n);
+  const old = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "받는 중…"; }
+  try {
+    const blob = await fetchClipFile(filePath);
+    triggerBlobDownload(blob, name);
+    toast("다운로드 폴더에 저장했어요 · " + name, 3200);
+    if (btn) {
+      btn.textContent = "✓ 받았어요";
+      setTimeout(() => { btn.disabled = false; btn.innerHTML = old; }, 1800);
+    }
+  } catch (e) {
+    toast((e && e.message) || "파일을 내려받지 못했어요.", 3600);
+    if (btn) { btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+
 function renderClipboard() {
   const box = $("clipList");
   if (!box) return;
   const list = clipSorted();
   const sum = $("clipSummary");
-  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰에서 저장 → 노트북에서 한 번에 복사";
+  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰에서 저장 → 노트북에서 복사·파일 바로 받기";
   if (!list.length) {
     let msg;
     if (state.clipErr) msg = state.clipErr;
@@ -1800,6 +1907,40 @@ function renderClipboard() {
     const open = state.openClips.has(id);
     const title = String(n.title || "");
     const safeTitle = esc(title || "제목 없음");
+    const fpath = clipFilePath(n);
+    if (fpath) {
+      const fname = clipDownloadName(n);
+      const body = String(n.body || "");
+      return '<article class="clip-card has-file' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
+        '<div class="clip-head">' +
+          '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+          '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
+        "</div>" +
+        '<div class="clip-file">' +
+          '<div class="clip-file-info">' +
+            '<span class="clip-file-ico" aria-hidden="true">📄</span>' +
+            '<div class="clip-file-meta">' +
+              '<div class="clip-file-name">' + esc(fname) + "</div>" +
+              '<div class="clip-file-path">' + esc(String(n.file_path || "")) + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<button type="button" class="clip-get" data-get="' + esc(id) + '" aria-label="' + esc(fname + " 파일 바로 받기") + '">' +
+            '<span aria-hidden="true">📥</span> 파일 바로 받기</button>' +
+        "</div>" +
+        (body ?
+          '<div class="clip-body"><pre class="clip-text">' + esc(body) + "</pre></div>" +
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 삭제") + '">삭제</button>' +
+            '<button type="button" class="clip-copy" data-copy="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 클립보드에 복사") + '">' +
+              '<span aria-hidden="true">📋</span> 복사</button>' +
+          "</div>"
+          :
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 삭제") + '">삭제</button>' +
+          "</div>") +
+      "</article>";
+    }
     return '<article class="clip-card' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
       '<div class="clip-head">' +
         '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
@@ -2391,6 +2532,8 @@ function bindEvents() {
     const id = card.dataset.clip;
     const copyBtn = e.target.closest(".clip-copy");
     if (copyBtn) { copyClip(copyBtn.dataset.copy || id, copyBtn); return; }
+    const getBtn = e.target.closest(".clip-get");
+    if (getBtn) { downloadClipFile(getBtn.dataset.get || id, getBtn); return; }
     const delBtn = e.target.closest(".clip-del");
     if (delBtn) { askDeleteClip(delBtn.dataset.del || id); return; }
     if (e.target.closest(".clip-more")) {
