@@ -421,7 +421,7 @@ input,select,textarea{font:inherit;color:inherit}
   border-radius:var(--r-s);padding:10px 13px;margin-bottom:13px;
 }
 .clip-tip b{color:var(--emerald);font-weight:800}
-/* ---------- 전달함: 보드로 파일 보내기 (v12 · 여러 파일 한꺼번에) ---------- */
+/* ---------- 전달함: 보드로 파일 보내기 (v13 · 묶음 카드 1개 + ZIP) ---------- */
 .clip-upload{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;box-shadow:var(--shadow-s);margin-bottom:13px}
 .clip-drop{display:flex;align-items:center;gap:11px;flex-wrap:wrap;border:1.5px dashed #BFD6CF;background:#F4FAF8;border-radius:var(--r-s);padding:13px 12px;cursor:pointer;transition:.15s}
 .clip-drop:hover,.clip-drop:focus-visible{border-color:var(--emerald);background:#ECF6F3;outline:none}
@@ -509,7 +509,10 @@ input,select,textarea{font:inherit;color:inherit}
 }
 .clip-get:active{transform:translateY(1px)}
 .clip-get:disabled{opacity:.65}
+.clip-get.clip-zip{background:var(--ink);line-height:1.35;padding-top:6px;padding-bottom:6px}
+.clip-get.clip-zip:active{transform:translateY(1px)}
 .clip-card.has-file .clip-actions{margin-top:8px}
+.clip-file-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
 @media (min-width:760px){
   .clip-file{display:flex;align-items:center;gap:14px}
   .clip-file-info{flex:1}
@@ -574,7 +577,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="icon-180.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v12</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v13</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -614,7 +617,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v12</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v13</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -716,9 +719,9 @@ input,select,textarea{font:inherit;color:inherit}
         </div>
         <button class="btn sm-plus" id="addClipBtn" type="button">＋ 새 메모/코드 추가</button>
       </div>
-      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. 노트북에서 파일을 끌어다 놓고 <b>📤 보드로 파일 보내기</b>를 누르면 수수·똘이 공용 <b>inbox/</b>에 저장되고, 전달함 맨 위에 카드가 생깁니다. <b>📋 복사</b>는 클립보드에, <b>📥 파일 바로 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
+      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. 노트북에서 파일을 끌어다 놓고 <b>📤 보드로 파일 보내기</b>를 누르면 수수·똘이 공용 <b>inbox/</b>에 저장되고, 전달함 맨 위에 <b>카드 1개</b>가 생깁니다. <b>📋 복사</b>는 클립보드에, <b>📥 파일 바로 받기</b>·<b>📥 N개 ZIP으로 한 번에 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
 
-      <!-- 보드로 파일 보내기 (v12 · 여러 파일 한꺼번에 · 수수·똘이 공용 inbox) -->
+      <!-- 보드로 파일 보내기 (v13 · 여러 파일은 묶음 카드 1개 + ZIP 일괄 다운로드 · 수수·똘이 공용 inbox) -->
       <div class="clip-upload" id="clipUpload" aria-label="보드로 파일 보내기">
         <div class="clip-drop" id="clipDrop" role="button" tabindex="0" aria-label="파일을 여기로 끌어다 놓거나 눌러서 여러 파일 선택">
           <span class="clip-drop-ico" aria-hidden="true">📤</span>
@@ -744,7 +747,7 @@ input,select,textarea{font:inherit;color:inherit}
         <input class="clip-memo" id="clipMemo" type="text" maxlength="120" placeholder="한 줄 메모 (선택) · 예) 계약서 수정본 확인해 주세요" aria-label="파일과 함께 남길 한 줄 메모(선택)" enterkeyhint="done">
         <button type="button" class="clip-send" id="clipSendBtn" disabled><span aria-hidden="true">📤</span> 보드로 파일 보내기</button>
         <p class="clip-status" id="clipUploadStatus" role="status" aria-live="polite" hidden></p>
-        <p class="clip-upload-note">버튼 하나로 <b>수수·똘이 공용</b> <code>inbox/{YYYYMMDD_HHMMSS}_{번호}_파일명</code>에 차례대로 저장되고, 전달함 맨 위에 파일별 카드가 생깁니다. 수수와 똘이 둘 다 꺼내 쓸 수 있어요.</p>
+        <p class="clip-upload-note">버튼 하나로 <b>수수·똘이 공용</b> <code>inbox/</code>에 저장됩니다. 1개는 <code>inbox/{YYYYMMDD_HHMMSS}_{파일명}</code>, 여러 개는 <code>inbox/{YYYYMMDD_HHMMSS}/{번호}_파일명</code> 폴더에 차례대로 들어가고, 전달함 맨 위에는 <b>카드가 딱 1개</b> 생깁니다. 여러 개는 카드의 <b>📥 N개 ZIP으로 한 번에 받기</b>로 한꺼번에 내려받을 수 있어요.</p>
       </div>
 
       <div class="clip-list" id="clipList"></div>
@@ -986,7 +989,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v12";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v13";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -1977,7 +1980,148 @@ async function downloadClipFile(id, btn) {
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-/* ---------------- 전달함: 보드로 파일 보내기 (v12 · 여러 파일 한꺼번에 · 수수·똘이 공용 inbox) ---------------- */
+/* ---------------- 전달함: 순수 JS ZIP(STORE) 빌더 · 묶음 카드 일괄 다운로드 (v13 · 외부 CDN 없음) ---------------- */
+/** 묶음 카드(files 배열)의 유효한 파일 항목만 추린다 */
+function clipFilesOf(n) {
+  if (!n || !Array.isArray(n.files)) return [];
+  return n.files.filter(f => f && clipFilePath({ file_path: f.file_path }));
+}
+function clipZipName() {
+  return kstToday().replace(/-/g, "") + "_jejupick_files.zip";
+}
+const ZIP_CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+function zipCrc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = ZIP_CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zipDosDateTime(d) {
+  const dt = d instanceof Date ? d : new Date();
+  const time = ((dt.getHours() & 31) << 11) | ((dt.getMinutes() & 63) << 5) | (Math.floor(dt.getSeconds() / 2) & 31);
+  const date = (((Math.max(dt.getFullYear(), 1980) - 1980) & 127) << 9) | (((dt.getMonth() + 1) & 15) << 5) | (dt.getDate() & 31);
+  return { time, date };
+}
+/** ZIP 안에서 파일명이 겹치면 "이름 (2).확장자"로 구분한다 */
+function zipUniqueName(raw, used) {
+  const base = String(raw || "file").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").trim() || "file";
+  if (!used.has(base)) { used.add(base); return base; }
+  const m = base.match(/^(.*?)(\.[A-Za-z0-9]{1,8})$/);
+  const stem = m ? m[1] : base, ext = m ? m[2] : "";
+  for (let k = 2; k < 10000; k++) {
+    const cand = stem + " (" + k + ")" + ext;
+    if (!used.has(cand)) { used.add(cand); return cand; }
+  }
+  return base;
+}
+/** entries: [{ name, bytes: Uint8Array }] → ZIP 바이트(Uint8Array). STORE(무압축) + CRC32, 파일명 UTF-8(flag 0x0800) */
+function buildZipStore(entries) {
+  if (!entries || !entries.length) throw new AppError("zip", "ZIP에 담을 파일이 없어요.");
+  const enc = new TextEncoder();
+  const { time, date } = zipDosDateTime(new Date());
+  const chunks = [], central = [];
+  let offset = 0;
+  entries.forEach(e => {
+    const nameBytes = enc.encode(e.name);
+    const data = e.bytes instanceof Uint8Array ? e.bytes : new Uint8Array(e.bytes || []);
+    const crc = zipCrc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true);
+    lh.setUint16(4, 20, true);
+    lh.setUint16(6, 0x0800, true);
+    lh.setUint16(8, 0, true);
+    lh.setUint16(10, time, true);
+    lh.setUint16(12, date, true);
+    lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true);
+    lh.setUint32(22, data.length, true);
+    lh.setUint16(26, nameBytes.length, true);
+    lh.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(lh.buffer), nameBytes, data);
+    const cd = new DataView(new ArrayBuffer(46));
+    cd.setUint32(0, 0x02014b50, true);
+    cd.setUint16(4, 20, true);
+    cd.setUint16(6, 20, true);
+    cd.setUint16(8, 0x0800, true);
+    cd.setUint16(10, 0, true);
+    cd.setUint16(12, time, true);
+    cd.setUint16(14, date, true);
+    cd.setUint32(16, crc, true);
+    cd.setUint32(20, data.length, true);
+    cd.setUint32(24, data.length, true);
+    cd.setUint16(28, nameBytes.length, true);
+    cd.setUint16(30, 0, true);
+    cd.setUint16(32, 0, true);
+    cd.setUint16(34, 0, true);
+    cd.setUint16(36, 0, true);
+    cd.setUint32(38, 0, true);
+    cd.setUint32(42, offset, true);
+    central.push(new Uint8Array(cd.buffer), nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  });
+  const centralSize = central.reduce((s, c) => s + c.length, 0);
+  const eocd = new DataView(new ArrayBuffer(22));
+  eocd.setUint32(0, 0x06054b50, true);
+  eocd.setUint16(4, 0, true);
+  eocd.setUint16(6, 0, true);
+  eocd.setUint16(8, entries.length, true);
+  eocd.setUint16(10, entries.length, true);
+  eocd.setUint32(12, centralSize, true);
+  eocd.setUint32(16, offset, true);
+  eocd.setUint16(20, 0, true);
+  const out = new Uint8Array(offset + centralSize + 22);
+  let p = 0;
+  const put = (u8) => { out.set(u8, p); p += u8.length; };
+  chunks.forEach(put);
+  central.forEach(put);
+  put(new Uint8Array(eocd.buffer));
+  return out;
+}
+/** 묶음 카드: GitHub API로 각 파일을 내려받아 ZIP 1개로 즉시 다운로드 (진행 문구를 버튼에 표시) */
+async function downloadClipZip(id, btn) {
+  const n = (state.clips || []).find(x => String(x.id) === String(id));
+  if (!n) return;
+  if (state.mode === "demo") { toast("샘플 미리보기입니다. 토큰을 연결하면 파일을 받을 수 있습니다."); return; }
+  if (state.mode !== "ready" || !state.token) { toast("보드 토큰을 연결하면 파일을 받을 수 있습니다."); return; }
+  const files = clipFilesOf(n);
+  if (files.length < 2) { toast("ZIP으로 받을 파일이 없어요."); return; }
+  if (btn && btn.disabled) return;
+  const old = btn ? btn.innerHTML : "";
+  const total = files.length;
+  const zipName = clipZipName();
+  if (btn) btn.disabled = true;
+  try {
+    const entries = [];
+    const used = new Set();
+    for (let i = 0; i < total; i++) {
+      const f = files[i];
+      if (btn) btn.textContent = "ZIP 만드는 중 " + (i + 1) + "/" + total + "…";
+      const blob = await fetchClipFile(clipFilePath({ file_path: f.file_path }));
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      const fallback = String(f.file_path || "").split("/").pop() || "file";
+      entries.push({ name: zipUniqueName(f.file_name || fallback, used), bytes });
+    }
+    const zip = buildZipStore(entries);
+    triggerBlobDownload(new Blob([zip], { type: "application/zip" }), zipName);
+    toast("ZIP으로 저장했어요 · " + zipName + " (" + total + "개)", 3400);
+    if (btn) {
+      btn.textContent = "✓ 받았어요";
+      setTimeout(() => { btn.disabled = false; btn.innerHTML = old; }, 1800);
+    }
+  } catch (e) {
+    toast((e && e.message) || "ZIP을 만들지 못했어요.", 3600);
+    if (btn) { btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+
+/* ---------------- 전달함: 보드로 파일 보내기 (v13 · 여러 파일은 묶음 카드 1개 + ZIP · 수수·똘이 공용 inbox) ---------------- */
 const UPLOAD_MAX = 25 * 1024 * 1024;   // GitHub Contents API 안정 권장 한계(파일 하나당)
 const UPLOAD_DIR = "inbox";
 function fmtBytes(n) {
@@ -2004,8 +2148,10 @@ function sanitizeUploadName(raw) {
   }
   return name || "file";
 }
-/** 저장소 경로: inbox/{YYYYMMDD_HHMMSS}_{idx}_{sanitized_filename} (idx는 1부터) */
-function uploadPathForIdx(stamp, idx, safeName) { return UPLOAD_DIR + "/" + stamp + "_" + idx + "_" + safeName; }
+/** 단일 파일 경로: inbox/{YYYYMMDD_HHMMSS}_{sanitized_filename} */
+function uploadPathSingle(stamp, safeName) { return UPLOAD_DIR + "/" + stamp + "_" + safeName; }
+/** 여러 파일 경로: inbox/{YYYYMMDD_HHMMSS}/{idx}_{sanitized_filename} (idx는 1부터 · 한 폴더에 모음) */
+function uploadPathInFolder(stamp, idx, safeName) { return UPLOAD_DIR + "/" + stamp + "/" + idx + "_" + safeName; }
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const fr = new FileReader();
@@ -2041,6 +2187,30 @@ async function ghPutFile(path, base64, message) {
   if (r.status === 413) throw new AppError("size", "파일이 너무 커서 GitHub가 거부했어요. 25MB 이하로 줄여 주세요.");
   if (r.status === 422) throw new AppError("exists", "같은 경로에 파일이 이미 있거나 GitHub가 업로드를 거부했어요(25MB 이하 확인).");
   throw new AppError("http", "파일 업로드 실패 (" + r.status + ")");
+}
+/** 비공개 저장소의 파일 1개를 GitHub Contents API(DELETE)로 지운다. 이미 없으면(404) false로 통과. */
+async function ghDeleteFile(path, message) {
+  const encPath = String(path).split("/").map(encodeURIComponent).join("/");
+  const base = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + encPath;
+  let r;
+  try { r = await fetch(base + "?ref=" + encodeURIComponent(CFG.branch), { headers: apiHeaders(), cache: "no-store" }); }
+  catch (e) { throw new AppError("net", "삭제하지 못했어요. 인터넷 연결을 확인해 주세요."); }
+  if (r.status === 404) return false;
+  if (!r.ok) throw mapError(r.status, "파일 삭제 준비");
+  const j = await r.json().catch(() => null);
+  const sha = j && j.sha;
+  if (!sha) throw new AppError("format", "파일 정보를 읽지 못했어요.");
+  let d;
+  try {
+    d = await fetch(base, {
+      method: "DELETE",
+      headers: Object.assign({ "Content-Type": "application/json" }, apiHeaders()),
+      body: JSON.stringify({ message, sha, branch: CFG.branch })
+    });
+  } catch (e) { throw new AppError("net", "삭제하지 못했어요. 인터넷 연결을 확인해 주세요."); }
+  if (d.status === 404) return false;
+  if (!d.ok) throw mapError(d.status, "파일 삭제");
+  return true;
 }
 let uploadStatusTimer = null;
 function setUploadStatus(msg, isErr) {
@@ -2142,6 +2312,7 @@ async function uploadClipFile() {
   const done = [];
   let failErr = null, failName = "";
   let stamp = kstStamp();
+  const multi = total > 1;
   for (let i = 0; i < total; i++) {
     const file = files[i];
     state.uploadProgress = (i + 1) + "/" + total;
@@ -2153,12 +2324,13 @@ async function uploadClipFile() {
       const safeName = sanitizeUploadName(file.name);
       let path = "", ok = false;
       for (let attempt = 0; attempt < 3 && !ok; attempt++) {
-        path = uploadPathForIdx(stamp, i + 1, safeName);
+        path = multi ? uploadPathInFolder(stamp, i + 1, safeName) : uploadPathSingle(stamp, safeName);
         try {
           await ghPutFile(path, b64, "board: 전달함 파일 업로드 (" + (i + 1) + "/" + total + ") · " + safeName);
           ok = true;
         } catch (e) {
-          if (e.code === "exists" && attempt < 2) { await sleep(1100); stamp = kstStamp(); continue; }
+          // 같은 시각에 같은 경로가 이미 있으면 새 시각으로 다시 시도. 여러 파일이면 첫 파일일 때만(폴더가 안 섞이게)
+          if (e.code === "exists" && attempt < 2 && (!multi || i === 0)) { await sleep(1100); stamp = kstStamp(); continue; }
           throw e;
         }
       }
@@ -2171,15 +2343,19 @@ async function uploadClipFile() {
   if (done.length) {
     setUploadStatus("② 전달함 맨 위에 카드 추가 중…");
     const stampNow = nowISO();
-    const items = done.map((d, k) => {
+    const day = kstToday().replace(/-/g, "");
+    let item, label;
+    if (done.length === 1) {
+      // 1개(또는 여러 개 중 1개만 성공): 기존과 같은 단일 파일 카드 — file_path·file_name → 📥 파일 바로 받기
+      const d = done[0];
       const lines = [];
       if (memo) lines.push(memo, "");
-      lines.push("📤 대표님이 보드에서 올린 파일 (" + (total > 1 ? (k + 1) + "/" + total + " · " : "") + "수수·똘이 공용)");
+      lines.push("📤 대표님이 보드에서 올린 파일 (수수·똘이 공용)");
       lines.push("파일: " + d.file.name);
       lines.push("경로: " + d.path);
-      return {
-        id: "n_" + kstToday().replace(/-/g, "") + "_upload_" + Math.random().toString(36).slice(2, 7),
-        title: "📤 " + ((total === 1 && memo) ? memo : (d.file.name || "파일")),
+      item = {
+        id: "n_" + day + "_upload_" + Math.random().toString(36).slice(2, 7),
+        title: "📤 " + (memo || d.file.name || "파일"),
         body: lines.join("\n"),
         file_path: d.path,
         file_name: d.file.name,
@@ -2188,11 +2364,34 @@ async function uploadClipFile() {
         created_at: stampNow,
         updated_at: stampNow
       };
-    });
-    const label = done.length === 1
-      ? "전달함 파일 · " + sanitizeUploadName(done[0].file.name)
-      : "전달함 파일 " + done.length + "개 · " + sanitizeUploadName(done[0].file.name) + " 외";
-    clipRes = await mutateClip("addTopMany", { items }, label);
+      label = "전달함 파일 · " + sanitizeUploadName(d.file.name);
+    } else {
+      // 2개 이상: 파일 개수와 상관없이 카드 딱 1개 — files 배열 + folder_path → 📥 N개 ZIP으로 한 번에 받기
+      const n = done.length;
+      const folder = UPLOAD_DIR + "/" + stamp + "/";
+      const fileItems = done.map(d => ({ file_path: d.path, file_name: d.file.name, size: d.file.size }));
+      const totalSize = fileItems.reduce((s, f) => s + (Number(f.size) || 0), 0);
+      const first = fileItems[0].file_name || "파일";
+      const lines = [];
+      if (memo) lines.push(memo, "");
+      lines.push("📤 대표님이 보드에서 올린 파일 " + n + "개 (수수·똘이 공용)");
+      lines.push("폴더: " + folder);
+      lines.push("파일 목록 (" + n + "개 · 총 " + fmtBytes(totalSize) + "):");
+      fileItems.forEach((f, k) => { lines.push((k + 1) + ". " + f.file_name + " (" + fmtBytes(f.size) + ") — " + f.file_path); });
+      item = {
+        id: "n_" + day + "_upload_" + Math.random().toString(36).slice(2, 7),
+        title: "📤 " + (memo || (first + " 외 " + (n - 1) + "개")),
+        body: lines.join("\n"),
+        files: fileItems,
+        folder_path: folder,
+        from: "대표",
+        size: totalSize,
+        created_at: stampNow,
+        updated_at: stampNow
+      };
+      label = "전달함 파일 " + n + "개 묶음 · " + sanitizeUploadName(first) + " 외";
+    }
+    clipRes = await mutateClip("addTop", { item }, label);
   }
   // 업로드에 성공한 파일은 선택 목록에서 뺀다(실패·대기 파일은 남겨 재시도)
   if (done.length) state.uploadFiles = (state.uploadFiles || []).filter(f => !done.some(d => d.file === f));
@@ -2203,17 +2402,18 @@ async function uploadClipFile() {
   state.uploadProgress = "";
   if (!failErr && clipOk) {
     $("clipMemo").value = "";
-    if (total === 1) {
-      setUploadStatus("✓ 보냈어요 · " + files[0].name + " → " + uploadedPaths[0]);
-      toast("보냈어요 · " + files[0].name, 3200);
+    if (done.length === 1) {
+      setUploadStatus("✓ 보냈어요 · " + done[0].file.name + " → " + uploadedPaths[0]);
+      toast("보냈어요 · " + done[0].file.name, 3200);
     } else {
-      setUploadStatus("✓ " + total + "개 파일 보냈어요 · inbox/에 저장 후 전달함 맨 위에 파일별 카드 " + total + "개를 추가했어요.");
-      toast("보냈어요 · " + total + "개 파일", 3200);
+      const folderOut = uploadedPaths[0].replace(/[^/]*$/, "");
+      setUploadStatus("✓ " + done.length + "개 파일 보냈어요 · " + folderOut + "에 저장 후 전달함 맨 위에 카드 1개를 추가했어요.");
+      toast("보냈어요 · " + done.length + "개 파일 (카드 1개)", 3200);
     }
     syncUploadUI();
   } else if (failErr) {
     const head = done.length
-      ? (clipOk ? done.length + "개는 올라갔고 카드도 추가했어요. " : done.length + "개는 inbox/에 올라갔지만 카드 추가에는 실패했어요 (" + clipErrMsg + "). ")
+      ? (clipOk ? done.length + "개는 올라갔고 카드 1개도 추가했어요. " : done.length + "개는 inbox/에 올라갔지만 카드 추가에는 실패했어요 (" + clipErrMsg + "). ")
       : "";
     const msg = head + "'" + failName + "' 파일에서 멈췄어요: " + ((failErr && failErr.message) || "파일을 보내지 못했어요.");
     setUploadStatus(msg, true);
@@ -2232,7 +2432,7 @@ function renderClipboard() {
   if (!box) return;
   const list = clipSorted();
   const sum = $("clipSummary");
-  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰·노트북에서 보내기 → 복사·파일 바로 받기";
+  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰·노트북에서 보내기 → 복사·파일 바로 받기·ZIP";
   if (!list.length) {
     let msg;
     if (state.clipErr) msg = state.clipErr;
@@ -2247,6 +2447,45 @@ function renderClipboard() {
     const title = String(n.title || "");
     const safeTitle = esc(title || "제목 없음");
     const fromBadge = n.from === "대표" ? '<span class="clip-from">📤 대표 보냄</span>' : "";
+    const mfiles = clipFilesOf(n);
+    if (mfiles.length >= 2) {
+      const body = String(n.body || "");
+      const folder = String(n.folder_path || String(mfiles[0].file_path || "").replace(/[^/]*$/, ""));
+      const totalBytes = mfiles.reduce((s, f) => s + (Number(f.size) || 0), 0);
+      const first = String(mfiles[0].file_name || String(mfiles[0].file_path || "").split("/").pop() || "파일");
+      const summary = first + " 외 " + (mfiles.length - 1) + "개 · 총 " + fmtBytes(totalBytes);
+      return '<article class="clip-card has-file has-zip' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
+        '<div class="clip-head">' +
+          '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+          fromBadge +
+          '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
+        "</div>" +
+        '<div class="clip-file zip">' +
+          '<div class="clip-file-info">' +
+            '<span class="clip-file-ico" aria-hidden="true">🗂️</span>' +
+            '<div class="clip-file-meta">' +
+              '<div class="clip-file-name">' + esc(mfiles.length + "개 파일 묶음") + "</div>" +
+              (folder ? '<div class="clip-file-path">' + esc(folder) + "</div>" : "") +
+              '<div class="clip-file-sub">' + esc(summary) + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<button type="button" class="clip-get clip-zip" data-zip="' + esc(id) + '" aria-label="' + esc(mfiles.length + "개 파일 ZIP으로 한 번에 받기") + '">' +
+            '<span aria-hidden="true">📥</span> ' + esc(mfiles.length + "개 ZIP으로 한 번에 받기") + "</button>" +
+        "</div>" +
+        (body ?
+          '<div class="clip-body"><pre class="clip-text">' + esc(body) + "</pre></div>" +
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 삭제") + '">삭제</button>' +
+            '<button type="button" class="clip-copy" data-copy="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 클립보드에 복사") + '">' +
+              '<span aria-hidden="true">📋</span> 복사</button>' +
+          "</div>"
+          :
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "메모") + " 삭제") + '">삭제</button>' +
+          "</div>") +
+      "</article>";
+    }
     const fpath = clipFilePath(n);
     if (fpath) {
       const fname = clipDownloadName(n);
@@ -2440,17 +2679,54 @@ function saveClip() {
   mutateClip("add", { item }, "전달함 추가 · " + (title || body).slice(0, 34))
     .then(r => reportSave(r, "저장했어요. 노트북에서 새로고침하면 바로 뜹니다.", "저장하지 못했어요"));
 }
+/** 카드에 연결된 것 중 지워도 되는 inbox/ 파일 경로만 추린다(docs/ 등 공용 문서는 절대 포함하지 않음) */
+function clipInboxPaths(n) {
+  if (!n) return [];
+  const raw = [];
+  if (n.file_path) raw.push(n.file_path);
+  if (Array.isArray(n.files)) n.files.forEach(f => { if (f && f.file_path) raw.push(f.file_path); });
+  const out = [];
+  raw.forEach(p => {
+    const s = String(p || "").trim().replace(/^\/+/, "");
+    if (!s.startsWith("inbox/")) return;
+    if (!clipFilePath({ file_path: s })) return; // .. · 빈 경로 · 역슬래시 등 비정상 경로 제외
+    if (!out.includes(s)) out.push(s);
+  });
+  return out;
+}
+/** 카드 삭제: 확인 모달 통과 후 → 연결된 inbox/ 파일을 먼저 저장소에서 지우고 → 전달함 카드도 지운다. */
+async function deleteClipWithFiles(id) {
+  if (state.mode === "demo") { mutateClip("delete", { id }); return; }
+  const n = (state.clips || []).find(x => String(x.id) === String(id));
+  if (!n) return;
+  const paths = clipInboxPaths(n);
+  const label = (n.title || String(n.body || "").slice(0, 24) || "메모").trim();
+  for (let i = 0; i < paths.length; i++) {
+    const nm = paths[i].split("/").pop();
+    try {
+      await ghDeleteFile(paths[i], "board: 전달함 삭제 · inbox 파일 정리 (" + (i + 1) + "/" + paths.length + ") · " + nm);
+    } catch (e) {
+      toast("inbox 파일을 지우지 못했어요: " + ((e && e.message) || "다시 시도해 주세요."), 4200);
+      return; // 파일이 못 지워졌으면 카드도 그대로 둔다 → 다시 누르면 함께 정리(이미 지운 파일은 404로 통과)
+    }
+  }
+  const r = await mutateClip("delete", { id: n.id }, "전달함 삭제 · " + label.slice(0, 34));
+  reportSave(r, paths.length ? "삭제했어요 · inbox 파일 " + paths.length + "개도 함께 정리했어요" : "삭제했어요", "삭제하지 못했어요(목록을 되돌렸습니다)");
+}
 function askDeleteClip(id) {
   const n = (state.clips || []).find(x => String(x.id) === String(id));
   if (!n) return;
   const label = (n.title || String(n.body || "").slice(0, 24) || "메모").trim();
+  const inboxPaths = clipInboxPaths(n);
+  const extra = inboxPaths.length
+    ? "\n\n연결된 inbox/ 파일 " + inboxPaths.length + "개도 저장소에서 함께 삭제됩니다.\n" + inboxPaths.slice(0, 4).join("\n") + (inboxPaths.length > 4 ? "\n… 외 " + (inboxPaths.length - 4) + "개" : "")
+    : "";
   openConfirm({
-    title: "이 메모를 삭제할까요?",
-    msg: label + "\n삭제하면 되돌릴 수 없습니다.",
+    title: inboxPaths.length ? "이 카드와 inbox 파일을 삭제할까요?" : "이 메모를 삭제할까요?",
+    msg: label + "\n삭제하면 되돌릴 수 없습니다." + extra,
     okText: "삭제",
     danger: true,
-    onOk: () => mutateClip("delete", { id: n.id }, "전달함 삭제 · " + label.slice(0, 34))
-      .then(r => reportSave(r, "삭제했어요", "삭제하지 못했어요(목록을 되돌렸습니다)"))
+    onOk: () => deleteClipWithFiles(n.id)
   });
 }
 
@@ -2876,6 +3152,8 @@ function bindEvents() {
     const id = card.dataset.clip;
     const copyBtn = e.target.closest(".clip-copy");
     if (copyBtn) { copyClip(copyBtn.dataset.copy || id, copyBtn); return; }
+    const zipBtn = e.target.closest(".clip-zip");
+    if (zipBtn) { downloadClipZip(zipBtn.dataset.zip || id, zipBtn); return; }
     const getBtn = e.target.closest(".clip-get");
     if (getBtn) { downloadClipFile(getBtn.dataset.get || id, getBtn); return; }
     const delBtn = e.target.closest(".clip-del");
@@ -2895,7 +3173,7 @@ function bindEvents() {
   $("clipSaveBtn").addEventListener("click", saveClip);
   $("clipBody").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveClip(); } });
 
-  // 전달함: 보드로 파일 보내기 (v12 · 여러 파일 한꺼번에)
+  // 전달함: 보드로 파일 보내기 (v13 · 여러 파일은 묶음 카드 1개 + ZIP)
   const dropEl = $("clipDrop"), fileInput = $("clipFileInput");
   if (dropEl && fileInput) {
     dropEl.addEventListener("click", () => { if (!state.uploading) fileInput.click(); });
