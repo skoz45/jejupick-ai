@@ -582,6 +582,21 @@ section[id],main[id]{scroll-margin-top:88px}
 .plan li{display:flex;gap:9px;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.55;letter-spacing:-.02em}
 .plan li svg{flex:0 0 auto;margin-top:3px;color:var(--orange)}
 .plan li b{font-weight:800;color:var(--ink)}
+.plan .bonus{margin-top:18px;padding:15px 16px 15px;border-radius:16px;border:1px solid var(--orange-line);
+  background:linear-gradient(180deg,#FFF2E6,#FFF9F4);box-shadow:0 12px 26px -24px rgba(255,107,26,.95)}
+.plan .bonus-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:11px}
+.plan .bonus-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.2;
+  background:linear-gradient(180deg,#FF7A2F,#F2610F);border-radius:999px;padding:4px 9px}
+.plan .bonus-head b{font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--orange-ink)}
+.plan .bonus ul{margin:0;padding:0;border:0;display:grid;gap:11px;margin-bottom:0}
+.plan .bonus li{display:flex;gap:9px;font-size:13.5px;line-height:1.5;align-items:flex-start}
+.plan .bonus li svg{flex:0 0 auto;margin-top:2px;color:var(--orange-deep)}
+.plan .bonus li > div{min-width:0}
+.plan .bonus .b-t{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.45}
+.plan .bonus .b-t b{font-weight:800;color:var(--ink)}
+.plan .bonus .b-nw{white-space:nowrap}
+.plan .bonus .b-d{display:block;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.55;margin-top:2px;letter-spacing:-.015em}
+.plan .bonus .b-d b{font-weight:800;color:var(--ink-2)}
 .plan .btn{margin-top:auto;width:100%}
 .plan .cond{margin-top:12px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted-2);letter-spacing:-.01em}
 .tax-note{margin-top:18px;font-size:11.5px;font-weight:600;color:var(--muted-2)}
@@ -946,6 +961,9 @@ body.modal-open{overflow:hidden}
   .plans{grid-template-columns:1fr;max-width:none}
   .plan{padding:24px 22px}
   .plan .price b{font-size:34px}
+  .plan .bonus{padding:14px 14px 14px}
+  .plan .bonus .b-t{font-size:13px}
+  .plan .bonus .b-d{font-size:11.5px}
   .promo{align-items:flex-start;flex-direction:column;gap:8px}
   .apply-card{padding:28px 18px 24px}
   .apply-card h2{font-size:24px}
@@ -1529,7 +1547,7 @@ body.modal-open{overflow:hidden}
     <div class="section-head">
       <span class="eyebrow">요금제</span>
       <h2 class="h2">약정 없이, 월 단위로.</h2>
-      <p class="lead">두 요금제 모두 같은 네 가지 구성을 담습니다. 한 달에 만드는 콘텐츠 수만 다릅니다.</p>
+      <p class="lead">두 요금제 모두 같은 네 가지 구성을 담습니다. 스탠다드는 한 달에 만드는 콘텐츠 수가 두 배이고, 추가 혜택 2종이 더해집니다.</p>
     </div>
 
     <div class="promo">
@@ -1564,6 +1582,25 @@ body.modal-open{overflow:hidden}
         </div>
         <p class="freq">주 3~4회 · 월 15회 콘텐츠</p>
         <div class="price"><b>99,000</b><span>원 / 월</span><small>VAT 별도</small></div>
+        <div class="bonus" aria-label="스탠다드 추가 혜택 2종">
+          <div class="bonus-head"><span class="bonus-tag">추가 혜택 2종</span><b>스탠다드에만 함께 드려요</b></div>
+          <ul>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.5 18.5h3M10 7.5h4M10 11h4"/></svg>
+              <div>
+                <span class="b-t">모바일 명함 + 1클릭 가게 정보 복사</span>
+                <span class="b-d">5개 국어 QR 메뉴판 상단에 <b>전화걸기·지도 길찾기</b> 버튼과 <b>원클릭 가게 안내 복사</b> 기능까지 함께 제공</span>
+              </div>
+            </li>
+            <li>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 16 4.5-4.5 4 4 3-3L21 19"/></svg>
+              <div>
+                <span class="b-t">배민·쿠팡이츠·네이버 규격 맞춤 보정 사진 <span class="b-nw">모음집 <b>(ZIP)</b></span></span>
+                <span class="b-d">보정 사진을 <b>1:1 · 4:3 · 16:9</b> 등 배달앱·플레이스 규격별로 일괄 맞춰 함께 제공</span>
+              </div>
+            </li>
+          </ul>
+        </div>
         <ul>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>스타터의 모든 구성 포함</li>
           <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>콘텐츠 제작 두 배 <b>월 15회</b></li>
