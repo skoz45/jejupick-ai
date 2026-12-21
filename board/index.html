@@ -421,6 +421,43 @@ input,select,textarea{font:inherit;color:inherit}
   border-radius:var(--r-s);padding:10px 13px;margin-bottom:13px;
 }
 .clip-tip b{color:var(--emerald);font-weight:800}
+/* ---------- 전달함: 보드로 파일 보내기 (v11) ---------- */
+.clip-upload{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:12px;box-shadow:var(--shadow-s);margin-bottom:13px}
+.clip-drop{display:flex;align-items:center;gap:11px;flex-wrap:wrap;border:1.5px dashed #BFD6CF;background:#F4FAF8;border-radius:var(--r-s);padding:13px 12px;cursor:pointer;transition:.15s}
+.clip-drop:hover,.clip-drop:focus-visible{border-color:var(--emerald);background:#ECF6F3;outline:none}
+.clip-drop.drag{border-color:var(--orange);background:var(--orange-soft)}
+.clip-drop-ico{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:21px;background:var(--white);border:1px solid #D8E7E2;border-radius:12px}
+.clip-drop-main{flex:1;min-width:150px}
+.clip-drop-title{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.45;word-break:keep-all}
+.clip-drop-title b{color:var(--emerald)}
+.clip-drop-sub{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+.clip-drop-sub code,.clip-upload-note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:var(--emerald-soft);color:var(--emerald);padding:1px 5px;border-radius:5px}
+.clip-pick{flex:none;min-height:42px;padding:0 14px;border-radius:11px;background:var(--white);border:1px solid #BFD6CF;color:var(--emerald);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.clip-pick:active{background:var(--emerald-soft)}
+.clip-picked{display:flex;align-items:center;gap:9px;margin-top:10px;border:1px solid var(--line);background:#F7F9FC;border-radius:var(--r-s);padding:9px 10px}
+.clip-picked-ico{flex:none;font-size:19px;line-height:1.2}
+.clip-picked-meta{flex:1;min-width:0}
+.clip-picked-name{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4;overflow-wrap:anywhere}
+.clip-picked-size{font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.clip-picked-size.over{color:var(--red);font-weight:700}
+.clip-picked-clear{flex:none;width:40px;height:40px;border-radius:10px;font-size:15px;font-weight:800;color:var(--muted)}
+.clip-picked-clear:active{background:#EEF2F6}
+.clip-warn{margin-top:9px;font-size:12px;font-weight:700;color:var(--red);background:#FDECE5;border-radius:10px;padding:9px 11px;line-height:1.55}
+.clip-memo{margin-top:10px;width:100%;min-height:46px;padding:11px 13px;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r-s);outline:none;transition:.15s}
+.clip-memo:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(255,122,47,.13)}
+.clip-memo::placeholder{color:var(--faint);font-size:13.5px}
+.clip-send{margin-top:10px;width:100%;min-height:50px;padding:0 16px;border-radius:var(--r-s);background:var(--emerald);color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:var(--shadow-s);transition:.15s}
+.clip-send:active{transform:translateY(1px)}
+.clip-send:disabled{opacity:.5;pointer-events:none}
+.clip-send.busy{opacity:.85}
+.clip-status{margin-top:9px;font-size:12.5px;font-weight:700;color:var(--emerald);background:var(--emerald-soft);border-radius:10px;padding:9px 11px;line-height:1.5}
+.clip-status.err{color:var(--red);background:#FDECE5;margin:9px 0 0}
+.clip-upload-note{margin-top:9px;font-size:11.5px;color:var(--muted);line-height:1.6}
+.clip-upload-note b{color:var(--ink2)}
+.clip-from{flex:none;font-size:10.5px;font-weight:800;color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:2px 8px;line-height:1.6;white-space:nowrap}
+@media (min-width:760px){
+  .clip-drop{flex-wrap:nowrap;padding:15px 16px}
+}
 .clip-list{display:flex;flex-direction:column;gap:11px}
 .clip-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:13px 14px 11px;box-shadow:var(--shadow-s)}
 .clip-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
@@ -528,7 +565,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="icon-180.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v10</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v11</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -568,7 +605,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v10</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v11</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -670,7 +707,34 @@ input,select,textarea{font:inherit;color:inherit}
         </div>
         <button class="btn sm-plus" id="addClipBtn" type="button">＋ 새 메모/코드 추가</button>
       </div>
-      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. <b>📋 복사</b>는 클립보드에 담고, <b>📥 파일 바로 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
+      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. 노트북에서 파일을 끌어다 놓고 <b>📤 보드로 파일 보내기</b>를 누르면 수수·똘이 공용 <b>inbox/</b>에 저장되고, 전달함 맨 위에 카드가 생깁니다. <b>📋 복사</b>는 클립보드에, <b>📥 파일 바로 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
+
+      <!-- 보드로 파일 보내기 (v11 · 수수·똘이 공용 inbox) -->
+      <div class="clip-upload" id="clipUpload" aria-label="보드로 파일 보내기">
+        <div class="clip-drop" id="clipDrop" role="button" tabindex="0" aria-label="파일을 여기로 끌어다 놓거나 눌러서 파일 선택">
+          <span class="clip-drop-ico" aria-hidden="true">📤</span>
+          <div class="clip-drop-main">
+            <div class="clip-drop-title">여기로 파일을 끌어다 놓거나 <b>파일 선택</b></div>
+            <div class="clip-drop-sub">사진·PDF·문서 어떤 파일이든 · <b>25MB 이하 권장</b> · 비공개 저장소 <code>inbox/</code>로 저장</div>
+          </div>
+          <button type="button" class="clip-pick" id="clipPickBtn" tabindex="-1">파일 선택</button>
+          <input type="file" id="clipFileInput" hidden aria-label="보낼 파일 선택">
+        </div>
+        <div class="clip-picked" id="clipPicked" hidden>
+          <span class="clip-picked-ico" aria-hidden="true">📎</span>
+          <div class="clip-picked-meta">
+            <div class="clip-picked-name" id="clipPickedName"></div>
+            <div class="clip-picked-size" id="clipPickedSize"></div>
+          </div>
+          <button type="button" class="clip-picked-clear" id="clipClearBtn" aria-label="선택한 파일 빼기">✕</button>
+        </div>
+        <p class="clip-warn" id="clipFileWarn" role="alert" hidden></p>
+        <input class="clip-memo" id="clipMemo" type="text" maxlength="120" placeholder="한 줄 메모 (선택) · 예) 계약서 수정본 확인해 주세요" aria-label="파일과 함께 남길 한 줄 메모(선택)" enterkeyhint="done">
+        <button type="button" class="clip-send" id="clipSendBtn" disabled><span aria-hidden="true">📤</span> 보드로 파일 보내기</button>
+        <p class="clip-status" id="clipUploadStatus" role="status" aria-live="polite" hidden></p>
+        <p class="clip-upload-note">버튼 하나로 <b>수수·똘이 공용</b> <code>inbox/{YYYYMMDD_HHMMSS}_파일명</code>에 저장되고, 전달함 맨 위에 카드가 생깁니다. 수수와 똘이 둘 다 꺼내 쓸 수 있어요.</p>
+      </div>
+
       <div class="clip-list" id="clipList"></div>
     </section>
 
@@ -910,7 +974,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v10";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v11";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -932,6 +996,8 @@ const state = {
   clipErr: "",
   openClips: new Set(),
   clipSheetOpen: false,
+  uploadFile: null,
+  uploading: false,
   openMsgs: new Set(),
   clientSheetOpen: false,
   editingClientId: null,
@@ -1198,13 +1264,15 @@ function normalizeClipsInPlace(items) {
   return items;
 }
 function opClipAdd(data, p) { data.items.push(p.item); return true; }
+/** 보드에서 올린 파일 카드는 전달함 배열 맨 앞(최상단)에 넣는다 */
+function opClipAddTop(data, p) { data.items.unshift(p.item); return true; }
 function opClipDelete(data, p) {
   const i = data.items.findIndex(x => String(x.id) === String(p.id));
   if (i < 0) return false;
   data.items.splice(i, 1);
   return true;
 }
-const CLIP_OPS = { add: opClipAdd, delete: opClipDelete };
+const CLIP_OPS = { add: opClipAdd, addTop: opClipAddTop, delete: opClipDelete };
 
 /* ---------------- 저장 큐 ---------------- */
 let chain = Promise.resolve();
@@ -1888,12 +1956,183 @@ async function downloadClipFile(id, btn) {
   }
 }
 
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+/* ---------------- 전달함: 보드로 파일 보내기 (v11 · 수수·똘이 공용 inbox) ---------------- */
+const UPLOAD_MAX = 25 * 1024 * 1024;   // GitHub Contents API 안정 권장 한계
+const UPLOAD_DIR = "inbox";
+function fmtBytes(n) {
+  n = Number(n) || 0;
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+  return (n / 1024 / 1024).toFixed(n < 10 * 1024 * 1024 ? 2 : 1) + " MB";
+}
+/** KST 기준 YYYYMMDD_HHMMSS */
+function kstStamp() {
+  const d = new Date(Date.now() + KST_MS);
+  return String(d.getUTCFullYear()) + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "_" +
+    pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds());
+}
+/** 저장소 경로에 안전한 파일명(경로 문자·제어문자 제거, 공백은 _, 너무 길면 줄임) */
+function sanitizeUploadName(raw) {
+  let name = String(raw == null ? "" : raw).replace(/^.*[\\/]/, "").trim();
+  name = name.replace(/[\u0000-\u001f\u007f\\/:*?"<>|]/g, "_").replace(/\s+/g, "_").replace(/_+/g, "_").replace(/^\.+/, "");
+  if (name.length > 80) {
+    const m = name.match(/^(.*?)(\.[A-Za-z0-9]{1,8})$/);
+    const ext = m ? m[2] : "";
+    const base = m ? m[1] : name;
+    name = base.slice(0, Math.max(1, 80 - ext.length)) + ext;
+  }
+  return name || "file";
+}
+function uploadPathFor(base64Later) { return UPLOAD_DIR + "/" + kstStamp() + "_" + base64Later; }
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const s = String(fr.result || "");
+      const i = s.indexOf(",");
+      if (i < 0) { reject(new AppError("read", "파일을 읽지 못했어요.")); return; }
+      resolve(s.slice(i + 1));
+    };
+    fr.onerror = () => reject(new AppError("read", "파일을 읽지 못했어요. 다시 골라 주세요."));
+    try { fr.readAsDataURL(file); } catch (e) { reject(new AppError("read", "파일을 읽지 못했어요.")); }
+  });
+}
+/** 원본 바이트(base64)를 비공개 저장소의 새 파일로 PUT */
+async function ghPutFile(path, base64, message) {
+  const encPath = path.split("/").map(encodeURIComponent).join("/");
+  const url = CFG.api + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + encPath;
+  let r;
+  try {
+    r = await fetch(url, {
+      method: "PUT",
+      headers: Object.assign({ "Content-Type": "application/json" }, apiHeaders()),
+      body: JSON.stringify({ message, content: base64, branch: CFG.branch })
+    });
+  } catch (e) { throw new AppError("net", "업로드하지 못했어요. 인터넷 연결을 확인해 주세요."); }
+  if (r.ok) {
+    const j = await r.json().catch(() => null);
+    return j && j.content && j.content.sha ? j.content.sha : null;
+  }
+  if (r.status === 401) throw new AppError("auth", "토큰이 올바르지 않거나 만료됐어요. 새 토큰을 넣어 주세요.");
+  if (r.status === 403) throw new AppError("perm", "업로드 권한이 없어요. 토큰 권한(Contents: Read and write)과 요청 한도를 확인해 주세요.");
+  if (r.status === 404) throw new AppError("notfound", "저장소를 찾지 못했어요. 토큰의 저장소 선택(jejupick-maker)을 확인해 주세요.");
+  if (r.status === 413) throw new AppError("size", "파일이 너무 커서 GitHub가 거부했어요. 25MB 이하로 줄여 주세요.");
+  if (r.status === 422) throw new AppError("exists", "같은 경로에 파일이 이미 있거나 GitHub가 업로드를 거부했어요(25MB 이하 확인).");
+  throw new AppError("http", "파일 업로드 실패 (" + r.status + ")");
+}
+let uploadStatusTimer = null;
+function setUploadStatus(msg, isErr) {
+  const el = $("clipUploadStatus");
+  if (!el) return;
+  clearTimeout(uploadStatusTimer);
+  if (!msg) { el.hidden = true; el.textContent = ""; el.classList.remove("err"); return; }
+  el.hidden = false; el.textContent = msg; el.classList.toggle("err", !!isErr);
+}
+function syncUploadUI() {
+  const file = state.uploadFile;
+  const picked = $("clipPicked"), warn = $("clipFileWarn"), send = $("clipSendBtn");
+  if (!picked || !warn || !send) return;
+  const over = !!(file && file.size > UPLOAD_MAX);
+  if (file) {
+    $("clipPickedName").textContent = file.name || "이름 없는 파일";
+    const sizeEl = $("clipPickedSize");
+    sizeEl.textContent = fmtBytes(file.size) + (over ? " · 25MB 초과" : " · 25MB 이하");
+    sizeEl.classList.toggle("over", over);
+    picked.hidden = false;
+    warn.hidden = !over;
+    if (over) warn.textContent = "이 파일은 " + fmtBytes(file.size) + "로 25MB를 넘어요. GitHub Contents API로 안정적으로 올릴 수 있는 크기(25MB 이하)로 줄여서 다시 골라 주세요.";
+    else warn.textContent = "";
+  } else {
+    picked.hidden = true;
+    warn.hidden = true;
+    warn.textContent = "";
+  }
+  if (state.uploading) {
+    send.disabled = true;
+    send.classList.add("busy");
+    send.innerHTML = '<span aria-hidden="true">⏳</span> 올리는 중…';
+  } else {
+    send.disabled = !file || over || state.mode === "boot";
+    send.classList.remove("busy");
+    send.innerHTML = '<span aria-hidden="true">📤</span> 보드로 파일 보내기';
+  }
+}
+function setUploadFile(file) {
+  state.uploadFile = file || null;
+  setUploadStatus("");
+  syncUploadUI();
+}
+async function uploadClipFile() {
+  if (state.uploading) return;
+  if (state.mode === "demo") { toast("샘플 미리보기입니다. 토큰을 연결하면 파일을 보낼 수 있습니다.", 3000); return; }
+  if (state.mode !== "ready" || !state.token) { toast("보드 토큰을 연결하면 파일을 보낼 수 있습니다."); return; }
+  const file = state.uploadFile;
+  if (!file) { toast("먼저 올릴 파일을 고르거나 끌어다 놓아 주세요."); return; }
+  if (file.size > UPLOAD_MAX) { setUploadStatus("25MB가 넘어 올릴 수 없어요. 파일을 줄여서 다시 골라 주세요.", true); syncUploadUI(); return; }
+  if (file.size === 0) { setUploadStatus("빈 파일(0바이트)은 올릴 수 없어요.", true); return; }
+  const memo = ($("clipMemo").value || "").trim();
+  const safeName = sanitizeUploadName(file.name);
+  state.uploading = true;
+  setUploadStatus("① 파일을 비공개 저장소 inbox/로 올리는 중…");
+  syncUploadUI();
+  try {
+    const b64 = await fileToBase64(file);
+    if (!b64) throw new AppError("read", "파일을 읽지 못했어요. 다시 골라 주세요.");
+    let path = "", done = false;
+    for (let attempt = 0; attempt < 3 && !done; attempt++) {
+      path = uploadPathFor(safeName);
+      try {
+        await ghPutFile(path, b64, "board: 전달함 파일 업로드 · " + safeName);
+        done = true;
+      } catch (e) {
+        if (e.code === "exists" && attempt < 2) { await sleep(1100); continue; }
+        throw e;
+      }
+    }
+    setUploadStatus("② 전달함 맨 위에 카드 추가 중…");
+    const lines = [];
+    if (memo) lines.push(memo, "");
+    lines.push("📤 대표님이 보드에서 올린 파일 (수수·똘이 공용)");
+    lines.push("파일: " + file.name);
+    lines.push("경로: " + path);
+    const item = {
+      id: "n_" + kstToday().replace(/-/g, "") + "_upload_" + Math.random().toString(36).slice(2, 6),
+      title: "📤 " + (memo || file.name),
+      body: lines.join("\n"),
+      file_path: path,
+      file_name: file.name,
+      from: "대표",
+      size: file.size,
+      created_at: nowISO(),
+      updated_at: nowISO()
+    };
+    const res = await mutateClip("addTop", { item }, "전달함 파일 · " + safeName);
+    if (!res || !res.ok) {
+      throw new AppError("clip", "파일은 " + path + " 에 올라갔지만 전달함 카드 추가에 실패했어요" +
+        (res && res.error ? " (" + res.error + ")" : "") + ". 잠시 뒤 전달함을 새로고침해 주세요.");
+    }
+    state.uploadFile = null;
+    $("clipMemo").value = "";
+    setUploadStatus("✓ 보냈어요 · " + file.name + " → " + path);
+    toast("보냈어요 · " + file.name, 3200);
+  } catch (e) {
+    const msg = (e && e.message) || "파일을 보내지 못했어요.";
+    setUploadStatus(msg, true);
+    toast(msg, 4000);
+  } finally {
+    state.uploading = false;
+    syncUploadUI();
+  }
+}
+
 function renderClipboard() {
   const box = $("clipList");
   if (!box) return;
   const list = clipSorted();
   const sum = $("clipSummary");
-  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰에서 저장 → 노트북에서 복사·파일 바로 받기";
+  if (sum) sum.textContent = (list.length ? list.length + "건 · " : "") + "폰·노트북에서 보내기 → 복사·파일 바로 받기";
   if (!list.length) {
     let msg;
     if (state.clipErr) msg = state.clipErr;
@@ -1907,6 +2146,7 @@ function renderClipboard() {
     const open = state.openClips.has(id);
     const title = String(n.title || "");
     const safeTitle = esc(title || "제목 없음");
+    const fromBadge = n.from === "대표" ? '<span class="clip-from">📤 대표 보냄</span>' : "";
     const fpath = clipFilePath(n);
     if (fpath) {
       const fname = clipDownloadName(n);
@@ -1914,6 +2154,7 @@ function renderClipboard() {
       return '<article class="clip-card has-file' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
         '<div class="clip-head">' +
           '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+          fromBadge +
           '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
         "</div>" +
         '<div class="clip-file">' +
@@ -1944,6 +2185,7 @@ function renderClipboard() {
     return '<article class="clip-card' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
       '<div class="clip-head">' +
         '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+        fromBadge +
         '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
       "</div>" +
       '<div class="clip-body"><pre class="clip-text">' + esc(n.body || "") + "</pre></div>" +
@@ -2402,6 +2644,8 @@ function bindEvents() {
         state.clients = []; state.clientSha = null; state.calYear = 0; state.calMonth = 0; state.selectedDate = null;
         state.scripts = []; state.scriptsSha = null; state.scriptsErr = ""; state.openMsgs.clear();
         state.clips = []; state.clipSha = null; state.clipErr = ""; state.openClips.clear();
+        state.uploadFile = null; state.uploading = false;
+        $("clipMemo").value = ""; setUploadStatus(""); syncUploadUI();
         showLock("");
       }
     });
@@ -2551,6 +2795,44 @@ function bindEvents() {
   $("clipSaveBtn").addEventListener("click", saveClip);
   $("clipBody").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveClip(); } });
 
+  // 전달함: 보드로 파일 보내기 (v11)
+  const dropEl = $("clipDrop"), fileInput = $("clipFileInput");
+  if (dropEl && fileInput) {
+    dropEl.addEventListener("click", () => { if (!state.uploading) fileInput.click(); });
+    dropEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!state.uploading) fileInput.click(); }
+    });
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      try { fileInput.value = ""; } catch (e) {}
+      if (f) setUploadFile(f);
+    });
+    ["dragenter", "dragover"].forEach(ev => dropEl.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+      dropEl.classList.add("drag");
+    }));
+    ["dragleave", "dragend"].forEach(ev => dropEl.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation(); dropEl.classList.remove("drag");
+    }));
+    dropEl.addEventListener("drop", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      dropEl.classList.remove("drag");
+      if (state.uploading) return;
+      const dt = e.dataTransfer;
+      const f = dt && dt.files && dt.files[0];
+      if (f) setUploadFile(f); else toast("끌어다 놓은 파일을 읽지 못했어요.");
+    });
+    $("clipClearBtn").addEventListener("click", () => { if (!state.uploading) setUploadFile(null); });
+    $("clipSendBtn").addEventListener("click", uploadClipFile);
+    $("clipMemo").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); if (state.uploadFile && !state.uploading) uploadClipFile(); }
+    });
+    // 파일을 탭 바깥에 떨어뜨려 화면이 다른 파일로 바뀌지 않게
+    window.addEventListener("dragover", (e) => { if (state.tab === "clip") e.preventDefault(); });
+    window.addEventListener("drop", (e) => { if (state.tab === "clip") e.preventDefault(); });
+  }
+
   // 달력 탭
   $("calPrev").addEventListener("click", () => calShift(-1));
   $("calNext").addEventListener("click", () => calShift(1));
@@ -2644,6 +2926,7 @@ async function escapeStaleCache() {
   buildSelect($("fCategory"), CATS);
   buildSelect($("fOwner"), OWNERS);
   bindEvents();
+  syncUploadUI();
   document.querySelectorAll(".ver").forEach(el => { el.textContent = APP_VERSION; });
   escapeStaleCache();   // 기다리지 않음: 화면은 바로 뜨고, 구버전이면 곧바로 새로 받는다
 
