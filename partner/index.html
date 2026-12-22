@@ -767,6 +767,18 @@ body.gift-modal-open{overflow:hidden}
 .admin-row .btn.sm-lock{border-color:var(--green-line);background:var(--green-soft);color:#176B45;opacity:1}
 .admin-row .btn.sm-wait{border-color:var(--orange-line);background:#FFF0DC;color:var(--orange-deep)}
 .admin-item .admin-top b{min-width:0;overflow-wrap:anywhere}
+/* ══════════ 2026-12-22 추가: 관리자 완료 항목 접기(기본 접힘) 토글 + 대기 0건 한 줄 안내 ══════════ */
+.admin-nodata{margin:0;padding:11px 12px;border:1px dashed var(--line-2);border-radius:var(--r-md);background:var(--cream);color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.55;text-align:center;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.admin-fold{min-width:0}
+.admin-fold-btn{width:100%;min-width:0;max-width:100%;min-height:42px;display:block;padding:11px 12px;border:1px solid var(--line-2);border-radius:12px;background:var(--cream-2);color:var(--ink-2);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere;word-break:keep-all}
+.admin-fold-btn:hover{background:var(--cream-3)}
+.admin-fold-btn:active{transform:translateY(1px)}
+.admin-fold-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.admin-fold-btn .fold-arrow{display:inline-block;margin-left:4px;font-size:11px;line-height:1;color:var(--muted);vertical-align:baseline}
+.admin-fold-btn[aria-expanded="true"]{background:var(--orange-soft);border-color:var(--orange-line);color:var(--orange-deep)}
+.admin-fold-btn[aria-expanded="true"] .fold-arrow{color:var(--orange-deep)}
+.admin-fold-body{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);display:grid;gap:9px;min-width:0}
+.admin-fold-body[hidden]{display:none!important}
 
 /* ══════════ 2026-12-22 추가: 바쁜 사장님께 제안서 건넬 때 — 딱 한 줄 멘트 카드 (영업 자료 탭) ══════════ */
 .quick-card{background:linear-gradient(180deg,#FFFDF8 0%,#FFF3E3 100%);border:1.5px solid var(--orange-line)}
@@ -1967,7 +1979,7 @@ body.install-modal-open{overflow:hidden}
     try { localStorage.removeItem(PREF_KEY); } catch(e){}
   }
 
-  var app = { idToken: null, user: null, contract: null, stores: [], payouts: [], adminPartners: null, adminStores: null, adminGifts: null, adminLoading: false, gifts: [], referred: [], newReferredCodes: [], tab: '1', busy: false, pref: prefFromUrl || storedPref, giftModal: null, giftAlert: '' };
+  var app = { idToken: null, user: null, contract: null, stores: [], payouts: [], adminPartners: null, adminStores: null, adminGifts: null, adminLoading: false, adminFoldOpen: { partners: false, stores: false, gifts: false }, gifts: [], referred: [], newReferredCodes: [], tab: '1', busy: false, pref: prefFromUrl || storedPref, giftModal: null, giftAlert: '' };
   var state = 'A';
   var toastTimer = null;
   var submitPdfFallback = null;
@@ -2058,7 +2070,7 @@ body.install-modal-open{overflow:hidden}
     $$('section.state').forEach(function(sec){ sec.hidden = sec.getAttribute('data-state') !== s; });
   }
   function showLogin(){
-    app.user = null; app.contract = null; app.stores = []; app.payouts = []; app.adminPartners = null; app.adminStores = null; app.adminGifts = null; app.adminLoading = false; app.gifts = []; app.referred = []; app.newReferredCodes = []; app.giftAlert = '';
+    app.user = null; app.contract = null; app.stores = []; app.payouts = []; app.adminPartners = null; app.adminStores = null; app.adminGifts = null; app.adminLoading = false; app.adminFoldOpen = { partners: false, stores: false, gifts: false }; app.gifts = []; app.referred = []; app.newReferredCodes = []; app.giftAlert = '';
     var jb0 = $('#referredJoinBanner'); if (jb0) jb0.hidden = true;
     try { ensureAdminNodes(false); } catch(e){}
     var md0 = $('#giftModal'); if (md0 && !md0.hidden){ md0.hidden = true; document.body.classList.remove('gift-modal-open'); app.giftModal = null; }
@@ -3203,18 +3215,53 @@ body.install-modal-open{overflow:hidden}
   }
   function loadAdminList(){ loadAdminData(); }
 
+  /* ── 관리자 완료 항목 접기 상태 (기본값: 전부 접힘) ── */
+  function adminFoldIsOpen(key){ return !!(app.adminFoldOpen && app.adminFoldOpen[key]); }
+  function toggleAdminFold(key){
+    if (!app.adminFoldOpen) app.adminFoldOpen = { partners: false, stores: false, gifts: false };
+    app.adminFoldOpen[key] = !app.adminFoldOpen[key];
+    renderAdmin();
+  }
+  function buildAdminFold(key, count, unit, bodyId, items){
+    var open = adminFoldIsOpen(key);
+    var wrap = ce('div', 'admin-fold');
+    wrap.setAttribute('data-admin-fold', key);
+    var btn = ce('button', 'admin-fold-btn');
+    btn.type = 'button';
+    btn.setAttribute('data-admin-fold-toggle', key);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-controls', bodyId);
+    var head = { partners: '승인 완료', stores: '입금 확인 완료', gifts: '발송 완료' }[key] || '완료';
+    btn.appendChild(document.createTextNode((open ? '접기' : (head + ' ' + count + unit + ' 보기')) + ' '));
+    var arrow = ce('span', 'fold-arrow', open ? '▴' : '▾');
+    arrow.setAttribute('aria-hidden', 'true');
+    btn.appendChild(arrow);
+    btn.addEventListener('click', function(){ toggleAdminFold(key); });
+    var body = ce('div', 'admin-fold-body');
+    body.id = bodyId;
+    body.hidden = !open;
+    items.forEach(function(el){ body.appendChild(el); });
+    wrap.appendChild(btn);
+    wrap.appendChild(body);
+    return wrap;
+  }
+
   function renderAdmin(){
     if (!isAdmin()) return;
     if (app.adminPartners === null || app.adminStores === null || app.adminGifts === null){ loadAdminData(true); return; }
+    if (!app.adminFoldOpen) app.adminFoldOpen = { partners: false, stores: false, gifts: false };
+
+    /* 1) 짝꿍 승인 — 대기(미승인)만 맨 위에, 승인 완료는 기본 접힘 토글 안에 */
     var partners = app.adminPartners || [];
     var box = $('#adminList'); if (!box) return;
     box.innerHTML = '';
     $('#adminCount').textContent = partners.length + '명';
-    var waitCount = partners.filter(function(p){ return p.status !== 'approved'; }).length;
-    var pc = $('#adminPartnersCount'); if (pc) pc.textContent = waitCount + '건';
-    $('#adminEmpty').hidden = partners.length > 0;
+    var waitPartners = partners.filter(function(p){ return p.status !== 'approved'; });
+    var donePartners = partners.filter(function(p){ return p.status === 'approved'; });
+    var pc = $('#adminPartnersCount'); if (pc) pc.textContent = waitPartners.length + '건';
+    if ($('#adminEmpty')) $('#adminEmpty').hidden = true;
 
-    partners.forEach(function(p){
+    function buildPartnerItem(p){
       var st = p.status;
       var stLabel = st === 'approved' ? '승인완료' : (st === 'contracted' ? '계약완료' : (st === 'suspended' ? '중지' : '승인대기'));
       var item = ce('div', 'admin-item');
@@ -3248,16 +3295,24 @@ body.install-modal-open{overflow:hidden}
         acts.appendChild(bHold);
         item.appendChild(acts);
       }
-      box.appendChild(item);
-    });
+      return item;
+    }
+    waitPartners.forEach(function(p){ box.appendChild(buildPartnerItem(p)); });
+    if (!waitPartners.length) box.appendChild(ce('div', 'admin-nodata', '대기 중인 짝꿍 신청이 없습니다.'));
+    if (donePartners.length){
+      box.appendChild(buildAdminFold('partners', donePartners.length, '명', 'adminPartnersFold', donePartners.map(buildPartnerItem)));
+    }
 
-    /* 2) 매장 입금 확인 */
+    /* 2) 매장 입금 확인 — 입금 확인 대기만 맨 위에, 완료는 기본 접힘 토글 안에 */
     var stores = app.adminStores || [];
     var sbox = $('#adminStores'); sbox.innerHTML = '';
-    $('#adminStoresEmpty').hidden = stores.length > 0;
+    if ($('#adminStoresEmpty')) $('#adminStoresEmpty').hidden = true;
     var sc = $('#adminStoresCount'); if (sc) sc.textContent = stores.length + '곳';
-    stores.forEach(function(s){
-      var paid = s.paid || (s.eligible === 'Y' && s.status === '유지');
+    function isStorePaid(s){ return !!(s.paid || (s.eligible === 'Y' && s.status === '유지')); }
+    var waitStores = stores.filter(function(s){ return !isStorePaid(s); });
+    var doneStores = stores.filter(isStorePaid);
+    function buildStoreRow(s){
+      var paid = isStorePaid(s);
       var row = ce('div', 'admin-row');
       row.setAttribute('data-store-id', s.store_id || '');
       var top = ce('div', 'admin-row-top');
@@ -3282,15 +3337,22 @@ body.install-modal-open{overflow:hidden}
         acts.appendChild(bPay);
       }
       row.appendChild(acts);
-      sbox.appendChild(row);
-    });
+      return row;
+    }
+    waitStores.forEach(function(s){ sbox.appendChild(buildStoreRow(s)); });
+    if (!waitStores.length) sbox.appendChild(ce('div', 'admin-nodata', '입금 확인 대기 매장이 없습니다.'));
+    if (doneStores.length){
+      sbox.appendChild(buildAdminFold('stores', doneStores.length, '곳', 'adminStoresFold', doneStores.map(buildStoreRow)));
+    }
 
-    /* 3) 선물 발송 대기 */
+    /* 3) 선물 발송 — 발송 대기(미완료)만 맨 위에, 발송 완료(영구 잠금)는 기본 접힘 토글 안에 */
     var gifts = app.adminGifts || [];
     var gbox = $('#adminGifts'); gbox.innerHTML = '';
-    $('#adminGiftsEmpty').hidden = gifts.length > 0;
+    if ($('#adminGiftsEmpty')) $('#adminGiftsEmpty').hidden = true;
     var gc = $('#adminGiftsCount'); if (gc) gc.textContent = gifts.filter(function(g){ return g.status === 'pending'; }).length + '건';
-    gifts.forEach(function(g){
+    var waitGifts = gifts.filter(function(g){ return g.status !== 'sent'; });
+    var doneGifts = gifts.filter(function(g){ return g.status === 'sent'; });
+    function buildGiftRow(g){
       var row = ce('div', 'admin-row');
       row.setAttribute('data-gift-id', g.gift_id || '');
       row.setAttribute('data-gift-status', g.status || '');
@@ -3321,8 +3383,13 @@ body.install-modal-open{overflow:hidden}
         acts.appendChild(bSend);
       }
       row.appendChild(acts);
-      gbox.appendChild(row);
-    });
+      return row;
+    }
+    waitGifts.forEach(function(g){ gbox.appendChild(buildGiftRow(g)); });
+    if (!waitGifts.length) gbox.appendChild(ce('div', 'admin-nodata', '발송 대기 선물이 없습니다.'));
+    if (doneGifts.length){
+      gbox.appendChild(buildAdminFold('gifts', doneGifts.length, '건', 'adminGiftsFold', doneGifts.map(buildGiftRow)));
+    }
   }
 
   function adminApprove(btn, decision){
