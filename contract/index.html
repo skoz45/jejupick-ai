@@ -49,6 +49,13 @@ input,textarea{font:inherit;color:inherit}
 /* ---------- test banner ---------- */
 .testbar{position:sticky;top:0;z-index:40;padding:calc(8px + var(--safe-t)) 14px 8px;background:#FFF1D6;border-bottom:1px solid #F0D9A8;color:#7A4A08;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
 
+/* ---------- kakao in-app banner ---------- */
+.kbanner{padding:calc(9px + var(--safe-t)) 14px 9px;background:#FFF4E5;border-bottom:1px solid #F2DFC2;color:#7A4A08}
+.kbanner-in{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kbanner p{flex:1 1 170px;font-size:12.5px;font-weight:700;line-height:1.5;word-break:keep-all}
+.kbanner a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;letter-spacing:-.015em}
+.kbanner a:active{transform:translateY(1px)}
+
 /* ---------- header ---------- */
 .hdr{max-width:620px;margin:0 auto;padding:16px 18px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -86,6 +93,12 @@ input,textarea{font:inherit;color:inherit}
 .input{width:100%;min-height:50px;padding:13px 14px;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r-s);outline:none;transition:.15s}
 .input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(255,122,47,.13)}
 .input::placeholder{color:var(--faint);font-size:14.5px}
+/* 전화번호 3칸 분할 */
+.phone-row{display:flex;align-items:center;gap:6px}
+.phone-row .phone-part{flex:1 1 0;min-width:0;width:auto;text-align:center;padding-left:6px;padding-right:6px;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.phone-row .phone-part::placeholder{letter-spacing:.04em}
+.phone-row .phone-dash{flex:none;color:var(--faint);font-weight:800;font-size:15px;line-height:1;user-select:none}
+@media (max-width:360px){.phone-row{gap:4px}.phone-row .phone-part{padding-left:4px;padding-right:4px}}
 .input.is-bad,.sig-wrap.is-bad{border-color:#D9531A;box-shadow:0 0 0 4px rgba(217,83,26,.12)}
 .note{font-size:12.5px;line-height:1.6;color:var(--ink2);background:#FDF3E3;border:1px solid #F2DFC2;border-radius:var(--r-s);padding:10px 12px;margin-top:8px}
 .note b{color:#8A5A12;font-weight:800}
@@ -174,6 +187,9 @@ input,textarea{font:inherit;color:inherit}
 .pdf-btn.saved{background:var(--ink)}
 .inapp{font-size:12px;color:var(--muted);line-height:1.6;background:#F4F7FA;border:1px solid var(--line);border-radius:var(--r-s);padding:9px 11px;margin-top:10px;text-align:left}
 .inapp b{color:var(--ink2)}
+.assure{font-size:12.5px;color:var(--ink2);line-height:1.65;background:var(--emerald-soft);border:1px solid #D2E5E0;border-radius:var(--r-s);padding:10px 12px;margin-top:10px;text-align:left;word-break:keep-all}
+.assure b{color:var(--emerald);font-weight:800}
+.relink{display:inline-block;margin-top:14px;padding:8px 6px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none}
 .mailmsg{font-size:12.5px;font-weight:700;color:var(--emerald);line-height:1.6;margin-top:12px;background:var(--emerald-soft);border-radius:var(--r-s);padding:10px 12px;text-align:left}
 .mailmsg.warn{color:var(--red);background:var(--red-soft)}
 .mailmsg.plain{color:var(--ink2);font-weight:600;background:var(--cream);border:1px solid var(--line)}
@@ -198,6 +214,13 @@ input,textarea{font:inherit;color:inherit}
 <body>
 
 <div class="testbar" id="testbar" hidden>⚠️ 테스트 모드 — Apps Script 주소(APPS_SCRIPT_URL)가 아직 연결되지 않아 실제 제출·저장은 되지 않습니다.</div>
+
+<div class="kbanner" id="kakaoBanner" hidden>
+  <div class="kbanner-in">
+    <p>카톡 안에서는 계약서 PDF 저장이 막힐 수 있어요.</p>
+    <a id="kakaoOpenBtn" href="#" rel="noopener">외부 브라우저(사파리·크롬)로 열기</a>
+  </div>
+</div>
 
 <header class="hdr">
   <div class="hdr-brand">
@@ -247,8 +270,15 @@ input,textarea{font:inherit;color:inherit}
       </div>
 
       <div class="field">
-        <label for="phone">연락처<span class="req">*</span></label>
-        <input class="input" id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="예) 010-0000-0000" autocomplete="tel" enterkeyhint="next" required>
+        <label for="phone1">연락처<span class="req">*</span></label>
+        <div class="phone-row" id="phoneRow">
+          <input class="input phone-part" id="phone1" type="tel" inputmode="numeric" maxlength="4" value="010" placeholder="010" aria-label="전화번호 앞자리" autocomplete="tel-area-code" enterkeyhint="next" required>
+          <span class="phone-dash" aria-hidden="true">-</span>
+          <input class="input phone-part" id="phone2" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="전화번호 가운데 자리" autocomplete="tel-local-prefix" enterkeyhint="next" required>
+          <span class="phone-dash" aria-hidden="true">-</span>
+          <input class="input phone-part" id="phone3" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="전화번호 끝 4자리" autocomplete="tel-local-suffix" enterkeyhint="done" required>
+        </div>
+        <input type="hidden" id="phone" name="phone" value="010--">
       </div>
 
       <div class="field">
@@ -285,7 +315,7 @@ input,textarea{font:inherit;color:inherit}
             </span>
           </label>
         </div>
-        <p class="plan-foot">모든 월간 요금제는 <b>부가가치세(VAT) 별도 · 무약정 · 위약금 0원</b>이며, 해지 의사 통보 시 해당 월까지만 진행됩니다.<br>결제 방식: <b>계좌이체 (홈택스 현금영수증 발급)</b> · 수납 명의: 꽃길만 걷차</p>
+        <p class="plan-foot">모든 월간 요금제는 <b>부가가치세(VAT) 별도 · 무약정 · 위약금 0원</b>이며, 해지 의사 통보 시 해당 월까지만 진행됩니다.<br>결제 방식: <b>계좌이체</b> (증빙 발급은 정식 사업자·법인 등록 완료 후 안내) · 수납 명의: <b>손은규</b> (정식 사업자·법인 등록 준비 중)</p>
       </div>
 
       <div class="field">
@@ -314,7 +344,7 @@ input,textarea{font:inherit;color:inherit}
       </div>
       <div class="terms-fade" id="termsFade">
         <div class="terms" id="termsBox" tabindex="0" aria-label="제주픽 AI 서비스 이용 계약서 전문">
-<p>꽃길만 걷차(제주픽 AI)(이하 "갑")와 위 "을"은 갑이 제공하는 매장 사진 보정·온라인 콘텐츠 제작, 5개 국어 QR 메뉴판, AI 검색용 매장 정보 데이터 구축·관리 서비스(이하 "서비스")의 이용에 관하여 상호 대등한 지위에서 다음과 같이 서비스 이용 계약(이하 "본 계약")을 체결한다.</p>
+<p>제주픽 AI · 대표 손은규(정식 사업자·법인 등록 준비 중)(이하 "갑")와 위 "을"은 갑이 제공하는 매장 사진 보정·온라인 콘텐츠 제작, 5개 국어 QR 메뉴판, AI 검색용 매장 정보 데이터 구축·관리 서비스(이하 "서비스")의 이용에 관하여 상호 대등한 지위에서 다음과 같이 서비스 이용 계약(이하 "본 계약")을 체결한다.</p>
 <h3>제1조 (목적 및 적용 범위)</h3>
 <ol class="ol">
 <li>본 계약은 갑이 제주 지역 매장(이하 "매장")의 대표자 또는 사업자인 을에게 제공하는 서비스의 이용 조건과 갑·을의 권리·의무 및 책임을 정하는 것을 목적으로 한다.</li>
@@ -353,8 +383,8 @@ input,textarea{font:inherit;color:inherit}
 <h3>제4조 (결제 및 수납)</h3>
 <ol class="ol">
 <li>월간 구독 이용료는 매월 초 또는 상담·계약서에서 정한 결제일에 <strong>다음 달분을 미리 납부(선납)</strong>하며, 다음 결제일 전까지 해지 의사가 없으면 매월 같은 조건으로 갱신된다.</li>
-<li>이용료는 <strong>계좌이체</strong>로 납부하며, 갑은 <strong>홈택스 현금영수증(지출증빙용 또는 소득공제용)</strong>을 발급할 수 있다. 갑은 현재 간이과세자로 세금계산서를 발행하지 않는다.</li>
-<li><strong>수납 명의 및 품목명</strong>: 운영·수납 명의는 <strong><code>꽃길만 걷차</code></strong>이며, 품목명은 <strong><code>매장 사진 보정 및 온라인 메뉴 데이터 구축</code></strong> 또는 <strong><code>AI 검색용 매장 정보 데이터 구축 및 관리</code></strong>로 표기한다.</li>
+<li>이용료는 <strong>계좌이체</strong>로 납부한다. 갑은 현재 <strong>정식 사업자·법인 등록 준비 중</strong>으로, 세금계산서·현금영수증 등 증빙 발급은 등록 완료 후 안내(요청 시 별도 협의)한다.</li>
+<li><strong>수납 명의 및 품목명</strong>: 운영·수납 명의는 <strong><code>손은규</code> (<code>제주픽 AI</code>)</strong>이며, 품목명은 <strong><code>매장 사진 보정 및 온라인 메뉴 데이터 구축</code></strong> 또는 <strong><code>AI 검색용 매장 정보 데이터 구축 및 관리</code></strong>로 표기한다.</li>
 <li><strong>계좌번호 안내</strong>: 계좌번호는 본 계약서 및 공개 문서에 기재하지 않으며, 확정 고객에게만 카카오톡 1:1 상담방으로 별도 안내한다.</li>
 <li>을은 상담을 통해 <strong>3개월 선불 묶음</strong> 결제를 선택할 수 있으며, 결제일·방법은 상담·계약서에서 정한다.</li>
 <li>을이 납부기한을 넘겨 이용료를 납부하지 않으면 갑은 상당한 기간을 정하여 이행을 최고한 뒤 서비스를 일시 중지할 수 있다. 갑의 귀책으로 제공하지 못한 회차는 환불하거나 다음 달로 이월한다.</li>
@@ -444,7 +474,7 @@ input,textarea{font:inherit;color:inherit}
 <li>모든 월간 요금제는 <strong>무약정·위약금 0원</strong>이며, 해지 의사 통보 시 <strong>해당 월까지만 진행</strong>된다.</li>
 <li>시네마틱 5초 인트로에는 <strong>일부 AI 연출 이미지가 포함</strong>되며 <code>*인트로 일부 AI 연출 이미지 포함</code> 표기가 들어간다. <strong>매출·방문객 수·예약·조회수·상위 노출·AI 검색 노출은 보장하지 않는다.</strong></li>
 <li>사진은 <strong>을이 직접 촬영한 원본</strong>을 기준으로 하며, 타인·리뷰 사진의 무단 사용과 초상권(모자이크·크롭) 책임은 을에게 있다. <strong>QR 메뉴판 실물 인쇄·설치 대행은 포함되지 않는다</strong>(웹페이지·인쇄용 파일(QR PNG·A4 POP PDF)·비치 방법 안내까지 제공).</li>
-<li>수납 명의는 <code>꽃길만 걷차</code>이고, 계좌번호는 계약서에 기재하지 않고 <strong>확정 고객에게 1:1 카카오톡으로 별도 안내</strong>한다(계좌이체 + 홈택스 현금영수증).</li>
+<li>수납 명의는 <code>손은규</code>(제주픽 AI)이고, 계좌번호는 계약서에 기재하지 않고 <strong>확정 고객에게 1:1 카카오톡으로 별도 안내</strong>한다(계좌이체 · 증빙 발급은 정식 사업자·법인 등록 완료 후 안내).</li>
 </ol>
         </div>
       </div>
@@ -500,14 +530,30 @@ input,textarea{font:inherit;color:inherit}
     </dl>
 
     <button type="button" class="pdf-btn" id="pdfBtn"><span aria-hidden="true">📥</span> 내 계약서 PDF 저장</button>
-    <p class="inapp">카톡·앱 안에서 저장이 안 되면 오른쪽 위 <b>⋯ → 다른 브라우저로 열기</b>(사파리·크롬)로 연 뒤 다시 눌러 주세요.</p>
+    <p class="assure" id="doneTip">카톡에서 PDF가 바로 안 받아질 수 있습니다. 계약서는 이미 안전하게 저장되었으니 안심하시고, 사본이 필요하시면 제주픽 AI(010-3187-0118 · 전화/문자)로 연락 주시면 바로 보내드리겠습니다.</p>
     <p class="mailmsg" id="mailMsg" hidden></p>
     <p class="fine">이 화면을 닫아도 계약은 완료됩니다.<br>계약서 사본은 제주픽 AI 비공개 보관함에 안전하게 보관되며, 필요하시면 <span id="doneContact">제주픽 AI(010-3187-0118 · 전화/문자)</span>로 요청하시면 다시 보내드립니다.</p>
+  </section>
+
+  <!-- ══════════ 이미 계약 완료(같은 기기 재방문) 화면 ══════════ -->
+  <section class="done" id="alreadyPanel" hidden aria-live="polite">
+    <div class="done-ico" aria-hidden="true">✓</div>
+    <h2>이미 계약이 완료되었습니다</h2>
+    <p class="done-sub">이 기기에서는 이미 제주픽 AI 서비스 이용 계약서에 서명하셨어요.</p>
+
+    <dl class="done-info">
+      <div><dt>계약번호</dt><dd id="alreadyId">-</dd></div>
+      <div><dt>매장명</dt><dd id="alreadyStore">-</dd></div>
+      <div><dt>체결 시각</dt><dd id="alreadyAt">-</dd></div>
+    </dl>
+
+    <p class="assure" id="alreadyTip">사본이 필요하시면 제주픽 AI(010-3187-0118)로 연락 주시면 바로 보내드립니다.</p>
+    <button type="button" class="relink" id="newContractBtn">새 매장으로 다시 작성하기</button>
   </section>
 </main>
 
 <footer class="foot">
-  <b>꽃길만 걷차 (제주픽 AI)</b> · <a href="https://jejupick.ai.kr" target="_blank" rel="noopener noreferrer">jejupick.ai.kr</a><br>
+  <b>제주픽 AI · 대표 손은규</b> (정식 사업자·법인 등록 준비 중) · <a href="https://jejupick.ai.kr" target="_blank" rel="noopener noreferrer">jejupick.ai.kr</a><br>
   본 페이지는 검색에 노출되지 않는 전자계약 전용 페이지입니다.
 </footer>
 
@@ -531,9 +577,9 @@ const CONFIG = {
   CONTACT_NOTICE: "※ 이메일이 없으신가요? 입력하지 않으셔도 되며, 제주픽 AI(010-3187-0118 · 전화/문자)로 요청하시면 사본을 보내드립니다.",
   DOC_NO: "JP-CLIENT-2026-01",
   DOC_VERSION: "JP-CLIENT-2026-01 · v1.0",
-  PAYMENT_METHOD: "계좌이체(홈택스 현금영수증)",
+  PAYMENT_METHOD: "계좌이체 (증빙 발급은 정식 등록 후 안내)",
   PLAN_LABELS: { "스타터": "스타터 · 월 49,000원 (VAT 별도)", "스탠다드": "스탠다드 · 월 99,000원 (VAT 별도)", "선택형": "선택형 · 상담 후 결정" },
-  COMPANY: "꽃길만 걷차 (제주픽 AI)",
+  COMPANY: "제주픽 AI · 대표 손은규 (정식 사업자·법인 등록 준비 중)",
   TERMS_URL: "https://jejupick.ai.kr/terms/"
 };
 
@@ -730,6 +776,99 @@ if (!APPS_SCRIPT_URL) $("testbar").hidden = false;
 $("contactNotice").textContent = CONFIG.CONTACT_NOTICE;
 $("doneContact").textContent = "제주픽 AI(" + CONFIG.CONTACT_PHONE + " · 전화/문자)";
 const CONTACT_NOTICE = CONFIG.CONTACT_NOTICE;
+$("doneTip").textContent = "카톡에서 PDF가 바로 안 받아질 수 있습니다. 계약서는 이미 안전하게 저장되었으니 안심하시고, 사본이 필요하시면 제주픽 AI(" + CONFIG.CONTACT_PHONE + " · 전화/문자)로 연락 주시면 바로 보내드리겠습니다.";
+$("alreadyTip").textContent = "사본이 필요하시면 제주픽 AI(" + CONFIG.CONTACT_PHONE + ")로 연락 주시면 바로 보내드립니다.";
+
+/* ---------- 카톡 인앱 브라우저 감지 · 외부 브라우저 열기 ---------- */
+const UA = navigator.userAgent || "";
+const IS_KAKAOTALK = /KAKAOTALK/i.test(UA);
+if (IS_KAKAOTALK) {
+  $("kakaoBanner").hidden = false;
+  const extUrl = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+  const openBtn = $("kakaoOpenBtn");
+  openBtn.setAttribute("href", extUrl);
+  openBtn.setAttribute("data-ext-url", extUrl);
+}
+
+/* ---------- 전화번호 3칸 분할 입력 ---------- */
+const phoneEls = [$("phone1"), $("phone2"), $("phone3")];
+const MOBILE_PREFIX = /^(010|011|016|017|018|019)$/;
+function phoneDigits(s) { return String(s || "").replace(/\D/g, ""); }
+function assemblePhone() {
+  return phoneDigits(phoneEls[0].value) + "-" + phoneDigits(phoneEls[1].value) + "-" + phoneDigits(phoneEls[2].value);
+}
+function syncPhoneHidden() { $("phone").value = assemblePhone(); }
+function setPhoneParts(a, b, c) {
+  phoneEls[0].value = phoneDigits(a).slice(0, 4);
+  phoneEls[1].value = phoneDigits(b).slice(0, 4);
+  phoneEls[2].value = phoneDigits(c).slice(0, 4);
+  syncPhoneHidden();
+}
+function splitPhoneDigits(raw) {
+  const d = phoneDigits(raw);
+  if (d.length < 7) return null;
+  let areaLen = 3;
+  if (d.slice(0, 2) === "02") areaLen = 2;
+  else if (d.slice(0, 3) === "050" && d.length >= 11) areaLen = 4;
+  const area = d.slice(0, areaLen);
+  const rest = d.slice(areaLen);
+  const midLen = rest.length >= 8 ? 4 : 3;
+  return [area, rest.slice(0, midLen), rest.slice(midLen, midLen + 4)];
+}
+phoneEls.forEach((el, idx) => {
+  el.addEventListener("input", () => {
+    const d = phoneDigits(el.value);
+    if (d.length > el.maxLength) {
+      // 붙여넣기·자동완성으로 한 칸에 전체 번호가 들어온 경우 3칸에 나눠 채움
+      const parts = splitPhoneDigits(d);
+      if (parts) {
+        setPhoneParts(parts[0], parts[1], parts[2]);
+        phoneEls[parts[2].length >= 4 ? 2 : (parts[1].length >= 4 ? 2 : Math.min(idx + 1, 2))].focus();
+        return;
+      }
+      el.value = d.slice(0, el.maxLength);
+    } else {
+      el.value = d;
+    }
+    syncPhoneHidden();
+    if (idx === 0) {
+      const v = el.value;
+      if (v.length >= 4 || (v.length === 3 && MOBILE_PREFIX.test(v))) phoneEls[1].focus();
+    } else if (idx === 1 && el.value.length >= 4) {
+      phoneEls[2].focus();
+    }
+  });
+  el.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" && el.value === "" && idx > 0) {
+      e.preventDefault();
+      const prev = phoneEls[idx - 1];
+      prev.focus();
+      const len = prev.value.length;
+      try { prev.setSelectionRange(len, len); } catch (err) {}
+    }
+  });
+  el.addEventListener("paste", (e) => {
+    const cd = e.clipboardData || window.clipboardData;
+    const txt = cd ? cd.getData("text") : "";
+    if (!txt) return;
+    e.preventDefault();
+    const d = phoneDigits(txt);
+    if (!d) return;
+    if (d.length >= 8) {
+      const parts = splitPhoneDigits(d);
+      if (parts) { setPhoneParts(parts[0], parts[1], parts[2]); phoneEls[2].focus(); return; }
+    }
+    let rest = d;
+    for (let i = idx; i < 3 && rest; i++) {
+      const room = phoneEls[i].maxLength - phoneEls[i].value.length;
+      if (room <= 0) continue;
+      phoneEls[i].value += rest.slice(0, room);
+      rest = rest.slice(room);
+    }
+    syncPhoneHidden();
+  });
+});
+syncPhoneHidden();
 
 /* ---------- 검증 ---------- */
 function showErr(msg, focusEl) {
@@ -752,7 +891,7 @@ function selectedPlan() {
 function collect() {
   const storeName = $("storeName").value.trim();
   const name = $("ceoName").value.trim();
-  const phone = $("phone").value.trim();
+  const phone = assemblePhone();
   const email = $("email").value.trim();
   const plan = selectedPlan();
   return { storeName, name, phone, email, plan };
@@ -761,9 +900,17 @@ function validate() {
   const v = collect();
   if (!v.storeName) { $("storeName").classList.add("is-bad"); return { msg: "매장명(상호)을 입력해 주세요.", el: $("storeName") }; }
   if (!v.name) { $("ceoName").classList.add("is-bad"); return { msg: "대표자 성명을 입력해 주세요.", el: $("ceoName") }; }
-  if (!v.phone) { $("phone").classList.add("is-bad"); return { msg: "연락처를 입력해 주세요.", el: $("phone") }; }
-  if (!/^[0-9+\-\s()]{8,20}$/.test(v.phone) || (v.phone.replace(/\D/g, "").length < 8)) {
-    $("phone").classList.add("is-bad"); return { msg: "연락처를 숫자로 다시 확인해 주세요. (예: 010-0000-0000)", el: $("phone") };
+  const phDigits = phoneEls.map((el) => phoneDigits(el.value));
+  if (!phDigits[0] && !phDigits[1] && !phDigits[2]) {
+    phoneEls.forEach((el) => el.classList.add("is-bad"));
+    return { msg: "연락처를 입력해 주세요.", el: phoneEls[0] };
+  }
+  if (!/^\d{2,4}-\d{3,4}-\d{4}$/.test(v.phone)) {
+    phoneEls.forEach((el) => el.classList.add("is-bad"));
+    let badEl = phoneEls[2];
+    if (!/^\d{2,4}$/.test(phDigits[0])) badEl = phoneEls[0];
+    else if (!/^\d{3,4}$/.test(phDigits[1])) badEl = phoneEls[1];
+    return { msg: "연락처를 숫자로 다시 확인해 주세요. (예: 010-1234-5678)", el: badEl };
   }
   if (!v.plan) return { msg: "이용 요금제를 하나 선택해 주세요.", el: form.querySelector('input[name="plan"]') };
   if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) {
@@ -864,6 +1011,14 @@ function showDone(j, v, payload) {
   $("doneWho").textContent = v.storeName + " · " + v.name;
   $("donePlan").textContent = CONFIG.PLAN_LABELS[v.plan] || v.plan;
 
+  /* 같은 기기 중복 서명 방지: 최소 메타만 저장(연락처·서명 이미지 저장 안 함) */
+  writeSigned({
+    doc_no: CONFIG.DOC_NO,
+    contract_id: j.contract_id || "",
+    store_name: v.storeName,
+    signed_at: j.signed_at_kst || payload.signed_at_kst || ""
+  });
+
   const mail = $("mailMsg");
   if (v.email) {
     if (j.email_status === "sent") {
@@ -875,7 +1030,7 @@ function showDone(j, v, payload) {
     }
     mail.hidden = false;
   } else {
-    mail.textContent = "이메일을 입력하지 않으셔도 계약은 완료됩니다. 사본이 필요하시면 " + CONTACT_NOTICE + "로 요청해 주세요.";
+    mail.textContent = "이메일을 입력하지 않으셔도 계약은 완료됩니다. 사본이 필요하시면 제주픽 AI(" + CONFIG.CONTACT_PHONE + " · 전화/문자)로 연락 주시면 바로 보내드립니다.";
     mail.className = "mailmsg plain";
     mail.hidden = false;
   }
@@ -890,6 +1045,7 @@ function showDone(j, v, payload) {
   }
 
   form.hidden = true;
+  $("alreadyPanel").hidden = true;
   $("donePanel").hidden = false;
   try { $("donePanel").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
   try { window.scrollTo(0, 0); } catch (e2) {}
@@ -915,16 +1071,68 @@ function savePdf() {
       state.saved = true;
       const btn = $("pdfBtn");
       btn.classList.add("saved");
-      btn.innerHTML = '<span aria-hidden="true">✓</span> 계약서 PDF 저장을 눌렀어요 · 다시 저장';
+      btn.innerHTML = IS_KAKAOTALK
+        ? '<span aria-hidden="true">↻</span> PDF 저장 다시 시도'
+        : '<span aria-hidden="true">✓</span> 계약서 PDF 저장을 눌렀어요 · 다시 저장';
     }
-    toast("계약서 PDF를 다운로드 폴더에 저장했어요");
+    if (IS_KAKAOTALK) {
+      toast("카톡에서는 PDF가 안 받아질 수 있어요. 계약서는 안전하게 저장됐으니 안심하세요!", 4200);
+    } else {
+      toast("계약서 PDF를 다운로드 폴더에 저장했어요");
+    }
   } catch (err) {
-    toast("저장이 막혔어요. 카톡이면 ⋯ → 다른 브라우저로 열기 후 다시 눌러 주세요.", 4200);
+    toast("카톡에서 PDF가 바로 안 받아질 수 있습니다. 계약서는 이미 안전하게 저장되었으니 안심하시고, 사본이 필요하시면 제주픽 AI(" + CONFIG.CONTACT_PHONE + ")로 연락 주시면 바로 보내드리겠습니다.", 5200);
   }
 }
 $("pdfBtn").addEventListener("click", savePdf);
 
-window.__JP_CONTRACT_DEBUG = { sha256Hex: sha256Hex, CONFIG: CONFIG };
+/* ---------- 같은 기기 중복 서명 방지 (localStorage · 최소 메타만) ---------- */
+const SIGNED_KEY = "jejupick_contract_signed_v1";
+function readSigned() {
+  try {
+    const raw = localStorage.getItem(SIGNED_KEY);
+    if (!raw) return null;
+    const rec = JSON.parse(raw);
+    return (rec && rec.store_name && rec.signed_at) ? rec : null;
+  } catch (e) { return null; }
+}
+function writeSigned(rec) {
+  try { localStorage.setItem(SIGNED_KEY, JSON.stringify(rec)); } catch (e) {}
+}
+function clearSigned() {
+  try { localStorage.removeItem(SIGNED_KEY); } catch (e) {}
+}
+function showAlready(rec) {
+  $("alreadyId").textContent = rec.contract_id || rec.doc_no || "-";
+  $("alreadyStore").textContent = rec.store_name || "-";
+  $("alreadyAt").textContent = rec.signed_at ? (rec.signed_at + " (KST)") : "-";
+  form.hidden = true;
+  $("donePanel").hidden = true;
+  $("alreadyPanel").hidden = false;
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+$("newContractBtn").addEventListener("click", () => {
+  clearSigned();
+  $("storeName").value = "";
+  $("ceoName").value = "";
+  $("email").value = "";
+  setPhoneParts("010", "", "");
+  form.querySelectorAll('input[name="plan"]').forEach((r) => { r.checked = false; });
+  $("agreeChk").checked = false;
+  clearErr();
+  clearSig();
+  $("alreadyPanel").hidden = true;
+  $("donePanel").hidden = true;
+  form.hidden = false;
+  setupCanvas();
+  try { window.scrollTo(0, 0); } catch (e) {}
+});
+(function initSignedGuard() {
+  const rec = readSigned();
+  if (rec) showAlready(rec);
+})();
+
+window.__JP_CONTRACT_DEBUG = { sha256Hex: sha256Hex, CONFIG: CONFIG, IS_KAKAOTALK: IS_KAKAOTALK, SIGNED_KEY: SIGNED_KEY };
 </script>
 </body>
 </html>
