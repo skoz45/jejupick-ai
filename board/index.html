@@ -520,7 +520,55 @@ input,select,textarea{font:inherit;color:inherit}
 }
 .f-area.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6;min-height:190px;letter-spacing:0}
 
-/* 탭은 9개: 폰에서는 5칸 × 2줄로 고정해 줄바꿈·스크롤 없이 모두 보이게 한다 */
+/* ---------- 계약서 보관함 (v14) ---------- */
+.contract-tip{font-size:12.5px;line-height:1.6;color:var(--muted);background:#EFF5F3;border:1px solid #D8E7E2;border-radius:var(--r-s);padding:10px 13px;margin-bottom:13px}
+.contract-tip b{color:var(--emerald);font-weight:800}
+.clc-grid{display:flex;flex-direction:column;gap:11px}
+.clc-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px 13px;box-shadow:var(--shadow-s)}
+.clc-head{display:flex;align-items:flex-start;gap:10px}
+.clc-ico{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:21px;background:var(--cream);border:1px solid var(--line);border-radius:12px}
+.clc-head > div{min-width:0}
+.clc-head h3{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.clc-url{font-size:11.5px;color:var(--emerald);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px;word-break:break-all;user-select:all;-webkit-user-select:all}
+.clc-desc{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:9px;word-break:keep-all}
+.clc-desc b{color:var(--ink2)}
+.clc-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.clc-btn{min-height:46px;padding:0 8px;border-radius:12px;font-size:12.5px;font-weight:800;letter-spacing:-.025em;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-align:center;line-height:1.3;text-decoration:none;transition:.15s;word-break:keep-all}
+.clc-btn:active{transform:translateY(1px)}
+.clc-btn.primary{background:var(--ink);color:#fff;box-shadow:var(--shadow-s)}
+.clc-btn.primary.copied{background:var(--emerald)}
+.clc-btn.k{background:#FEE500;color:#3B1E1E}
+.clc-btn.k.copied{background:#2F6B4F;color:#fff}
+.clc-btn.ghost{grid-column:1 / -1;background:var(--cream2);color:var(--ink2)}
+.clc-btn.ghost:active{background:#EADFD0}
+@media (min-width:640px){
+  .clc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .clc-btn.ghost{grid-column:auto}
+}
+.vault-card{margin-top:13px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px 13px;box-shadow:var(--shadow-s)}
+.vault-head{display:flex;align-items:flex-start;gap:10px}
+.vault-ico{flex:none;width:42px;height:42px;display:grid;place-items:center;font-size:20px;background:var(--emerald-soft);border:1px solid #D2E5E0;border-radius:12px}
+.vault-head > div{min-width:0}
+.vault-head h3{font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+.vault-head p{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px;word-break:keep-all}
+.vault-head p b{color:var(--emerald)}
+.vault-head code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;background:var(--emerald-soft);color:var(--emerald);padding:1px 4px;border-radius:4px;word-break:break-all}
+.vault-btns{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.vault-btns:empty{display:none}
+.vault-btn{min-height:48px;padding:0 14px;border-radius:12px;background:var(--emerald);color:#fff;font-size:13.5px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-shadow:var(--shadow-s)}
+.vault-btn:active{transform:translateY(1px)}
+.vault-state{font-size:12px;color:var(--muted);line-height:1.55;margin-top:9px;background:var(--cream);border:1px solid var(--line2);border-radius:10px;padding:9px 11px}
+.vault-guide{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}
+.vault-guide summary{font-size:12.5px;font-weight:800;color:var(--orange-deep);cursor:pointer;list-style:none;min-height:36px;display:flex;align-items:center;gap:6px}
+.vault-guide summary::-webkit-details-marker{display:none}
+.vault-guide summary::before{content:"＋";font-weight:800}
+.vault-guide[open] summary::before{content:"−"}
+.vault-guide ol{margin:2px 0 6px;padding-left:19px;font-size:12px;color:var(--muted);line-height:1.7}
+.vault-guide ol b{color:var(--ink2)}
+.vault-guide code{background:var(--cream2);padding:1px 5px;border-radius:5px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.vault-guide-note{font-size:11.5px;color:var(--faint);line-height:1.55}
+
+/* 탭은 10개: 폰에서는 5칸 × 2줄로 고정해 줄바꿈·스크롤 없이 모두 보이게 한다 */
 @media (max-width:759px){
   .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 9px 9px;overflow:visible}
   .tab{padding:0 1px;font-size:10.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.04em}
@@ -617,7 +665,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v13</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v14</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -637,6 +685,7 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="done" aria-selected="false">완료<span class="n" id="tabDoneN"></span></button>
       <button class="tab" role="tab" data-tab="scripts" aria-selected="false">💬 응대</button>
       <button class="tab" role="tab" data-tab="clip" aria-selected="false">📋 전달함<span class="n" id="tabClipN"></span></button>
+      <button class="tab" role="tab" data-tab="contract" aria-selected="false">📑 계약서</button>
       <button class="tab" role="tab" data-tab="clients" aria-selected="false">업체<span class="n" id="tabClientsN"></span></button>
       <button class="tab" role="tab" data-tab="calendar" aria-selected="false">달력</button>
     </nav>
@@ -751,6 +800,76 @@ input,select,textarea{font:inherit;color:inherit}
       </div>
 
       <div class="clip-list" id="clipList"></div>
+    </section>
+
+    <!-- 계약서 보관함 탭 (v14 · 링크 1초 복사 + 비공개 보관함 바로가기) -->
+    <section id="contractPanel" hidden aria-label="계약서 보관함">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">📑 계약서 보관함</h2>
+          <p class="sec-sub">카톡 링크 1초 복사 · 완료 계약서는 비공개 보관함에서 열기</p>
+        </div>
+      </div>
+      <p class="contract-tip">계약서 링크는 <b>검색 노출 없는 히든 페이지</b>입니다. 상대에게 보낼 때는 <b>[💬 카톡 안내문+링크]</b> 한 번이면 안내 문구와 링크가 함께 복사됩니다. 완료된 계약서 PDF·개인정보는 <b>공개 저장소에 없고</b> 대표님 구글 계정의 비공개 드라이브·시트에만 보관됩니다.</p>
+
+      <div class="clc-grid">
+        <article class="clc-card" data-contract-link="client">
+          <div class="clc-head">
+            <span class="clc-ico" aria-hidden="true">🏪</span>
+            <div>
+              <h3>사장님 유료 계약서</h3>
+              <p class="clc-url">https://jejupick.ai.kr/contract/</p>
+            </div>
+          </div>
+          <p class="clc-desc">가게 사장님께 보내는 <b>제주픽 AI 서비스 이용 계약서</b> 전자서명 페이지</p>
+          <div class="clc-btns">
+            <button type="button" class="clc-btn primary" data-copy="link" data-kind="client">🔗 링크 복사</button>
+            <button type="button" class="clc-btn k" data-copy="kakao" data-kind="client">💬 카톡 안내문+링크</button>
+            <a class="clc-btn ghost" href="https://jejupick.ai.kr/contract/" target="_blank" rel="noopener noreferrer">열기 ↗</a>
+          </div>
+        </article>
+
+        <article class="clc-card" data-contract-link="partner">
+          <div class="clc-head">
+            <span class="clc-ico" aria-hidden="true">🤝</span>
+            <div>
+              <h3>제주픽 짝꿍 위촉 계약서</h3>
+              <p class="clc-url">https://jejupick.ai.kr/partner/</p>
+            </div>
+          </div>
+          <p class="clc-desc">영업사원 「제주픽 짝꿍」께 보내는 <b>업무 위촉 계약서</b> 전자서명 페이지 (구글 로그인)</p>
+          <div class="clc-btns">
+            <button type="button" class="clc-btn primary" data-copy="link" data-kind="partner">🔗 링크 복사</button>
+            <button type="button" class="clc-btn k" data-copy="kakao" data-kind="partner">💬 카톡 안내문+링크</button>
+            <a class="clc-btn ghost" href="https://jejupick.ai.kr/partner/" target="_blank" rel="noopener noreferrer">열기 ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="vault-card" id="vaultCard">
+        <div class="vault-head">
+          <span class="vault-ico" aria-hidden="true">🔒</span>
+          <div>
+            <h3>완료 계약서 보관함</h3>
+            <p>PDF·성명·연락처·계좌·서명은 <b>비공개 구글 드라이브</b>와 <b>계약 대장 시트</b>에만 저장됩니다. 아래 버튼은 로그인 후 비공개 저장소 <code>board/contracts_config.json</code>의 링크로 열립니다.</p>
+          </div>
+        </div>
+        <div class="vault-btns">
+          <a class="vault-btn" id="vaultDriveBtn" hidden target="_blank" rel="noopener noreferrer">📁 드라이브 폴더 열기 ↗</a>
+          <a class="vault-btn" id="vaultSheetBtn" hidden target="_blank" rel="noopener noreferrer">📊 계약 대장(시트) 열기 ↗</a>
+        </div>
+        <p class="vault-state" id="vaultState" role="status" aria-live="polite"></p>
+        <details class="vault-guide" id="vaultGuide">
+          <summary>세팅 가이드 보기 (처음 한 번만)</summary>
+          <ol>
+            <li><b>폴더 2개</b> — 구글 드라이브에 <code>제주픽AI_계약서_보관함</code> 폴더를 만들고 그 안에 <code>가게사장님</code> · <code>제주픽짝꿍</code> 폴더를 만듭니다. (공유: 링크 공유 끔)</li>
+            <li><b>시트 1개</b> — 새 스프레드시트를 만듭니다. (계약 대장·파트너 시트 탭은 첫 요청 때 자동으로 생깁니다)</li>
+            <li><b>Apps Script</b> — 시트 → 확장 프로그램 → Apps Script → <b>📋 전달함</b>의 「구글 전자계약 Apps Script 전체 코드」를 통째로 붙여넣고 저장 → [배포 → 배포 관리 → 새 버전]. 나온 웹앱 주소(<code>.../exec</code>)를 <code>contract/index.html</code>의 <code>APPS_SCRIPT_URL</code> 한 줄에 붙여넣고 올립니다.</li>
+            <li><b>보관함 링크</b> — 만든 드라이브 폴더 주소와 시트 주소를 비공개 <code>skoz45/jejupick-maker</code>의 <code>board/contracts_config.json</code>에 넣고 커밋합니다. (보드 새로고침 → 위 버튼이 열립니다)</li>
+          </ol>
+          <p class="vault-guide-note">자세한 안내는 전달함의 「📑 구글 전자계약 5분 세팅 가이드」 카드 또는 <code>docs/contracts/2026-12-22-google-setup-guide.md</code>를 보세요.</p>
+        </details>
+      </div>
     </section>
 
     <section class="list" id="list" aria-live="polite"></section>
@@ -955,6 +1074,7 @@ const CFG = {
   clientsPath: "board/clients.json",
   scriptsPath: "board/scripts.json",
   clipboardPath: "board/clipboard.json",
+  contractsCfgPath: "board/contracts_config.json",
   tokenKey: "jpboard.token.v1"
 };
 const CATS   = ["긴급", "매장정비", "콘텐츠", "영업·CS", "개발·자동화", "재무·기타"];
@@ -989,7 +1109,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v13";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v14";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -1009,6 +1129,9 @@ const state = {
   clips: [],
   clipSha: null,
   clipErr: "",
+  contractsCfg: null,
+  contractsCfgSha: null,
+  contractsCfgErr: "",
   openClips: new Set(),
   clipSheetOpen: false,
   uploadFiles: [],
@@ -1485,7 +1608,15 @@ async function loadClipboardSafe() {
     return { data: null, sha: null, err: (e && e.message) || "전달함을 불러오지 못했어요." };
   }
 }
-function applyRemoteData(tRes, cRes, sRes, clRes) {
+/* 계약서 보관함 링크 설정(비공개 저장소 board/contracts_config.json). 없거나 못 읽어도 보드 나머지는 그대로 뜬다. */
+async function loadContractsCfgSafe() {
+  try { return await ghGet(CFG.contractsCfgPath); }
+  catch (e) {
+    if (e && e.code === "notfound") return { data: null, sha: null, err: "" };
+    return { data: null, sha: null, err: (e && e.message) || "보관함 설정을 불러오지 못했어요." };
+  }
+}
+function applyRemoteData(tRes, cRes, sRes, clRes, cfRes) {
   state.tasks = tRes.data.tasks;
   state.sha = tRes.sha;
   state.remoteUpdatedAt = tRes.data.updated_at || null;
@@ -1506,11 +1637,16 @@ function applyRemoteData(tRes, cRes, sRes, clRes) {
     state.clipSha = clRes.sha || null;
     state.clipErr = clRes.err || "";
   }
+  if (cfRes) {
+    state.contractsCfg = (cfRes.data && typeof cfRes.data === "object") ? cfRes.data : null;
+    state.contractsCfgSha = cfRes.sha || null;
+    state.contractsCfgErr = cfRes.err || "";
+  }
 }
 async function refresh(opts) {
   const o = opts || {};
-  const [tRes, cRes, sRes, clRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe()]);
-  applyRemoteData(tRes, cRes, sRes, clRes);
+  const [tRes, cRes, sRes, clRes, cfRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe(), loadContractsCfgSafe()]);
+  applyRemoteData(tRes, cRes, sRes, clRes, cfRes);
   state.lastSync = Date.now();
   render();
 }
@@ -1518,13 +1654,14 @@ async function poll() {
   if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen || state.clientSheetOpen || state.clipSheetOpen) return;
   if (document.visibilityState !== "visible") return;
   try {
-    const [tRes, cRes, sRes, clRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe()]);
+    const [tRes, cRes, sRes, clRes, cfRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe(), loadContractsCfgSafe()]);
     const taskChanged = tRes.sha !== state.sha;
     const clientChanged = !!(cRes && cRes.sha !== state.clientSha);
     const scriptChanged = !!(sRes && sRes.sha && sRes.sha !== state.scriptsSha);
     const clipChanged = !!(clRes && clRes.sha && clRes.sha !== state.clipSha);
-    if (taskChanged || clientChanged || scriptChanged || clipChanged) {
-      applyRemoteData(tRes, cRes, sRes, clRes);
+    const cfgChanged = !!(cfRes && cfRes.sha && cfRes.sha !== state.contractsCfgSha);
+    if (taskChanged || clientChanged || scriptChanged || clipChanged || cfgChanged) {
+      applyRemoteData(tRes, cRes, sRes, clRes, cfRes);
       state.lastSync = Date.now();
       render();
       toast("수수 쪽에서 목록이 업데이트됐어요");
@@ -1614,12 +1751,13 @@ function render() {
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
 
   // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대·전달함 탭
-  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip";
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract";
   $("statsPanel").hidden = !showTasks;
   $("filtersPanel").hidden = !showTasks;
   $("list").hidden = !showTasks;
   $("scriptsPanel").hidden = state.tab !== "scripts";
   $("clipPanel").hidden = state.tab !== "clip";
+  $("contractPanel").hidden = state.tab !== "contract";
   $("clientsPanel").hidden = state.tab !== "clients";
   $("calendarPanel").hidden = state.tab !== "calendar";
   $("addBtn").hidden = !showTasks;
@@ -1636,6 +1774,7 @@ function render() {
   if (state.tab === "clip") renderClipboard();
   if (state.tab === "clients") renderClients();
   if (state.tab === "calendar") renderCalendar();
+  if (state.tab === "contract") renderContracts();
 
   // foot
   if (state.mode === "demo") {
@@ -2730,6 +2869,53 @@ function askDeleteClip(id) {
   });
 }
 
+/* ---------------- 계약서 보관함 (v14 · 링크 1초 복사 + 비공개 보관함 바로가기) ---------------- */
+const CONTRACT_PAGES = {
+  client:  { url: "https://jejupick.ai.kr/contract/", name: "사장님 유료 계약서" },
+  partner: { url: "https://jejupick.ai.kr/partner/",  name: "제주픽 짝꿍 위촉 계약서" }
+};
+function contractKakaoText(kind) {
+  if (kind === "partner") {
+    return "제주픽 짝꿍 위촉 계약서입니다.\n아래 링크에서 구글 계정으로 로그인한 뒤 서명해 주세요.\n👉 " + CONTRACT_PAGES.partner.url;
+  }
+  return "사장님, 제주픽 AI 서비스 이용 계약서입니다 😊\n아래 링크로 들어가서 매장 정보를 넣고 손가락으로 서명해 주시면 계약이 끝납니다!\n👉 " + CONTRACT_PAGES.client.url +
+    "\n\n※ 이메일을 안 적으셔도 되고, 사본이 필요하시면 제주픽 AI(010-3187-0118 · 전화/문자)로 요청하시면 보내드립니다.";
+}
+/** 비공개 보관함 링크는 구글 드라이브/시트 주소만 허용한다(공개 HTML에는 주소가 없다). */
+function contractSafeUrl(u) {
+  const s = String(u || "").trim();
+  return /^https:\/\/(drive|docs)\.google\.com\/[^\s"'<>]+$/.test(s) ? s : "";
+}
+function renderContracts() {
+  const cfg = (state.mode === "demo") ? null : (state.contractsCfg || null);
+  const dUrl = contractSafeUrl(cfg && cfg.drive_folder_url);
+  const sUrl = contractSafeUrl(cfg && cfg.sheet_url);
+  const db = $("vaultDriveBtn"), sb = $("vaultSheetBtn"), st = $("vaultState");
+  db.hidden = !dUrl; sb.hidden = !sUrl;
+  if (dUrl) db.href = dUrl; else db.removeAttribute("href");
+  if (sUrl) sb.href = sUrl; else sb.removeAttribute("href");
+  if (state.mode === "demo") st.textContent = "샘플 미리보기입니다. 보드 토큰을 연결하면 비공개 보관함 링크가 열립니다.";
+  else if (state.contractsCfgErr) st.textContent = "보관함 설정을 불러오지 못했어요: " + state.contractsCfgErr;
+  else if (!state.contractsCfg) st.textContent = "아직 보관함 링크가 설정되지 않았어요. 아래 [세팅 가이드 보기]의 4단계를 따라 해 주세요.";
+  else if (!dUrl && !sUrl) st.textContent = "보관함 링크가 비어 있어요 — 비공개 저장소 board/contracts_config.json 에 drive_folder_url · sheet_url 을 넣어 주세요.";
+  else st.textContent = "🔒 " + (dUrl ? "드라이브 폴더 연결됨" : "드라이브 미설정") + " · " + (sUrl ? "계약 대장 시트 연결됨" : "시트 미설정") + " — 버튼은 대표님 구글 계정에 로그인된 기기에서만 열립니다.";
+}
+async function copyContractBtn(btn) {
+  const kind = btn.dataset.kind === "partner" ? "partner" : "client";
+  const isKakao = btn.dataset.copy === "kakao";
+  const text = isKakao ? contractKakaoText(kind) : CONTRACT_PAGES[kind].url;
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    const old = btn.innerHTML;
+    btn.classList.add("copied");
+    btn.textContent = "✓ 복사했어요";
+    setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = old; }, 1600);
+    toast(isKakao ? "카톡 안내문+링크를 복사했어요! 카톡에 붙여넣으세요" : "계약 링크를 복사했어요!", 2600);
+  } else {
+    toast("자동 복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.", 4000);
+  }
+}
+
 /* ---------------- 탁상용 작업 달력 ---------------- */
 function pad2(n) { return String(n).padStart(2, "0"); }
 function dateStr(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
@@ -2992,6 +3178,7 @@ function bindEvents() {
     state.clips = DEMO_CLIPS();
     state.clientSha = null;
     state.clipErr = "";
+    state.contractsCfg = null; state.contractsCfgSha = null; state.contractsCfgErr = "";
     state.lastSync = null;
     showBoard();
   });
@@ -3021,10 +3208,17 @@ function bindEvents() {
         state.scripts = []; state.scriptsSha = null; state.scriptsErr = ""; state.openMsgs.clear();
         state.clips = []; state.clipSha = null; state.clipErr = ""; state.openClips.clear();
         state.uploadFiles = []; state.uploadProgress = ""; state.uploading = false;
+        state.contractsCfg = null; state.contractsCfgSha = null; state.contractsCfgErr = "";
         $("clipMemo").value = ""; setUploadStatus(""); syncUploadUI();
         showLock("");
       }
     });
+  });
+
+  // 계약서 보관함: 링크·카톡 안내문 1초 복사
+  $("contractPanel").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-copy]"); if (!b) return;
+    copyContractBtn(b);
   });
 
   // 탭
