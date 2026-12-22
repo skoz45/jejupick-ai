@@ -758,6 +758,15 @@ body.gift-modal-open{overflow:hidden}
 .admin-row .btn.sm-wait{border-color:var(--orange-line);background:#FFF0DC;color:var(--orange-deep)}
 .admin-item .admin-top b{min-width:0;overflow-wrap:anywhere}
 
+/* ══════════ 2026-12-22 추가: 바쁜 사장님께 제안서 건넬 때 — 딱 한 줄 멘트 카드 (영업 자료 탭) ══════════ */
+.quick-card{background:linear-gradient(180deg,#FFFDF8 0%,#FFF3E3 100%);border:1.5px solid var(--orange-line)}
+.quick-card .ico-quick{background:#FFF0DC;color:var(--orange-deep);border-color:var(--orange-line)}
+.quick-card .card-head h2{color:var(--orange-deep);font-size:17.5px;overflow-wrap:anywhere;word-break:keep-all}
+.quick-card .card-head .sub{overflow-wrap:anywhere;word-break:keep-all}
+@media(max-width:400px){.quick-card .card-head h2{font-size:16px}}
+.quick-body{margin-top:12px;padding:14px 15px;border-radius:var(--r-md);background:#fff;border:1.5px solid var(--orange-line);border-left:5px solid var(--orange);box-shadow:0 10px 22px -18px rgba(224,90,43,.55)}
+.quick-body p{font-size:15px;line-height:1.75;font-weight:800;letter-spacing:-.02em;color:var(--navy);overflow-wrap:anywhere;word-break:keep-all}
+
 </style>
 </head>
 <body>
@@ -1589,6 +1598,20 @@ body.gift-modal-open{overflow:hidden}
             <b>가맹점 음식이 원본과 양·구성·상태에서 차이 나는지 검토하는 시스템</b>
           </div>
           <p class="fine">＊특허의 구체적인 원리와 내부 제작 방식은 대외비입니다. 위에 적힌 ‘법인 설립 준비 중 · 특허 출원 준비 중’과 특허 한 줄 설명 밖으로는 말씀하지 마세요.</p>
+        </div>
+
+        <div class="card quick-card" id="quickScriptCard">
+          <div class="card-head">
+            <div class="ico ico-quick" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
+            <div class="txt">
+              <h2>바쁜 사장님께 제안서 건넬 때 — 딱 한 줄!</h2>
+              <span class="sub">긴 설명이 어려울 때는 이 한 마디만 건네고 나오시면 됩니다</span>
+            </div>
+            <button type="button" class="btn-mini" id="copyQuickScript"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span>멘트 복사</span></button>
+          </div>
+          <div class="quick-body">
+            <p id="quickScriptText">사장님, 이거 홍보 영상 두 번 정도만 올렸는데 매장으로 손님 문의 전화 오고 그런대요. 바쁘시니까 나중에 꼭 한번 읽어 보세요!</p>
+          </div>
         </div>
 
         <div class="card">
@@ -3500,6 +3523,14 @@ body.gift-modal-open{overflow:hidden}
       var label = this.querySelector('span');
       copyText(text).then(function(){
         label.textContent = '복사됨'; toast('현장 설명 멘트가 복사됐어요');
+        setTimeout(function(){ label.textContent = '멘트 복사'; }, 1800);
+      });
+    });
+    $('#copyQuickScript').addEventListener('click', function(){
+      var text = $('#quickScriptText').textContent.trim();
+      var label = this.querySelector('span');
+      copyText(text).then(function(){
+        label.textContent = '복사됨'; toast('바쁜 사장님 한 줄 멘트가 복사됐어요');
         setTimeout(function(){ label.textContent = '멘트 복사'; }, 1800);
       });
     });
