@@ -660,6 +660,80 @@ section[id],main[id]{scroll-margin-top:88px}
 .form-card .fc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:4px}
 .form-card .fc-head b{font-size:16px;font-weight:800;letter-spacing:-.03em}
 .form-card .fc-head span{font-size:10.5px;font-weight:800;color:var(--orange-ink);background:var(--orange-soft);border-radius:999px;padding:4px 9px}
+/* ── 접수 유형 탭 + 기존 사장님 휴대폰 뒷 4자리 선확인 ── */
+.apply-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:14px 0 0;padding:4px;
+  background:#FBF1E7;border:1px solid var(--line);border-radius:15px}
+.apply-tabs .atab{appearance:none;border:0;background:transparent;border-radius:11px;padding:9px 5px;min-width:0;min-height:42px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:#8A7A6E;cursor:pointer;word-break:keep-all;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.apply-tabs .atab:hover{color:var(--orange-ink)}
+.apply-tabs .atab[aria-selected="true"]{background:#fff;color:var(--orange-ink);
+  box-shadow:0 1px 4px rgba(120,70,20,.16),0 0 0 1px var(--orange-line)}
+.apply-tabs .atab:focus-visible{outline-offset:1px}
+.owner-gate{margin-top:14px;padding:15px 14px 13px;border:1.5px solid var(--orange-line);border-radius:18px;
+  background:linear-gradient(180deg,#FFF9F3 0%,#FFF2E4 100%);position:relative}
+.owner-gate[hidden]{display:none}
+.og-label{font-size:13.5px;letter-spacing:-.025em}
+.og-field{display:flex;align-items:stretch;gap:8px;margin-top:9px}
+.og-input{flex:1 1 auto;min-width:0;width:100%;height:58px;border:1.5px solid var(--orange-line);border-radius:14px;background:#fff;
+  text-align:center;font:inherit;font-size:27px;font-weight:800;letter-spacing:.26em;padding:0 4px 0 calc(4px + .26em);
+  color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.og-input::placeholder{color:#D9C5B5;font-weight:700;letter-spacing:.22em}
+.og-input:focus{outline:none;border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(255,107,26,.14)}
+.og-input.is-bad{border-color:#E2570B;box-shadow:0 0 0 4px rgba(226,87,11,.12)}
+.og-input:disabled{background:#F6EEE7;border-color:var(--line-2);color:#B3A69B;-webkit-text-fill-color:#B3A69B;cursor:not-allowed}
+.og-input.og-input-ini{font-size:24px;letter-spacing:0;padding:0 4px}
+.og-input.og-input-ini::placeholder{font-size:19px;letter-spacing:0;color:#C9B6A6}
+.og-btn{flex:0 0 auto;height:58px;min-width:82px;padding:0 18px;border-radius:14px;font-size:16.5px;letter-spacing:.02em}
+.og-btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.og-msg{margin-top:10px;padding:9px 12px;border-radius:11px;border:1px solid var(--orange-line);background:#FFF7EE;
+  font-size:12.5px;font-weight:800;line-height:1.55;letter-spacing:-.015em;color:var(--orange-ink);overflow-wrap:anywhere}
+.og-msg[hidden]{display:none}
+.og-msg.is-warn{border-color:#FFCDB5;background:#FFF1E8;color:#A63D07}
+.og-msg.is-locked{border-color:#FFC4A8;background:#FFEEE4;color:#9A3A05}
+.og-msg .og-nowrap{white-space:nowrap}
+.og-lockleft{margin-top:6px;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.og-lockleft[hidden]{display:none}
+.og-initial{margin-top:13px;padding-top:13px;border-top:1px dashed #FFCDAA;opacity:0;transform:translateY(-7px);
+  transition:opacity .28s ease,transform .28s ease}
+.og-initial[hidden]{display:none}
+.og-initial.is-in{opacity:1;transform:none}
+.og-guide{margin-bottom:10px;font-size:12.5px;font-weight:700;line-height:1.6;letter-spacing:-.015em;color:var(--ink-2);overflow-wrap:anywhere}
+.og-ok{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;
+  padding:11px 12px 11px 13px;border-radius:14px;background:#fff;border:1.5px solid #A8DFBF;
+  box-shadow:0 10px 22px -18px rgba(30,158,98,.75)}
+.og-ok[hidden]{display:none}
+.og-ok-badge{display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:800;line-height:1.4;
+  letter-spacing:-.02em;color:#146C43}
+.og-ok-badge svg{flex:0 0 auto;color:#1E9E62}
+.og-ok-badge b{font-weight:800;color:#0E5234;overflow-wrap:anywhere}
+.og-reset{appearance:none;flex:0 0 auto;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 12px;
+  font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:#CDBBAB;transition:border-color .18s ease,color .18s ease}
+.og-reset:hover{border-color:var(--orange);color:var(--orange-ink)}
+.og-lockhint{margin-top:10px;font-size:11.5px;font-weight:600;line-height:1.55;color:var(--muted);letter-spacing:-.01em}
+.og-lockhint[hidden]{display:none}
+#storeLabelNew[hidden],#storeLabelOwner[hidden]{display:none}
+#storeModeNote{font-style:normal}
+/* 확인 전(또는 자동 입력 매장명): 잠금 표시 */
+.f-input:disabled,.f-textarea:disabled{background:#FBF4EE;border-color:var(--line);color:#B3A69B;-webkit-text-fill-color:#B3A69B;cursor:not-allowed}
+.f-input:disabled::placeholder,.f-textarea:disabled::placeholder{color:#C6B7AB}
+#fStore:disabled{background:#FFFDFB;border-color:var(--orange-line);color:var(--ink-2);-webkit-text-fill-color:var(--ink-2);font-weight:800;cursor:default}
+.form-card.is-locked .drop{opacity:.55;pointer-events:none;filter:grayscale(.2)}
+.form-card.is-locked .consent{opacity:.55;pointer-events:none}
+.form-card.is-locked .consent-label{cursor:not-allowed}
+@media (max-width:720px){
+  .apply-tabs .atab{font-size:11.5px;padding:9px 3px}
+  .og-input{height:54px;font-size:25px}
+  .og-btn{height:54px;min-width:74px;padding:0 14px;font-size:15.5px}
+  .og-ok-badge{font-size:13px}
+}
+@media (max-width:360px){
+  .apply-tabs .atab{font-size:10.8px;letter-spacing:-.04em}
+  .og-btn{min-width:66px;padding:0 11px}
+}
 .f-row{margin-top:16px}
 .f-label{display:block;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .f-label small{font-weight:600;color:var(--muted-2);font-size:11.5px;margin-left:5px;letter-spacing:0}
@@ -1789,9 +1863,48 @@ body.modal-open{overflow:hidden}
             <b>사장님 접수</b>
           </div>
 
-          <div class="f-row">
-            <label class="f-label" for="fStore">매장 이름 <small>필수</small> <em class="f-warn">매장명은 정확히 넣으셔야 됩니다</em></label>
-            <input class="f-input" id="fStore" name="store" type="text" placeholder="예) 제주 ○○국수" autocomplete="organization">
+          <div class="apply-tabs" role="tablist" aria-label="접수 유형 선택">
+            <button type="button" class="atab" id="tabOwner" role="tab" aria-selected="true" aria-controls="applyFields" data-mode="owner">기존 사장님 사진 올리기</button>
+            <button type="button" class="atab" id="tabNew" role="tab" aria-selected="false" aria-controls="applyFields" data-mode="new" tabindex="-1">신규 문의 / 무료 신청</button>
+          </div>
+
+          <div id="applyFields" role="tabpanel" aria-labelledby="tabOwner">
+
+          <!-- ── 기존 사장님: 등록하신 휴대폰 뒷 4자리 선확인 (v1.4 store_lookup_by_last4) ── -->
+          <div class="owner-gate" id="ownerGate">
+            <label class="f-label og-label" for="last4Input">등록하신 휴대폰 뒷 4자리</label>
+            <div class="og-field">
+              <input class="og-input" id="last4Input" name="last4" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="last4Msg">
+              <button type="button" class="btn btn-primary og-btn" id="last4Btn">확인</button>
+            </div>
+            <p class="og-msg" id="last4Msg" role="status" aria-live="polite" hidden></p>
+            <p class="og-lockleft" id="lockLeft" hidden></p>
+
+            <div class="og-initial" id="initialRow" hidden>
+              <p class="og-guide" id="initialGuide">뒷 4자리가 같은 매장이 있어 한 번만 더 확인할게요. 가게 첫 글자 1자(한글/영문)를 입력해 주세요.</p>
+              <label class="f-label og-label" for="initialInput">가게 첫 글자 1자</label>
+              <div class="og-field">
+                <input class="og-input og-input-ini" id="initialInput" name="initial" type="text" maxlength="1" placeholder="예) 종" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="initialGuide">
+                <button type="button" class="btn btn-primary og-btn" id="initialBtn">확인</button>
+              </div>
+            </div>
+
+            <div class="og-ok" id="ownerOk" role="status" aria-live="polite" hidden>
+              <span class="og-ok-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.6 12.3l3 3 5.8-6.2"/></svg>
+                <span>확인된 매장: <b id="ownerStoreName"></b></span>
+              </span>
+              <button type="button" class="og-reset" id="ownerReset">다시 입력</button>
+            </div>
+            <p class="og-lockhint" id="ownerLockHint">확인되면 매장명이 자동으로 채워지고, 아래 사진 올리기와 접수가 열립니다.</p>
+          </div>
+
+          <div class="f-row" id="storeRow">
+            <label class="f-label" for="fStore">
+              <span id="storeLabelOwner">매장명 <small id="storeModeNote">뒷 4자리 확인 후 자동 입력</small></span>
+              <span id="storeLabelNew" hidden>매장 이름 <small>필수</small> <em class="f-warn">매장명은 정확히 넣으셔야 됩니다</em></span>
+            </label>
+            <input class="f-input" id="fStore" name="store" type="text" placeholder="뒷 4자리 확인 후 자동 입력" autocomplete="organization" disabled>
           </div>
 
           <div class="f-row">
@@ -1864,6 +1977,7 @@ body.modal-open{overflow:hidden}
               복사했습니다. 카톡에 붙여 넣어 주세요.
             </span>
           </div>
+          </div><!-- /#applyFields -->
         </form>
       </div>
     </div>
@@ -2366,6 +2480,385 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     });
   }
 
+  /* ───────── 3-1. 「기존 사장님 사진 올리기」 — 휴대폰 뒷 4자리 선확인 ─────────
+     Apps Script v1.4 `store_lookup_by_last4` 연동
+     · 로그인·매장명 수기 입력 없이 등록된 휴대폰 뒷 4자리로 매장명 자동 확인
+     · 뒷 4자리가 2곳 이상 겹칠 때만 ‘가게 첫 글자 1자’ 추가 확인 (need_initial)
+     · 연속 5회 실패 시 10분 잠금(locked) · 확인 성공 시 matched + verify_token(30분)
+     · [접수] 때 existing_only:true · verify_token 을 함께 보내 서버가 재검증(v1.4 doPost) */
+  var LOOKUP_ACTION = "store_lookup_by_last4";
+  var CLIENT_KEY_LS = "jejupick_lookup_client_v1";
+  var LOCK_LS = "jejupick_last4_lock_v1";
+  var ownerMode = "owner";          // "owner" = 기존 사장님 사진 올리기 / "new" = 신규 문의 · 무료 신청
+  var ownerVerified = false;
+  var ownerStoreName = "";
+  var ownerVerifyToken = "";
+  var ownerLast4 = "";
+  var ownerBusy = false;
+  var ownerBusyWhich = "";
+  var ownerLockedUntil = 0;
+  var ownerLockTimer = null;
+
+  var tabOwner = document.getElementById("tabOwner");
+  var tabNew = document.getElementById("tabNew");
+  var applyFields = document.getElementById("applyFields");
+  var ownerGate = document.getElementById("ownerGate");
+  var last4Input = document.getElementById("last4Input");
+  var last4Btn = document.getElementById("last4Btn");
+  var last4Msg = document.getElementById("last4Msg");
+  var lockLeft = document.getElementById("lockLeft");
+  var initialRow = document.getElementById("initialRow");
+  var initialInput = document.getElementById("initialInput");
+  var initialBtn = document.getElementById("initialBtn");
+  var ownerOk = document.getElementById("ownerOk");
+  var ownerStoreNameEl = document.getElementById("ownerStoreName");
+  var ownerReset = document.getElementById("ownerReset");
+  var ownerLockHint = document.getElementById("ownerLockHint");
+  var storeLabelOwner = document.getElementById("storeLabelOwner");
+  var storeLabelNew = document.getElementById("storeLabelNew");
+  var storeModeNote = document.getElementById("storeModeNote");
+
+  function getLookupClientKey() {
+    var k = "";
+    try { k = window.localStorage.getItem(CLIENT_KEY_LS) || ""; } catch (e) {}
+    if (!/^[A-Za-z0-9_.:-]{8,60}$/.test(k)) {
+      k = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      try { window.localStorage.setItem(CLIENT_KEY_LS, k); } catch (e2) {}
+    }
+    return k;
+  }
+
+  function setLast4Msg(text, tone) {
+    if (!last4Msg) return;
+    if (!text) {
+      last4Msg.hidden = true;
+      last4Msg.textContent = "";
+      last4Msg.className = "og-msg";
+      return;
+    }
+    /* 전화번호는 줄바꿈 없이 한 덩어리로 보이게 (문구 자체는 그대로) */
+    var safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    last4Msg.innerHTML = safe.replace(/010-3187-0118/g, '<span class="og-nowrap">010-3187-0118</span>');
+    last4Msg.className = "og-msg" + (tone ? " is-" + tone : "");
+    last4Msg.hidden = false;
+  }
+
+  var newStoreDraft = "";   // 신규 문의 탭에서 적던 매장명 (탭을 오가도 지워지지 않게)
+
+  function isOwnerLocked() { return ownerLockedUntil > Date.now(); }
+
+  /* 화면의 잠금·탭 상태를 한 곳에서 맞춥니다 */
+  function syncOwnerControls() {
+    var locked = isOwnerLocked();
+    var owner = ownerMode === "owner";
+    var sendingNow = (typeof sending !== "undefined" && sending === true);
+    var gated = owner && !ownerVerified;        // 확인 전: 매장명·메모·사진·동의·접수 잠금
+
+    if (last4Input) last4Input.disabled = !owner || locked;
+    if (last4Btn) {
+      last4Btn.disabled = !owner || locked || ownerBusy;
+      last4Btn.textContent = (ownerBusy && ownerBusyWhich === "last4") ? "확인 중…" : "확인";
+    }
+    if (initialInput) initialInput.disabled = !owner || locked || ownerBusy;
+    if (initialBtn) {
+      initialBtn.disabled = !owner || locked || ownerBusy;
+      initialBtn.textContent = (ownerBusy && ownerBusyWhich === "initial") ? "확인 중…" : "확인";
+    }
+
+    if (form) form.classList.toggle("is-locked", gated);
+    if (elStore) {
+      elStore.disabled = owner;                 // 기존 사장님 탭: 수기 입력 대신 자동 채움(항상 잠금)
+      elStore.placeholder = owner ? "뒷 4자리 확인 후 자동 입력" : "예) 제주 ○○국수";
+    }
+    if (elMemo) elMemo.disabled = gated;
+    if (elFiles) elFiles.disabled = gated;
+    if (drop) {
+      drop.classList.toggle("is-locked", gated);
+      drop.setAttribute("aria-disabled", gated ? "true" : "false");
+    }
+    if (consentCk) consentCk.disabled = gated;
+    if (submitBtn) submitBtn.disabled = sendingNow ? true : gated;
+
+    if (ownerGate) ownerGate.hidden = !owner;
+    if (storeLabelOwner) storeLabelOwner.hidden = !owner;
+    if (storeLabelNew) storeLabelNew.hidden = owner;
+    if (storeModeNote) storeModeNote.textContent = ownerVerified ? "확인 완료 · 자동 입력" : "뒷 4자리 확인 후 자동 입력";
+    if (tabOwner) {
+      tabOwner.setAttribute("aria-selected", owner ? "true" : "false");
+      tabOwner.tabIndex = owner ? 0 : -1;
+    }
+    if (tabNew) {
+      tabNew.setAttribute("aria-selected", owner ? "false" : "true");
+      tabNew.tabIndex = owner ? -1 : 0;
+    }
+    if (applyFields) applyFields.setAttribute("aria-labelledby", owner ? "tabOwner" : "tabNew");
+  }
+
+  function setApplyMode(next) {
+    if (next !== "owner" && next !== "new") return;
+    if (next === ownerMode) return;
+    if (ownerMode === "new" && elStore) newStoreDraft = elStore.value || "";
+    ownerMode = next;
+    if (elStore) elStore.value = (next === "owner") ? (ownerVerified ? ownerStoreName : "") : newStoreDraft;
+    syncOwnerControls();
+  }
+
+  function showInitialRow() {
+    if (!initialRow) return;
+    if (ownerLockHint) ownerLockHint.hidden = true;
+    initialRow.hidden = false;
+    void initialRow.offsetWidth;
+    initialRow.classList.add("is-in");
+    if (initialInput) {
+      try { initialInput.focus({ preventScroll: false }); } catch (e) { initialInput.focus(); }
+    }
+  }
+
+  function hideInitialRow() {
+    if (!initialRow) return;
+    initialRow.classList.remove("is-in");
+    initialRow.hidden = true;
+    if (initialInput) initialInput.value = "";
+    if (ownerLockHint) ownerLockHint.hidden = ownerVerified || isOwnerLocked();
+  }
+
+  function handleOwnerMatched(j, last4) {
+    var sname = String(j.store_name || j.storeName || j.store || "").trim();
+    var tok = String(j.verify_token || j.verifyToken || "").trim();
+    if (!sname || !tok) {
+      setLast4Msg("확인 중 잠시 문제가 생겼어요. 잠시 후 다시 시도해 주세요.", "warn");
+      syncOwnerControls();
+      return;
+    }
+    ownerVerified = true;
+    ownerStoreName = sname;
+    ownerVerifyToken = tok;
+    ownerLast4 = last4;
+    ownerBusy = false;
+    ownerBusyWhich = "";
+    hideInitialRow();
+    if (ownerLockHint) ownerLockHint.hidden = true;
+    setLast4Msg("", "");
+    if (ownerStoreNameEl) ownerStoreNameEl.textContent = sname;
+    if (ownerOk) ownerOk.hidden = false;
+    if (elStore) elStore.value = sname;
+    syncOwnerControls();
+    if (ownerOk && ownerOk.scrollIntoView) {
+      try { ownerOk.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+    }
+  }
+
+  /* matched 상태를 초기화합니다. clearLast4=true 이면 입력한 숫자도 비웁니다. */
+  function resetOwnerState(clearLast4, keepMsg) {
+    ownerVerified = false;
+    ownerStoreName = "";
+    ownerVerifyToken = "";
+    ownerBusy = false;
+    ownerBusyWhich = "";
+    if (ownerOk) ownerOk.hidden = true;
+    if (ownerStoreNameEl) ownerStoreNameEl.textContent = "";
+    if (elStore) elStore.value = "";
+    hideInitialRow();
+    if (clearLast4) {
+      ownerLast4 = "";
+      if (last4Input) {
+        last4Input.value = "";
+        last4Input.classList.remove("is-bad");
+      }
+    }
+    if (!keepMsg) setLast4Msg("", "");
+    syncOwnerControls();
+  }
+
+  function startLockCountdown() {
+    if (ownerLockTimer) clearInterval(ownerLockTimer);
+    function tick() {
+      var left = Math.ceil((ownerLockedUntil - Date.now()) / 1000);
+      if (left <= 0) {
+        clearInterval(ownerLockTimer);
+        ownerLockTimer = null;
+        ownerLockedUntil = 0;
+        try { window.localStorage.removeItem(LOCK_LS); } catch (e) {}
+        if (lockLeft) { lockLeft.hidden = true; lockLeft.textContent = ""; }
+        setLast4Msg("", "");
+        if (ownerLockHint) ownerLockHint.hidden = ownerVerified;
+        syncOwnerControls();
+        if (last4Input && ownerMode === "owner") { try { last4Input.focus(); } catch (e2) {} }
+        return;
+      }
+      if (lockLeft) {
+        var mm = Math.floor(left / 60), ss = left % 60;
+        lockLeft.textContent = "잠금 해제까지 " + mm + ":" + (ss < 10 ? "0" : "") + ss;
+        lockLeft.hidden = false;
+      }
+    }
+    tick();
+    ownerLockTimer = setInterval(tick, 1000);
+  }
+
+  function applyOwnerLocked(retrySec) {
+    var sec = Number(retrySec);
+    if (!isFinite(sec) || sec <= 0) sec = 600;
+    sec = Math.max(1, Math.ceil(sec));
+    ownerLockedUntil = Date.now() + sec * 1000;
+    try { window.localStorage.setItem(LOCK_LS, JSON.stringify({ until: ownerLockedUntil })); } catch (e) {}
+    ownerBusy = false;
+    ownerBusyWhich = "";
+    hideInitialRow();
+    setLast4Msg("보안을 위해 10분간 확인이 잠겼습니다. 잠시 후 다시 시도하거나 010-3187-0118로 문의해 주세요.", "locked");
+    startLockCountdown();
+    syncOwnerControls();
+  }
+
+  function restoreLockFromStorage() {
+    try {
+      var raw = window.localStorage.getItem(LOCK_LS);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && o.until && o.until > Date.now()) {
+        ownerLockedUntil = o.until;
+        setLast4Msg("보안을 위해 10분간 확인이 잠겼습니다. 잠시 후 다시 시도하거나 010-3187-0118로 문의해 주세요.", "locked");
+        startLockCountdown();
+      } else {
+        window.localStorage.removeItem(LOCK_LS);
+      }
+    } catch (e) {}
+  }
+
+  /* Apps Script POST — text/plain 으로 보내 미리보기(OPTIONS) 없이 전달 */
+  function lookupPost(body) {
+    return fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) { j = null; }
+        if (!j) {
+          if (res && res.status === 429) j = { ok: false, status: "locked", retry_after_sec: 600 };
+          else throw new Error("bad response " + (res ? res.status : ""));
+        }
+        return j;
+      });
+    });
+  }
+
+  function doLookup(kind) {
+    if (ownerMode !== "owner" || ownerBusy || isOwnerLocked()) return;
+    var withInitial = (kind === "initial");
+    var last4 = (last4Input.value || "").replace(/\D/g, "");
+    if (last4.length !== 4) {
+      last4Input.classList.add("is-bad");
+      setLast4Msg("휴대폰 뒷 4자리 숫자를 모두 입력해 주세요.", "warn");
+      shake(last4Input);
+      if (last4Input.focus) last4Input.focus();
+      return;
+    }
+    last4Input.classList.remove("is-bad");
+    var initChar = "";
+    if (withInitial) {
+      initChar = (initialInput.value || "").replace(/\s+/g, "").charAt(0);
+      if (!initChar) {
+        setLast4Msg("가게 첫 글자 1자를 입력해 주세요.", "warn");
+        shake(initialInput);
+        if (initialInput.focus) initialInput.focus();
+        return;
+      }
+    }
+    ownerBusy = true;
+    ownerBusyWhich = kind;
+    setLast4Msg("", "");
+    syncOwnerControls();
+
+    var body = { action: LOOKUP_ACTION, last4: last4, client_key: getLookupClientKey() };
+    if (withInitial) body.initial = initChar;
+
+    lookupPost(body).then(function (j) {
+      ownerBusy = false;
+      ownerBusyWhich = "";
+      var st = String((j && j.status) || "").toLowerCase();
+      if (j && j.ok === true && (st === "matched" || !st)) {
+        handleOwnerMatched(j, last4);
+        return;
+      }
+      if (j && (j.code === 429 || st === "locked" || j.error === "locked")) {
+        var ra = (j.retry_after_sec !== undefined && j.retry_after_sec !== null) ? j.retry_after_sec
+          : ((j.retry_after !== undefined && j.retry_after !== null) ? j.retry_after : 600);
+        applyOwnerLocked(ra);
+        return;
+      }
+      if (j && st === "need_initial") {
+        if (withInitial) {
+          setLast4Msg("그 첫 글자로는 구분되지 않아요. 가게 첫 글자를 다시 확인해 주세요.", "warn");
+          if (initialInput) { try { initialInput.focus(); initialInput.select(); } catch (e2) { initialInput.focus(); } }
+        } else {
+          showInitialRow();
+        }
+        syncOwnerControls();
+        return;
+      }
+      if (j && (st === "not_found" || j.ok === false)) {
+        var rem = (j.remaining_attempts !== undefined && j.remaining_attempts !== null) ? Number(j.remaining_attempts) : NaN;
+        var msg = "등록된 매장을 찾지 못했어요.";
+        if (isFinite(rem)) msg += " (남은 시도: " + rem + "회)";
+        setLast4Msg(msg, "warn");
+        shake(last4Input);
+        syncOwnerControls();
+        return;
+      }
+      setLast4Msg("확인 중 잠시 문제가 생겼어요. 잠시 후 다시 시도해 주세요.", "warn");
+      syncOwnerControls();
+    }, function () {
+      ownerBusy = false;
+      ownerBusyWhich = "";
+      setLast4Msg("확인 중 잠시 문제가 생겼어요. 잠시 후 다시 시도해 주세요.", "warn");
+      syncOwnerControls();
+    });
+  }
+
+  if (tabOwner) tabOwner.addEventListener("click", function () { setApplyMode("owner"); });
+  if (tabNew) tabNew.addEventListener("click", function () { setApplyMode("new"); });
+  var applyTablist = document.querySelector(".apply-tabs");
+  if (applyTablist) {
+    applyTablist.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      setApplyMode(ownerMode === "owner" ? "new" : "owner");
+      var nxt = (ownerMode === "owner") ? tabOwner : tabNew;
+      if (nxt && nxt.focus) nxt.focus();
+    });
+  }
+  if (last4Input) {
+    last4Input.addEventListener("input", function () {
+      var d = (last4Input.value || "").replace(/\D/g, "").slice(0, 4);
+      if (last4Input.value !== d) last4Input.value = d;
+      last4Input.classList.remove("is-bad");
+      if (initialRow && !initialRow.hidden) hideInitialRow();   // 뒷자리를 고치면 중복 확인은 다시 받습니다
+      if (last4Msg && !last4Msg.hidden && !isOwnerLocked()) setLast4Msg("", "");
+    });
+    last4Input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); doLookup("last4"); }
+    });
+  }
+  if (last4Btn) last4Btn.addEventListener("click", function () { doLookup("last4"); });
+  if (initialBtn) initialBtn.addEventListener("click", function () { doLookup("initial"); });
+  if (initialInput) {
+    initialInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); doLookup("initial"); }
+    });
+    initialInput.addEventListener("input", function () {
+      var v = (initialInput.value || "").replace(/\s+/g, "").charAt(0);
+      if (v !== initialInput.value) initialInput.value = v;
+    });
+  }
+  if (ownerReset) {
+    ownerReset.addEventListener("click", function () {
+      resetOwnerState(true, false);
+      if (last4Input) { try { last4Input.focus(); } catch (e) {} }
+    });
+  }
+
   var picked = [];            // 고른 사진·파일 { id, file, menu, desc, stock, spice, serve, url }
   var photoSeq = 0;
   var photosWrap = document.getElementById("photosWrap");
@@ -2776,6 +3269,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   }
 
   function addFiles(list) {
+    if (ownerMode === "owner" && !ownerVerified) return;   // 뒷 4자리 확인 전에는 사진을 받지 않습니다
     var tooBig = [];
     Array.prototype.forEach.call(list, function (f) {
       var dup = picked.some(function (p) { return p.file.name === f.name && p.file.size === f.size; });
@@ -2995,7 +3489,8 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (sending) return;
-    var name = (elStore.value || "").trim();
+    if (ownerMode === "owner" && !ownerVerified) return;   // 매장 확인 전에는 접수할 수 없습니다
+    var name = ownerMode === "owner" ? ownerStoreName : (elStore.value || "").trim();
     var consented = !consentCk || consentCk.checked;
 
     if (!consented) {
@@ -3038,7 +3533,9 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   /* 실제 접수 전송 — 확인 모달의 [이대로 보내기]에서 부릅니다 */
   function doSend() {
     if (sending) return;                      // 중복 클릭·중복 전송 방지
-    var name = (elStore.value || "").trim();
+    if (ownerMode === "owner" && !ownerVerified) return;
+    var isOwner = ownerMode === "owner";
+    var name = isOwner ? ownerStoreName : (elStore.value || "").trim();
     var sentSummary = summary.value = buildSummary();
 
     // 아직 주소가 비어 있을 때 → 조용히 카톡 안내로 넘어갑니다 (오류 화면 없음)
@@ -3097,6 +3594,15 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       page: location.href
     };
 
+    /* 「기존 사장님 사진 올리기」는 existing_only:true + verify_token 을 함께 보내
+       서버(v1.4 doPost)가 30분 토큰을 재검증한 뒤 검증된 매장명으로 저장합니다.
+       신규 문의·무료 신청은 기존과 똑같이 이 필드들을 보내지 않습니다. */
+    if (isOwner) {
+      payload.existing_only = true;
+      payload.verify_token = ownerVerifyToken;
+      if (ownerLast4) payload.last4 = ownerLast4;
+    }
+
     sending = true;
     submitBtn.disabled = true;
     var label = submitBtn.innerHTML;
@@ -3135,19 +3641,23 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         });
       })
       .then(function (res) {
-        if (!res.ok) throw new Error("status " + res.status);
+        if (!res.ok && res.status !== 403) throw new Error("status " + res.status);
         return res.text();
       })
       .then(function (t) {
-        var ok = true;
-        try {
-          var j = JSON.parse(t);
-          if (j && j.ok === false) ok = false;
-        } catch (err) { /* 응답이 비어 있어도 전송은 된 것으로 봅니다 */ }
-        if (!ok) throw new Error("server said no");
+        var j = null;
+        try { j = JSON.parse(t); } catch (err) { /* 응답이 비어 있어도 전송은 된 것으로 봅니다 */ }
+        /* v1.4: 30분 확인 토큰이 만료·불일치하면 invalid_verify_token(403) */
+        if (j && (j.error === "invalid_verify_token" || Number(j.code) === 403)) {
+          var vErr = new Error("invalid_verify_token");
+          vErr.verifyTokenExpired = true;
+          throw vErr;
+        }
+        if (j && j.ok === false) throw new Error("server said no");
         showResult("접수되었습니다",
           "확인하는 대로 <b>카톡</b>으로 답장드리겠습니다. 첫 편은 <b>무료</b>로 만들어 보여 드립니다.", true);
         form.reset();
+        if (ownerMode === "new") newStoreDraft = "";
         // 보낸 접수 내용을 성공 화면에 그대로 남겨 둡니다(카톡으로 다시 보낼 때 사용)
         summary.value = sentSummary;
         picked.forEach(function (p) {
@@ -3158,18 +3668,38 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
         if (consentErr) consentErr.hidden = true;
         if (consentBox) consentBox.classList.remove("is-bad");
         if (fileHint) fileHint.hidden = true;
+        /* 기존 사장님 접수가 끝나면 확인 상태를 초기화해, 다음 접수도 뒷 4자리부터 확인합니다 */
+        if (ownerMode === "owner") resetOwnerState(true, false);
       })
-      .catch(function () {
+      .catch(function (err) {
+        if (err && err.verifyTokenExpired) {
+          /* 매장 확인 유효시간(30분) 만료 → matched 상태를 풀고 재확인 안내 */
+          resetOwnerState(false, true);
+          setLast4Msg("매장 확인 유효시간이 지났어요. 휴대폰 뒷 4자리를 다시 확인해 주세요.", "warn");
+          showResult("매장 확인 유효시간이 지났어요", "휴대폰 뒷 4자리를 다시 확인해 주세요.", false);
+          if (ownerGate && ownerGate.scrollIntoView) {
+            try { ownerGate.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e2) {}
+          }
+          if (last4Input) {
+            try { last4Input.focus({ preventScroll: true }); last4Input.select(); } catch (e3) { last4Input.focus(); }
+          }
+          syncOwnerControls();
+          return;
+        }
         summary.value = buildSummary();
         showResult("전송이 잠시 막혔습니다",
           "입력하신 내용은 지워지지 않았습니다. 아래 요약을 복사해 <b>카톡 1:1 상담방</b>에 붙여 넣어 주세요. 사진은 카톡에서 함께 보내 주시면 됩니다.", false);
       })
       .then(function () {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = label;
         sending = false;
+        submitBtn.innerHTML = label;
+        syncOwnerControls();
       });
   }
+
+  /* 기존 사장님 확인 상태 초기화(저장된 10분 잠금이 있으면 복원) */
+  restoreLockFromStorage();
+  syncOwnerControls();
 })();
 </script>
 <script>

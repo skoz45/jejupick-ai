@@ -550,6 +550,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 .c-dl-banner .cdb-txt b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:var(--navy)}
 .c-dl-banner .cdb-txt span{display:block;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:1px}
 .c-dl-banner .btn{flex:none;padding:11px 14px;font-size:13px}
+.c-dl-banner .cdb-err{flex:1 1 100%;margin:0;padding:8px 10px;border-radius:10px;background:var(--red-soft);border:1px solid #F0C5C0;color:var(--red);font-size:12px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 
 /* 탭 3개(관리자 포함 4개) */
 .tabs.tabs3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -614,6 +615,148 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 .tip-body p{font-size:13px;line-height:1.72;font-weight:600;letter-spacing:-.01em;color:var(--ink-2);overflow-wrap:anywhere;word-break:keep-all}
 .tip-body p:first-child{padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--orange-line)}
 .tip-body p.tip-note{font-size:12.5px;font-weight:900;color:var(--orange-deep)}
+
+/* ══════════ 2026-12-22 추가: 동료 짝꿍 추천 감사 선물 ══════════ */
+.gift-ico{background:#FFF0DC;color:var(--orange-deep);border-color:var(--orange-line);font-size:21px;display:grid;place-items:center}
+.gift-card{background:linear-gradient(180deg,#FFFFFF 0%,#FFF9F0 100%);border:1.5px solid var(--orange-line)}
+.gift-how{margin-top:12px;padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.gift-how p{font-size:13px;line-height:1.7;font-weight:600;color:var(--ink-2);letter-spacing:-.01em;overflow-wrap:anywhere;word-break:keep-all}
+.gift-how p b{color:var(--navy);font-weight:900}
+.gift-lists{margin-top:12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.gift-lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gift-list{min-width:0;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;padding:11px 12px}
+.gift-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gift-list-head b{font-size:11.5px;font-weight:800;color:var(--muted)}
+.gift-role{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;max-width:100%}
+.gift-role-ref{background:#FFF0DC;color:var(--orange-deep);border:1px solid var(--orange-line)}
+.gift-role-new{background:var(--green-soft);color:#176B45;border:1px solid var(--green-line)}
+.gift-list ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.gift-list li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.55;font-weight:600;color:var(--ink-2);overflow-wrap:anywhere;word-break:keep-all}
+.gift-list li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--orange)}
+.gift-notice{margin-top:11px;font-size:11.5px;line-height:1.65;color:var(--muted);font-weight:600;overflow-wrap:anywhere;word-break:keep-all}
+.gift-state-area{margin-top:12px;display:grid;gap:9px}
+.gift-empty{padding:15px 13px;border:1px dashed var(--orange-line);border-radius:var(--r-md);background:var(--cream);color:var(--ink-2);font-size:12.5px;line-height:1.65;font-weight:600;text-align:center;overflow-wrap:anywhere;word-break:keep-all}
+.gift-empty b{display:block;font-size:13.5px;font-weight:900;color:var(--navy);margin-bottom:2px}
+.gift-item{min-width:0;border:1px solid var(--line-2);border-radius:var(--r-md);background:#fff;padding:12px;display:grid;gap:8px}
+.gift-item-eligible{border-color:var(--orange-line);background:linear-gradient(180deg,#FFFFFF 0%,#FFF5EA 100%)}
+.gift-item-pending{border-color:#E8D3A8;background:#FFFBF0}
+.gift-item-sent{border-color:var(--green-line);background:#F6FBF7}
+.gift-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+.gift-item-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gift-who{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:var(--navy);overflow-wrap:anywhere}
+.gift-id{font-size:11px;font-weight:600;color:var(--muted-2);overflow-wrap:anywhere}
+.gift-badge{flex:none;display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:1.3;letter-spacing:-.01em;max-width:100%;white-space:normal;text-align:left}
+.badge-eligible{background:var(--orange);color:#fff}
+.badge-pending{background:#FFF3D6;color:#8A5A00;border:1px solid #E8D3A8}
+.badge-sent{background:var(--green-soft);color:#176B45;border:1px solid var(--green-line)}
+.gift-detail{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;line-height:1.6;font-weight:600;color:var(--muted);min-width:0}
+.gift-detail b.gift-chosen{color:var(--navy);font-weight:900;overflow-wrap:anywhere}
+.gift-detail-txt{overflow-wrap:anywhere;word-break:keep-all}
+.gift-item-act{display:flex}
+@media(min-width:640px){.gift-item-act .gift-pick-btn.card-btn{width:auto;min-width:220px;justify-self:start}}
+.gift-pick-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#fff;background:linear-gradient(180deg,#EC6C3E 0%,#E05A2B 55%,#CC4F23 100%);box-shadow:0 12px 22px -14px rgba(224,90,43,.85);white-space:normal;line-height:1.35;text-align:center}
+.gift-pick-btn.card-btn{width:100%}
+.gift-pick-btn:disabled,.gift-lock-btn{background:var(--cream-2);color:var(--muted);border:1px solid var(--line-2);box-shadow:none;cursor:default;opacity:1}
+.gift-lock-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:900;letter-spacing:-.03em;line-height:1.35;text-align:center;width:100%}
+.gift-pick-btn .btn-spin{border-color:rgba(255,255,255,.45);border-top-color:#fff}
+.gift-alert{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--red-soft);border:1px solid #F0C5C0;color:var(--red);font-size:12.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+.gift-spot{margin-top:14px;padding:13px 14px;border:1.5px solid var(--orange-line);border-radius:var(--r-lg);background:linear-gradient(135deg,#FFF7EC 0%,#FFE9D2 100%);box-shadow:var(--sh-1);display:grid;gap:10px}
+.gift-spot-head{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.gift-spot-ico{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--orange-line);display:grid;place-items:center;font-size:21px}
+.gift-spot-txt{min-width:0}
+.gift-spot-txt b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+.gift-spot-txt span{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--ink-2);line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.gift-spot-txt span b{display:inline;font-size:inherit;color:var(--orange-deep)}
+.gift-spot-list{display:grid;gap:8px;min-width:0}
+.gift-spot-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 11px;border-radius:12px;background:#fff;border:1px solid var(--orange-line);min-width:0}
+.gift-spot-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1 1 150px}
+.gift-spot-info b{font-size:12.5px;font-weight:900;color:var(--navy);overflow-wrap:anywhere}
+.gift-spot-item .gift-pick-btn{flex:1 1 140px;max-width:220px}
+@media(max-width:420px){.gift-spot-item .gift-pick-btn{max-width:none;width:100%}}
+body.gift-modal-open{overflow:hidden}
+.gift-modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(12,27,44,.56);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.gift-modal{width:100%;max-width:520px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#FFFDF9;border-radius:22px 22px 0 0;padding:18px 16px 16px;box-shadow:0 -18px 44px rgba(12,27,44,.28)}
+@media(min-width:640px){.gift-modal-backdrop{align-items:center;padding:20px}.gift-modal{border-radius:22px}}
+.gm-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gm-head h3{font-size:17px;font-weight:900;letter-spacing:-.04em;color:var(--navy);min-width:0;overflow-wrap:anywhere}
+.gm-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font-size:14px;font-weight:900;display:grid;place-items:center}
+.gm-sub{margin-top:5px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.gm-items{margin-top:12px;display:grid;gap:8px}
+.gm-item{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 12px;border:1.5px solid var(--line-2);border-radius:13px;background:#fff;cursor:pointer}
+.gm-item:has(input:checked){border-color:var(--orange);background:#FFF6EE;box-shadow:0 0 0 3px rgba(224,90,43,.12)}
+.gm-item input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--orange)}
+.gm-item-txt{min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}
+.gm-notice{margin-top:10px}
+.gm-actions{margin-top:12px;display:flex;gap:8px}
+.gm-actions .btn{flex:1 1 0;min-width:0;border-radius:14px;padding:14px 10px;font-size:15px;font-weight:900;letter-spacing:-.03em}
+.gm-actions .btn.primary{border:0;color:#fff;background:linear-gradient(180deg,#EC6C3E 0%,#E05A2B 55%,#CC4F23 100%);box-shadow:0 12px 22px -14px rgba(224,90,43,.85)}
+.gm-actions .btn.primary:disabled{opacity:.55;box-shadow:none;cursor:default}
+
+/* ══════════ 2026-12-22 추가: 동료 짝꿍 합류 1회 배너 · 🤝 동료 짝꿍 · 선물 목록 ══════════ */
+.refjoin{margin-top:14px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;padding:13px 14px;border:1.5px solid var(--orange-line);border-radius:var(--r-lg);background:linear-gradient(135deg,#FFF1DC 0%,#FFE2C4 100%);box-shadow:var(--sh-1)}
+.refjoin-ico{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--orange-line);display:grid;place-items:center;font-size:21px}
+.refjoin-body{flex:1 1 170px;min-width:0}
+.refjoin-title{display:block;font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.refjoin-who{margin-top:4px;font-size:12px;font-weight:800;color:var(--orange-deep);line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
+.refjoin-who:empty{display:none}
+.refjoin-acts{display:flex;align-items:center;gap:6px;margin-left:auto;flex:none}
+.refjoin-ok{border:0;border-radius:999px;padding:9px 15px;min-height:36px;font-size:12.5px;font-weight:900;letter-spacing:-.02em;color:#fff;background:linear-gradient(180deg,#EC6C3E 0%,#E05A2B 55%,#CC4F23 100%);box-shadow:0 10px 18px -12px rgba(224,90,43,.85)}
+.refjoin-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--orange-line);background:#fff;color:var(--ink-2);font-size:14px;font-weight:900;display:grid;place-items:center}
+@media(max-width:420px){.refjoin-acts{margin-left:0;width:100%;justify-content:flex-end}}
+.ref-ico{background:#FFF0DC;color:var(--orange-deep);border-color:var(--orange-line);font-size:20px;display:grid;place-items:center}
+.refcard{background:linear-gradient(180deg,#FFFFFF 0%,#FFFAF2 100%);border:1.5px solid var(--line-2)}
+.ref-list{margin-top:12px;display:grid;gap:9px}
+.ref-empty{margin:0;padding:15px 13px;border:1px dashed var(--line-2);border-radius:var(--r-md);background:var(--cream);color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.ref-item{min-width:0;border:1px solid var(--line-2);border-radius:var(--r-md);background:#fff;padding:12px;display:grid;gap:8px}
+.ref-item-eligible{border-color:var(--orange-line);background:linear-gradient(180deg,#FFFFFF 0%,#FFF5EA 100%)}
+.ref-item-pending{border-color:#E8D3A8;background:#FFFBF0}
+.ref-item-sent{border-color:var(--green-line);background:#F6FBF7}
+.ref-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+.ref-who{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ref-name{display:block;font-size:14px;font-weight:900;letter-spacing:-.03em;color:var(--navy);overflow-wrap:anywhere;word-break:keep-all}
+.ref-meta{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5}
+.ref-badge{flex:none;display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:1.35;letter-spacing:-.01em;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.ref-badge-locked{background:var(--cream-2);color:var(--muted);border:1px solid var(--line-2)}
+.ref-badge-eligible{background:var(--orange);color:#fff}
+.ref-badge-pending{background:#FFF3D6;color:#8A5A00;border:1px solid #E8D3A8}
+.ref-badge-sent{background:var(--green-soft);color:#176B45;border:1px solid var(--green-line)}
+.ref-detail{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;line-height:1.6;font-weight:600;color:var(--muted);min-width:0}
+.ref-detail .gift-chosen{color:var(--navy);font-weight:900;overflow-wrap:anywhere}
+.ref-detail-txt{overflow-wrap:anywhere;word-break:keep-all}
+.ref-cheer{font-size:12.5px;font-weight:900;color:var(--orange-deep);letter-spacing:-.01em;overflow-wrap:anywhere;word-break:keep-all}
+.ref-btn.ref-pick-btn{width:100%}
+@media(min-width:640px){.ref-item .ref-btn{width:auto;min-width:220px;justify-self:start}}
+
+/* ══════════ 2026-12-22 추가: 👑 관리자 원클릭 탭 ══════════ */
+.admin-alert{margin-top:10px;padding:10px 12px;border-radius:11px;font-size:12.5px;font-weight:700;line-height:1.55;overflow-wrap:anywhere;word-break:keep-all}
+.admin-alert.is-info{background:var(--green-soft);border:1px solid var(--green-line);color:#176B45}
+.admin-alert.is-err{background:var(--red-soft);border:1px solid #F0C5C0;color:var(--red)}
+.admin-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.admin-sec:first-of-type{margin-top:14px}
+.admin-sec-title{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:var(--navy);flex-wrap:wrap}
+.admin-sec-title .asec-num{flex:none;width:22px;height:22px;border-radius:7px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900}
+.admin-sec-title .asec-count{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--muted);background:var(--cream-2);border:1px solid var(--line-2);border-radius:999px;padding:2px 9px}
+.admin-sec .admin-list{margin-top:10px}
+.admin-row{min-width:0;border:1px solid var(--line);border-radius:var(--r-md);background:var(--cream);padding:11px 12px;display:grid;gap:6px}
+.admin-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+.admin-row-title{min-width:0;font-size:13.5px;font-weight:900;letter-spacing:-.03em;color:var(--navy);overflow-wrap:anywhere;word-break:keep-all}
+.admin-row-sub{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.6;overflow-wrap:anywhere;word-break:keep-all}
+.admin-row-sub b{color:var(--ink-2);font-weight:900}
+.admin-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 8px;font-size:12px;line-height:1.55;font-weight:600;color:var(--muted);min-width:0;margin:0}
+.admin-kv dt{font-weight:800;color:var(--muted);white-space:nowrap}
+.admin-kv dd{margin:0;min-width:0;color:var(--navy);font-weight:800;overflow-wrap:anywhere;word-break:keep-all}
+.admin-badge{flex:none;display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:900;line-height:1.3;max-width:100%;white-space:normal;text-align:left}
+.ab-wait{background:#FFF3D6;color:#8A5A00;border:1px solid #E8D3A8}
+.ab-ok{background:var(--green-soft);color:#176B45;border:1px solid var(--green-line)}
+.ab-hold{background:var(--cream-2);color:var(--muted);border:1px solid var(--line-2)}
+.ab-role-ref{background:#FFF0DC;color:var(--orange-deep);border:1px solid var(--orange-line)}
+.ab-role-new{background:#EAF3FF;color:#1B4F8A;border:1px solid #C9DDF5}
+.admin-acts .btn,.admin-row .admin-acts .btn{min-height:42px;padding:10px 14px;font-size:13px;font-weight:900;border-radius:12px;flex:1 1 120px}
+.admin-acts .btn .btn-spin,.admin-row .btn .btn-spin{border-color:rgba(12,27,44,.18);border-top-color:var(--navy);width:13px;height:13px}
+.admin-acts .btn:disabled{opacity:.6;cursor:default}
+.admin-row .btn.sm-lock{border-color:var(--green-line);background:var(--green-soft);color:#176B45;opacity:1}
+.admin-row .btn.sm-wait{border-color:var(--orange-line);background:#FFF0DC;color:var(--orange-deep)}
+.admin-item .admin-top b{min-width:0;overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -976,6 +1119,11 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
               <input type="text" id="fHolder" placeholder="본인 성명" maxlength="30">
               <span class="fhint">수당이 입금될 본인 명의 계좌입니다. 계좌 정보는 수당 지급 목적으로만 비공개 보관합니다.</span>
             </div>
+            <div class="fld span2" id="fldRef">
+              <label for="fRef">소개해 준 짝꿍 코드 <small>선택 · 없으면 비워 두세요</small></label>
+              <input type="text" id="fRef" autocomplete="off" placeholder="예: p01" maxlength="20">
+              <span class="fhint">동료 짝꿍의 추천 링크로 들어오셨다면 추천 코드가 자동으로 채워집니다. 다르면 고쳐 주세요.</span>
+            </div>
           </div>
 
           <div class="sec-title" style="margin-top:20px"><span class="num">3</span>손가락 서명 <small>아래 칸에 손가락으로 서명해 주세요</small></div>
@@ -1131,6 +1279,19 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
         </div>
       </div>
 
+      <!-- 동료 짝꿍 합류 1회 안내 배너 (처음 보는 partner_code가 있을 때만 1회 노출) -->
+      <div class="refjoin" id="referredJoinBanner" role="status" aria-live="polite" hidden>
+        <span class="refjoin-ico" aria-hidden="true">🎉</span>
+        <div class="refjoin-body">
+          <b class="refjoin-title">🎉 동료 짝꿍이 합류했어요! 선배님 노하우 챙겨 주시고 첫 매장 열리면 선물 꼭 받아 가세요!</b>
+          <div class="refjoin-who" id="refJoinWho"></div>
+        </div>
+        <div class="refjoin-acts">
+          <button type="button" class="refjoin-ok" id="refJoinOk">확인</button>
+          <button type="button" class="refjoin-x" id="refJoinClose" aria-label="동료 짝꿍 합류 안내 닫기">✕</button>
+        </div>
+      </div>
+
       <!-- 계약서 미다운로드 시 메인 배너 -->
       <div class="c-dl-banner" id="cDownloadBanner" hidden>
         <div class="cdb-txt">
@@ -1138,6 +1299,19 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
           <span>한 번 받으시면 이 안내는 사라지고, 푸터의 작은 <b>내 계약서 보기</b>만 남습니다.</span>
         </div>
         <button type="button" class="btn primary" id="btnBannerPdf"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>내 계약서 PDF 받기</button>
+        <p class="cdb-err" id="cDownloadErr" role="alert" hidden></p>
+      </div>
+
+      <!-- 동료 짝꿍 추천 감사 선물 · 상단 강조 영역 (신청 가능한 선물이 있을 때만 표시) -->
+      <div class="gift-spot" id="giftSpotlight" hidden aria-label="동료 짝꿍 추천 감사 선물 신청 안내">
+        <div class="gift-spot-head">
+          <span class="gift-spot-ico" aria-hidden="true">🎁</span>
+          <div class="gift-spot-txt">
+            <b>동료 짝꿍 추천 감사 선물이 도착했어요!</b>
+            <span>아래 <b>[🎁 선물 고르기]</b>를 눌러 받으실 선물을 골라 주세요. (1건당 1회 선택)</span>
+          </div>
+        </div>
+        <div class="gift-spot-list" id="giftSpotlightList"></div>
       </div>
 
       <!-- 상단 고정 · 내 전용 추천 링크 -->
@@ -1164,7 +1338,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
           <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>영업 자료</span>
         </button>
         <button type="button" class="tab" role="tab" data-tab="4" aria-selected="false" aria-controls="panel-4" id="tab-4" hidden>
-          <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>관리자</span>
+          <span>👑 관리자</span>
         </button>
       </div>
 
@@ -1224,6 +1398,56 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 
       <!-- ── 탭 2 · 수당·보너스 ── -->
       <div class="panel" data-panel="2" role="tabpanel" aria-labelledby="tab-2" id="panel-2" hidden>
+        <!-- 동료 짝꿍 추천 감사 선물 -->
+        <div class="card gift-card" id="giftCard">
+          <div class="card-head">
+            <div class="ico gift-ico" aria-hidden="true">🎁</div>
+            <div class="txt">
+              <h2>동료 짝꿍 추천 감사 선물</h2>
+              <span class="sub">동료 짝꿍을 소개해 주시면, 첫 유료 매장 1건 성사 시 1회 감사 선물을 드립니다</span>
+            </div>
+          </div>
+          <div class="gift-how">
+            <p>동료 짝꿍을 소개해 새 짝꿍이 가입하고 <b>첫 유료 매장 성사를 마치면</b>, 아래 품목 중 <b>1가지를 골라</b> 신청할 수 있습니다. 선물은 <b>1건당 1회</b>이며, 신청 후에는 품목을 바꿀 수 없습니다.</p>
+          </div>
+          <div class="gift-lists">
+            <div class="gift-list">
+              <div class="gift-list-head"><span class="gift-role gift-role-ref">추천인 선물</span><b>5종 중 택 1</b></div>
+              <ul aria-label="추천인 선물 5종">
+                <li>배스킨라빈스 파인트</li>
+                <li>버거킹 통새우·치즈와퍼 세트</li>
+                <li>버거킹 몬스터와퍼 세트</li>
+                <li>스타벅스 커피+샌드위치·케이크 세트</li>
+                <li>맘스터치 케이준떡강정 R</li>
+              </ul>
+            </div>
+            <div class="gift-list">
+              <div class="gift-list-head"><span class="gift-role gift-role-new">신규 짝꿍 선물</span><b>4종 중 택 1</b></div>
+              <ul aria-label="신규 짝꿍 선물 4종">
+                <li>스타벅스 아메리카노/라떼 T</li>
+                <li>스타벅스 블렌디드·특선 음료 T</li>
+                <li>맥도날드 슈슈·더블치즈·더블불고기 세트</li>
+                <li>버거킹 와퍼주니어 세트</li>
+              </ul>
+            </div>
+          </div>
+          <p class="gift-notice">※ 안내된 선물 품목은 제휴·재고 및 시세 변동에 따라 사전 안내 후 주기적으로 변경될 수 있습니다.</p>
+          <div class="gift-state-area" id="giftStateArea"></div>
+          <div class="gift-alert" id="giftAlert" role="alert" hidden></div>
+        </div>
+
+        <!-- 🤝 동료 짝꿍 · 선물 (상시 표시: locked / eligible / pending / sent) -->
+        <div class="card refcard" id="referredCard">
+          <div class="card-head">
+            <div class="ico ref-ico" aria-hidden="true">🤝</div>
+            <div class="txt">
+              <h2>🤝 동료 짝꿍 · 선물</h2>
+              <span class="sub">내가 소개한 동료 짝꿍의 합류와 선물 진행 상태를 계속 보여 드립니다</span>
+            </div>
+          </div>
+          <div class="ref-list" id="referredList"></div>
+        </div>
+
         <div class="card">
           <div class="card-head">
             <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></div>
@@ -1476,14 +1700,14 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
         </div>
       </div>
 
-      <!-- ── 탭 4 · 관리자 (관리자만 표시) ── -->
+      <!-- ── 탭 4 · 👑 관리자 원클릭 (is_admin: true일 때만 DOM에 삽입됨) ── -->
       <div class="panel" data-panel="4" role="tabpanel" aria-labelledby="tab-4" id="panel-4" hidden>
         <div class="card admin-card">
           <div class="card-head">
-            <div class="ico ico-navy"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <div class="ico ico-navy" aria-hidden="true">👑</div>
             <div class="txt">
-              <h2>제주픽 짝꿍 관리</h2>
-              <span class="sub">가입·서명 현황을 확인하고 승인·중지 처리합니다</span>
+              <h2>👑 관리자 원클릭</h2>
+              <span class="sub">폰에서 1탭으로 승인 · 입금 확인 · 선물 발송을 처리합니다</span>
             </div>
             <span class="badge-ex" id="adminCount">0명</span>
           </div>
@@ -1491,8 +1715,25 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
             <span class="fine" style="margin-top:0">＊계약서 원본 PDF는 비공개 구글 드라이브 폴더에 있으며, 여기에는 상태만 표시됩니다.</span>
             <button type="button" class="btn-mini" id="btnAdminRefresh"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg><span>새로고침</span></button>
           </div>
-          <div class="admin-list" id="adminList"></div>
-          <div class="empty-state" id="adminEmpty" hidden><b>표시할 짝꿍이 없습니다</b>구글 계정으로 처음 로그인하면 여기에 자동 등록됩니다.</div>
+          <div class="admin-alert" id="adminAlert" role="alert" hidden></div>
+
+          <div class="admin-sec">
+            <h3 class="admin-sec-title"><span class="asec-num">1</span>짝꿍 승인 대기 <span class="asec-count" id="adminPartnersCount">0</span></h3>
+            <div class="admin-list" id="adminList"></div>
+            <div class="empty-state" id="adminEmpty" hidden><b>표시할 짝꿍이 없습니다</b>구글 계정으로 처음 로그인하면 여기에 자동 등록됩니다.</div>
+          </div>
+
+          <div class="admin-sec">
+            <h3 class="admin-sec-title"><span class="asec-num">2</span>매장 입금 확인 <span class="asec-count" id="adminStoresCount">0</span></h3>
+            <div class="admin-list" id="adminStores"></div>
+            <div class="empty-state" id="adminStoresEmpty" hidden><b>입금 확인할 매장이 없습니다</b>신규 매장 신청이 접수되면 여기에 표시됩니다.</div>
+          </div>
+
+          <div class="admin-sec">
+            <h3 class="admin-sec-title"><span class="asec-num">3</span>선물 발송 대기 <span class="asec-count" id="adminGiftsCount">0</span></h3>
+            <div class="admin-list" id="adminGifts"></div>
+            <div class="empty-state" id="adminGiftsEmpty" hidden><b>발송 대기 선물이 없습니다</b>짝꿍이 선물을 골라 신청하면 여기에 표시됩니다.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1515,6 +1756,24 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     <p class="foot-desc" style="margin-top:10px">계약·수당 문의: 제주픽 AI <b>010-3187-0118</b> (전화/문자)</p>
   </div>
 </footer>
+
+<!-- 동료 짝꿍 추천 감사 선물 · 품목 선택 모달 -->
+<div class="gift-modal-backdrop" id="giftModal" hidden>
+  <div class="gift-modal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+    <div class="gm-head">
+      <h3 id="giftModalTitle">🎁 선물 고르기</h3>
+      <button type="button" class="gm-close" id="giftModalClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="gm-sub" id="giftModalSub"></p>
+    <div class="gm-items" id="giftModalItems" role="radiogroup" aria-label="선물 품목 선택"></div>
+    <p class="gift-notice gm-notice">※ 안내된 선물 품목은 제휴·재고 및 시세 변동에 따라 사전 안내 후 주기적으로 변경될 수 있습니다.</p>
+    <div class="form-err" id="giftModalErr" role="alert"></div>
+    <div class="gm-actions">
+      <button type="button" class="btn gm-cancel" id="giftModalCancel">취소</button>
+      <button type="button" class="btn primary gm-submit" id="giftModalSubmit" disabled>신청하기</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1545,14 +1804,48 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
   var params = new URLSearchParams(location.search);
   var PREVIEW = params.get('preview') === '1' && (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
   var TOKEN_KEY = 'jp_partner_idtoken';
+  var PREF_KEY = 'jp_partner_pref';
+  var SEEN_REF_KEY = 'seen_referred_codes';
 
-  var app = { idToken: null, user: null, contract: null, stores: [], payouts: [], adminPartners: null, tab: '1', busy: false };
+  /* 동료 짝꿍 추천 감사 선물 품목 (가격·금액 숫자는 화면에 절대 표시하지 않습니다) */
+  var GIFT_ITEMS = {
+    referrer: [
+      '배스킨라빈스 파인트',
+      '버거킹 통새우·치즈와퍼 세트',
+      '버거킹 몬스터와퍼 세트',
+      '스타벅스 커피+샌드위치·케이크 세트',
+      '맘스터치 케이준떡강정 R'
+    ],
+    'new': [
+      '스타벅스 아메리카노/라떼 T',
+      '스타벅스 블렌디드·특선 음료 T',
+      '맥도날드 슈슈·더블치즈·더블불고기 세트',
+      '버거킹 와퍼주니어 세트'
+    ]
+  };
+
+  function cleanPref(v){
+    return String(v == null ? '' : v).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20);
+  }
+  var prefFromUrl = cleanPref(params.get('pref'));
+  var storedPref = '';
+  try { storedPref = cleanPref(localStorage.getItem(PREF_KEY)); } catch(e){ storedPref = ''; }
+  if (prefFromUrl){
+    storedPref = prefFromUrl;
+    try { localStorage.setItem(PREF_KEY, prefFromUrl); } catch(e){}
+  }
+  function clearPref(){
+    app.pref = '';
+    try { localStorage.removeItem(PREF_KEY); } catch(e){}
+  }
+
+  var app = { idToken: null, user: null, contract: null, stores: [], payouts: [], adminPartners: null, adminStores: null, adminGifts: null, adminLoading: false, gifts: [], referred: [], newReferredCodes: [], tab: '1', busy: false, pref: prefFromUrl || storedPref, giftModal: null, giftAlert: '' };
   var state = 'A';
   var toastTimer = null;
   var submitPdfFallback = null;
 
   function isConfigured(){ return CONFIG.GOOGLE_CLIENT_ID.indexOf('여기에') === -1 && CONFIG.APPS_SCRIPT_URL.indexOf('여기에') === -1 && CONFIG.GOOGLE_CLIENT_ID.length > 10 && CONFIG.APPS_SCRIPT_URL.length > 20; }
-  function isAdmin(){ return !!(app.user && app.user.role === 'admin'); }
+  function isAdmin(){ return !!(app.user && app.user.is_admin === true); }
   function toast(msg){
     var el = $('#toast'); if (!el) return;
     el.textContent = msg; el.classList.add('show');
@@ -1563,6 +1856,31 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
   function won(n){ n = num(n); return (Math.round(n)).toLocaleString('ko-KR') + '원'; }
   function num(v){ if (typeof v === 'number' && isFinite(v)) return v; var s = String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''); var n = parseFloat(s); return isFinite(n) ? n : 0; }
   function yn(v){ if (v === true) return 'Y'; if (v === false) return 'N'; var s = String(v == null ? '' : v).trim().toUpperCase(); return (s === 'Y' || s === 'TRUE' || s === '예' || s === '1') ? 'Y' : 'N'; }
+
+  /* ── 👑 관리자 탭/패널: partner_load.is_admin === true 일 때만 DOM에 존재하게 한다 ── */
+  var ADMIN_TAB_HTML = null, ADMIN_PANEL_HTML = null;
+  (function(){
+    var t0 = $('#tab-4'), p0 = $('#panel-4');
+    if (t0) ADMIN_TAB_HTML = t0.outerHTML;
+    if (p0) ADMIN_PANEL_HTML = p0.outerHTML;
+  })();
+  function ensureAdminNodes(show){
+    if (show){
+      if (!$('#tab-4') && ADMIN_TAB_HTML){
+        var t3 = $('#tab-3');
+        if (t3) t3.insertAdjacentHTML('afterend', ADMIN_TAB_HTML);
+      }
+      if (!$('#panel-4') && ADMIN_PANEL_HTML){
+        var p3 = $('#panel-3');
+        if (p3) p3.insertAdjacentHTML('afterend', ADMIN_PANEL_HTML);
+      }
+      var t = $('#tab-4'); if (t) t.hidden = false;
+    } else {
+      var tb = $('#tab-4'); if (tb && tb.parentNode) tb.parentNode.removeChild(tb);
+      var pl = $('#panel-4'); if (pl && pl.parentNode) pl.parentNode.removeChild(pl);
+    }
+  }
+  ensureAdminNodes(false);
 
   /* ── 세션 토큰 ── */
   function saveToken(t){ try { sessionStorage.setItem(TOKEN_KEY, t); } catch(e){} }
@@ -1612,9 +1930,16 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     $$('section.state').forEach(function(sec){ sec.hidden = sec.getAttribute('data-state') !== s; });
   }
   function showLogin(){
-    app.user = null; app.contract = null; app.stores = []; app.payouts = []; app.adminPartners = null;
+    app.user = null; app.contract = null; app.stores = []; app.payouts = []; app.adminPartners = null; app.adminStores = null; app.adminGifts = null; app.adminLoading = false; app.gifts = []; app.referred = []; app.newReferredCodes = []; app.giftAlert = '';
+    var jb0 = $('#referredJoinBanner'); if (jb0) jb0.hidden = true;
+    try { ensureAdminNodes(false); } catch(e){}
+    var md0 = $('#giftModal'); if (md0 && !md0.hidden){ md0.hidden = true; document.body.classList.remove('gift-modal-open'); app.giftModal = null; }
     showSection('A'); setHeader('A');
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  /* 명시적 [로그아웃] 버튼 클릭 핸들러에서만 google auto-select를 꺼서 계정 선택창을 다시 띄운다.
+     (토큰 만료·일반 showLogin 복귀 때는 auto-select로 1번에 통과) */
+  function disableGoogleAutoSelect(){
     if (!PREVIEW && window.google && google.accounts && google.accounts.id) {
       try { google.accounts.id.disableAutoSelect(); } catch(e){}
     }
@@ -1668,23 +1993,61 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
       paidAt: String(p.paid_at || p['정산일'] || '')
     };
   }
+  function normGift(g, idx){
+    g = g || {};
+    var roleRaw = String(g.role || g['역할'] || '').toLowerCase();
+    var role = (roleRaw.indexOf('ref') !== -1 || roleRaw.indexOf('추천인') !== -1) ? 'referrer'
+             : ((roleRaw.indexOf('new') !== -1 || roleRaw.indexOf('신규') !== -1) ? 'new' : '');
+    var st = String(g.status || g['상태'] || '').trim().toLowerCase();
+    if (st === '신청완료' || st === '신청 완료' || st === '발송대기' || st === '발송 대기' || st === 'requested') st = 'pending';
+    if (st === '발송완료' || st === '발송 완료' || st === 'done') st = 'sent';
+    if (st === '신청가능' || st === '가능') st = 'eligible';
+    var gid = String(g.gift_id || g.giftId || g['선물ID'] || g.id || '').trim();
+    if (!gid) gid = 'gift-' + (role || 'x') + '-' + (idx + 1);
+    return {
+      gift_id: gid,
+      role: role,
+      target_code: String(g.target_code || g['대상코드'] || ''),
+      target_name: String(g.target_name || g['대상이름'] || ''),
+      status: st,
+      item: String(g.item || g['품목'] || ''),
+      requested_at: String(g.requested_at || g.requestedAt || g['신청일시'] || ''),
+      sent_at: String(g.sent_at || g.sentAt || g['발송일시'] || '')
+    };
+  }
   function applyLoad(res){
     res = res || {};
     var p = res.partner || {};
     var status = String(res.status || 'pending');
-    var role = String(res.role || 'partner');
-    var signed = (p.contract_signed === true || p.contract_signed === 'Y' || p.contract_signed === 'true' || status === 'contracted' || status === 'approved');
-    var copy = yn(p.copy_downloaded != null ? p.copy_downloaded : (p.copydownloaded != null ? p.copydownloaded : 'N'));
+    /* 👑 관리자 권한은 partner_load 응답의 is_admin === true 일 때만 인정한다(false/없음이면 관리자 탭·버튼 자체를 DOM에 두지 않음) */
+    var isAdminFlag = (res.is_admin === true || res.isAdmin === true);
+    var role = isAdminFlag ? 'admin' : String(res.role || 'partner');
+    var cObj = res.contract || {};
+    var signedFlag = (p.contract_signed === true || p.contract_signed === 'Y' || p.contract_signed === 'true' || p.contract_signed === '예' || cObj.signed === true);
+    var signed = (signedFlag || status === 'contracted' || status === 'approved');
+    var contractId = p.contract_id || p.contractId || cObj.contract_id || '';
+    var hasContractRaw = (p.has_contract !== undefined) ? p.has_contract : ((res.has_contract !== undefined) ? res.has_contract : cObj.has_contract);
+    var hasContractFlag = (hasContractRaw === true || hasContractRaw === 'Y' || hasContractRaw === 'true' || hasContractRaw === '예' || hasContractRaw === 1);
+    /* 실제 저장된 계약서(계약 ID 또는 서명·보유 플래그)가 있을 때만 다운로드 배너·내 계약서 보기를 노출한다. 수기 등록 계정은 배너 없음 */
+    var hasContract = !!(contractId || signedFlag || hasContractFlag);
+    var copyRaw = p.copy_downloaded != null ? p.copy_downloaded : (p.copydownloaded != null ? p.copydownloaded : 'N');
+    var downloadedFlag = (p.downloaded === true || p.downloaded === 'Y' || p.downloaded === 'true' || p.downloaded === 1);
+    var copy = (downloadedFlag || yn(copyRaw) === 'Y') ? 'Y' : 'N';
     app.user = {
       name: p.name || '', email: String(p.email || '').toLowerCase(), phone: p.phone || '',
       bank_name: p.bank_name || '', bank_account: p.bank_account || '', account_holder: p.account_holder || '',
       code: p.code || '', approved_at: p.approved_at || '', registered_at: p.registered_at || '',
-      status: status, role: role, signed: signed, copy_downloaded: copy
+      status: status, role: role, is_admin: isAdminFlag, signed: signed, copy_downloaded: copy
     };
-    app.contract = { signed: signed, contract_id: p.contract_id || '', signed_at: p.signed_at || '', copy_downloaded: copy };
+    app.contract = { signed: signed, has_contract: hasContract, contract_id: contractId, signed_at: p.signed_at || '', copy_downloaded: copy };
     app.stores = (res.stores || []).map(normStore);
     app.payouts = (res.payouts || []).map(normPayout);
+    app.gifts = (res.gifts || []).map(normGift);
+    app.referred = (res.referred_partners || res.referredPartners || []).map(normReferred);
     app.adminPartners = (res.admin && res.admin.partners) ? res.admin.partners : (res.partners ? res.partners : null);
+    app.adminStores = (res.admin && res.admin.stores) ? res.admin.stores : (res.admin_stores ? res.admin_stores : null);
+    app.adminGifts = (res.admin && res.admin.gifts) ? res.admin.gifts : (res.admin_gifts ? res.admin_gifts : null);
+    if (isAdminFlag){ app.adminPartners = null; app.adminStores = null; app.adminGifts = null; app.adminLoading = false; }
 
     if (role === 'admin') { renderC(); return; }
     if (status === 'suspended') { showB('suspended'); return; }
@@ -1703,7 +2066,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
   }
   function mountGIS(){
     try {
-      google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: onGoogleCredential, auto_select: false, cancel_on_tap_outside: true, ux_mode: 'popup' });
+      google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: onGoogleCredential, auto_select: true, cancel_on_tap_outside: true, ux_mode: 'popup' });
       var box = $('#gisButton');
       var w = Math.max(240, Math.min(360, box.clientWidth || 320));
       google.accounts.id.renderButton(box, { type: 'standard', theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', width: w });
@@ -1745,6 +2108,8 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     $('#fEmail').value = email;
     if (!$('#fName').value) $('#fName').value = app.user.name || '';
     if (!$('#fHolder').value) $('#fHolder').value = $('#fName').value || '';
+    var refEl = $('#fRef');
+    if (refEl && !refEl.value && app.pref) refEl.value = app.pref;
     hideFormErr();
     setTimeout(function(){ sig.setup(); }, 30);
   }
@@ -1822,15 +2187,18 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
       account_holder: d.holder,
       signature_data_url: d.sig,
       agreed_terms: true,
-      contract_version: CONFIG.CONTRACT_VERSION
+      contract_version: CONFIG.CONTRACT_VERSION,
+      referred_by: ($('#fRef') ? cleanPref($('#fRef').value) : '')
     }).then(function(res){
       app.busy = false; setSubmitBusy(false);
+      clearPref();
+      if ($('#fRef')) $('#fRef').value = '';
       submitPdfFallback = { b64: res.pdf_base64 || '', filename: res.filename || '' };
       app.user.signed = true; app.user.status = 'contracted';
       app.user.copy_downloaded = yn(res.copy_downloaded != null ? res.copy_downloaded : 'N');
       app.user.name = d.name; app.user.phone = d.phone;
       app.user.bank_name = d.bank; app.user.bank_account = d.acct; app.user.account_holder = d.holder;
-      app.contract = { signed: true, contract_id: res.contract_id || '', signed_at: '', copy_downloaded: app.user.copy_downloaded };
+      app.contract = { signed: true, has_contract: true, contract_id: res.contract_id || '', signed_at: '', copy_downloaded: app.user.copy_downloaded };
       showB('signed');
       toast('위촉 계약서 서명이 완료되었습니다');
     }).catch(function(err){
@@ -1853,11 +2221,32 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
   }
   function updateDownloadUI(){
     var signed = !!(app.contract && app.contract.signed);
+    var hasContract = !!(app.contract && (app.contract.has_contract || app.contract.contract_id));
     var done = !!(app.user && app.user.copy_downloaded === 'Y');
-    var dlCard = $('#bSignedDl'); if (dlCard) dlCard.hidden = done;
-    var doneBox = $('#bSignedDone'); if (doneBox) doneBox.hidden = !done;
-    var banner = $('#cDownloadBanner'); if (banner) banner.hidden = !(signed && !done);
-    var foot = $('#footContractLink'); if (foot) foot.hidden = !signed;
+    var dlCard = $('#bSignedDl'); if (dlCard) dlCard.hidden = done || !hasContract;
+    var doneBox = $('#bSignedDone'); if (doneBox) doneBox.hidden = !done || !hasContract;
+    var banner = $('#cDownloadBanner'); if (banner) banner.hidden = !(hasContract && !done);
+    var foot = $('#footContractLink'); if (foot) foot.hidden = !hasContract;
+    var errBox = $('#cDownloadErr');
+    if (errBox && (!hasContract || done)){ errBox.hidden = true; errBox.textContent = ''; }
+  }
+  function contractPdfErrorMessage(err){
+    var d = (err && err.data) || {};
+    var raw = String((err && err.message) || d.error || d.message || '');
+    if (/contract\s*not\s*found|not\s*found|찾을 수 없|파일이\s*없/i.test(raw)){
+      return '아직 저장된 계약서 파일이 없습니다. 문의: ' + CONFIG.CONTACT_PHONE;
+    }
+    var trimmed = raw.trim();
+    if (!trimmed) return '계약서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. 문의: ' + CONFIG.CONTACT_PHONE;
+    /* 영문 서버 오류 메시지는 그대로 노출하지 않고 쉬운 한국어 안내로 바꿔 보여 준다 */
+    if (!/[가-힣]/.test(trimmed)) return '계약서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. 문의: ' + CONFIG.CONTACT_PHONE;
+    return trimmed;
+  }
+  function setDownloadErr(msg){
+    var el = $('#cDownloadErr');
+    if (!el) return;
+    if (msg){ el.textContent = msg; el.hidden = false; }
+    else { el.textContent = ''; el.hidden = true; }
   }
 
   function base64ToBlob(b64, type){
@@ -1889,7 +2278,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
   }
   function onDownloadPdf(btn){
     if (app.busy) return;
-    app.busy = true; setBtnBusy(btn, true);
+    app.busy = true; setBtnBusy(btn, true); setDownloadErr('');
     api('partner_contract_pdf', { id_token: app.idToken }).then(function(res){
       saveFile(res.pdf_base64, res.filename);
       app.user.copy_downloaded = yn(res.copy_downloaded != null ? res.copy_downloaded : 'Y');
@@ -1905,7 +2294,9 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
         return;
       }
       app.busy = false; setBtnBusy(btn, false);
-      toast((err && err.message) ? err.message : '계약서를 불러오지 못했습니다. 다시 시도해 주세요.');
+      var msg = contractPdfErrorMessage(err);
+      setDownloadErr(msg);
+      toast(msg);
     });
   }
 
@@ -1936,6 +2327,8 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     $('#cHello').textContent = app.user.name || '짝꿍';
     $('#cStatusPill').textContent = isAdmin() ? '관리자' : '승인 완료';
 
+    var isAdm = isAdmin();
+    ensureAdminNodes(isAdm);
     var code = app.user.code || '';
     $('#cCodePill').hidden = !code;
     if (code) {
@@ -1949,15 +2342,17 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     $('#copyCode').style.display = code ? '' : 'none';
     $('#refBar').hidden = !code || isAdm;
 
-    var isAdm = isAdmin();
     var tabs = $('#tabsBar');
     tabs.classList.toggle('tabs4', isAdm);
     tabs.classList.toggle('tabs3', !isAdm);
-    $('#tab-4').hidden = !isAdm;
+    var tab4 = $('#tab-4'); if (tab4) tab4.hidden = !isAdm;
 
     updateDownloadUI();
     renderStores();
     renderPayouts();
+    renderGifts();
+    renderReferred();
+    renderJoinBanner();
 
     if (app.tab === '4' && !isAdm) app.tab = '1';
     setTab(app.tab);
@@ -2061,64 +2456,740 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     });
   }
 
-  /* ── 관리자 탭 ── */
-  function loadAdminList(){
-    if (PREVIEW){ app.adminPartners = (window.__mockPartners || []).slice(); renderAdmin(); return; }
-    api('partner_admin_list', { id_token: app.idToken }).then(function(res){
-      app.adminPartners = res.partners || [];
-      renderAdmin();
-    }).catch(function(err){ toast(err.message || '목록을 불러오지 못했습니다'); });
+  /* ── 동료 짝꿍 추천 감사 선물 ── */
+  /* 이름 마스킹(방어적): 가운데 글자 * + ' 님'  (김철수→김*수 님, 김수→김* 님, 남궁철수→남궁*수 님, John→J*n 님) */
+  function maskName(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return '';
+    var hasNim = /님$/.test(s);
+    var base = hasNim ? s.replace(/\s*님$/, '').trim() : s;
+    if (!base) return hasNim ? s : '';
+    if (base.indexOf('*') !== -1) return base + ' 님';
+    function chars(w){ try { return Array.from(w); } catch(e){ return w.split(''); } }
+    function maskKo(w){
+      var c = chars(String(w).replace(/\s+/g, ''));
+      var n = c.length;
+      if (n <= 0) return '';
+      if (n === 1) return c[0];
+      if (n === 2) return c[0] + '*';
+      var head = Math.floor(n / 2);
+      return c.slice(0, head).join('') + '*' + c[n - 1];
+    }
+    function maskWord(w){
+      var c = chars(w);
+      var n = c.length;
+      if (n <= 0) return '';
+      if (n === 1) return c[0];
+      if (n === 2) return c[0] + '*';
+      return c[0] + '*' + c[n - 1];
+    }
+    var hasHangul = /[\uAC00-\uD7A3]/.test(base);
+    var masked;
+    if (hasHangul) masked = maskKo(base);
+    else if (/\s/.test(base)) masked = base.split(/\s+/).map(maskWord).join(' ');
+    else masked = maskWord(base);
+    return masked + ' 님';
   }
+  function findGift(id){
+    var list = app.gifts || [];
+    for (var i = 0; i < list.length; i++){ if (list[i].gift_id === id) return list[i]; }
+    return null;
+  }
+  function findReferredByGift(giftId){
+    var list = app.referred || [];
+    for (var i = 0; i < list.length; i++){ if (list[i].gift_id && list[i].gift_id === giftId) return list[i]; }
+    return null;
+  }
+  function giftRoleLabel(g){
+    return g.role === 'referrer' ? '추천인 선물' : (g.role === 'new' ? '신규 짝꿍 선물' : '감사 선물');
+  }
+  function giftRoleClass(g){ return g.role === 'referrer' ? 'gift-role-ref' : 'gift-role-new'; }
+  function giftWhoText(g){
+    var raw = g.target_name || '';
+    var name = raw ? maskName(raw) : (g.target_code || '신규 짝꿍');
+    return '대상 신규 짝꿍: ' + name;
+  }
+  function nowLocalText(){
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function giftPickButton(g, cls){
+    var b = ce('button', cls || 'gift-pick-btn', '🎁 선물 고르기');
+    b.type = 'button';
+    b.setAttribute('data-gift-id', g.gift_id);
+    b.setAttribute('data-gift-role', g.role || '');
+    b.addEventListener('click', function(){ openGiftModal(g.gift_id); });
+    return b;
+  }
+  function giftCardItem(g){
+    var card = ce('div', 'gift-item gift-item-' + (g.status || 'locked'));
+    card.setAttribute('data-gift-id', g.gift_id);
+    card.setAttribute('data-gift-status', g.status || '');
+    card.setAttribute('data-gift-role', g.role || '');
+
+    var top = ce('div', 'gift-item-top');
+    var info = ce('div', 'gift-item-info');
+    info.appendChild(ce('span', 'gift-role ' + giftRoleClass(g), giftRoleLabel(g)));
+    info.appendChild(ce('b', 'gift-who', giftWhoText(g)));
+    info.appendChild(ce('span', 'gift-id', '선물 번호 ' + g.gift_id));
+    top.appendChild(info);
+    if (g.status === 'pending') top.appendChild(ce('span', 'gift-badge badge-pending', '신청 완료 (발송 대기)'));
+    else if (g.status === 'sent') top.appendChild(ce('span', 'gift-badge badge-sent', '✅ 발송 완료'));
+    else if (g.status === 'eligible') top.appendChild(ce('span', 'gift-badge badge-eligible', '선물 선택 가능'));
+    card.appendChild(top);
+
+    var det = ce('div', 'gift-detail');
+    if (g.status === 'eligible'){
+      det.appendChild(ce('span', 'gift-detail-txt', '아직 선물을 고르지 않았습니다. 아래 버튼을 눌러 품목을 선택해 주세요.'));
+      card.appendChild(det);
+      var act = ce('div', 'gift-item-act');
+      act.appendChild(giftPickButton(g, 'gift-pick-btn card-btn'));
+      card.appendChild(act);
+    } else if (g.status === 'pending'){
+      det.appendChild(ce('span', '', '선택 품목: '));
+      det.appendChild(ce('b', 'gift-chosen', g.item || '—'));
+      det.appendChild(ce('span', '', '신청 일시: ' + (g.requested_at || '—')));
+      card.appendChild(det);
+      var lock = ce('button', 'gift-lock-btn card-btn is-locked', '🔒 신청 완료');
+      lock.type = 'button'; lock.disabled = true;
+      lock.setAttribute('aria-disabled', 'true');
+      card.appendChild(lock);
+    } else if (g.status === 'sent'){
+      det.appendChild(ce('span', '', '선택 품목: '));
+      det.appendChild(ce('b', 'gift-chosen', g.item || '—'));
+      det.appendChild(ce('span', '', '발송 일시: ' + (g.sent_at || '—')));
+      card.appendChild(det);
+    } else {
+      det.appendChild(ce('span', 'gift-detail-txt', '현재 상태를 확인 중입니다.'));
+      card.appendChild(det);
+    }
+    return card;
+  }
+  function renderGifts(){
+    var list = app.gifts || [];
+    var elig = list.filter(function(g){ return g.status === 'eligible'; });
+
+    var spot = $('#giftSpotlight'), spotList = $('#giftSpotlightList');
+    if (spot && spotList){
+      spotList.innerHTML = '';
+      spot.hidden = elig.length === 0;
+      elig.forEach(function(g){
+        var row = ce('div', 'gift-spot-item');
+        row.setAttribute('data-gift-id', g.gift_id);
+        var info = ce('div', 'gift-spot-info');
+        info.appendChild(ce('span', 'gift-role ' + giftRoleClass(g), giftRoleLabel(g)));
+        info.appendChild(ce('b', '', giftWhoText(g)));
+        row.appendChild(info);
+        row.appendChild(giftPickButton(g, 'gift-pick-btn spot-btn'));
+        spotList.appendChild(row);
+      });
+    }
+
+    var area = $('#giftStateArea');
+    if (area){
+      area.innerHTML = '';
+      if (!list.length){
+        var emp = ce('div', 'gift-empty');
+        emp.appendChild(ce('b', '', '아직 신청 가능한 감사 선물이 없습니다'));
+        emp.appendChild(document.createTextNode('첫 유료 매장 1건 성사 시 자동으로 [선물 고르기] 버튼이 열립니다'));
+        area.appendChild(emp);
+      } else {
+        list.forEach(function(g){ area.appendChild(giftCardItem(g)); });
+      }
+    }
+
+    var al = $('#giftAlert');
+    if (al){
+      if (app.giftAlert){ al.textContent = app.giftAlert; al.hidden = false; }
+      else { al.textContent = ''; al.hidden = true; }
+    }
+  }
+
+  /* ── 🤝 동료 짝꿍 · 선물 (referred_partners[] 상시 목록 + 합류 1회 배너) ── */
+  function normGiftStatus(st){
+    var s = String(st == null ? '' : st).trim().toLowerCase();
+    if (s === 'sent' || s === '발송완료' || s === '발송 완료' || s === 'done') return 'sent';
+    if (s === 'pending' || s === '신청완료' || s === '신청 완료' || s === '발송대기' || s === '발송 대기' || s === 'requested') return 'pending';
+    if (s === 'eligible' || s === '신청가능' || s === '신청 가능' || s === '가능') return 'eligible';
+    return 'locked';
+  }
+  function truthyFlag(v){
+    if (v === true || v === 1) return true;
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    return s === 'y' || s === 'true' || s === '1' || s === '예' || s === 'yes';
+  }
+  function normReferred(rp, idx){
+    rp = rp || {};
+    var code = String(rp.partner_code || rp.partnerCode || rp.code || rp['짝꿍코드'] || rp['추천코드'] || '').trim();
+    var stRaw = String(rp.gift_status || rp.giftStatus || rp.status || rp['상태'] || '').trim();
+    var st = normGiftStatus(stRaw);
+    var sentAt = String(rp.sent_at || rp.sentAt || rp['발송일시'] || '').trim();
+    var reqAt = String(rp.requested_at || rp.requestedAt || rp['신청일시'] || '').trim();
+    var item = String(rp.item || rp['품목'] || '').trim();
+    if (!stRaw){
+      if (sentAt) st = 'sent';
+      else if (reqAt || item) st = 'pending';
+      else if (truthyFlag(rp.first_paid !== undefined ? rp.first_paid : rp['첫입금확인'])) st = 'eligible';
+      else st = 'locked';
+    }
+    return {
+      partner_code: code || ('rp-' + (idx + 1)),
+      has_code: !!code,
+      name: String(rp.name || rp['이름'] || rp.partner_name || rp['짝꿍명'] || '').trim(),
+      joined_at: String(rp.joined_at || rp.joinedAt || rp['합류일'] || rp['합류일시'] || '').trim(),
+      first_paid: String(rp.first_paid !== undefined ? rp.first_paid : (rp['첫입금확인'] !== undefined ? rp['첫입금확인'] : '')).trim(),
+      gift_id: String(rp.gift_id || rp.giftId || rp['선물ID'] || '').trim(),
+      gift_status: st,
+      item: item,
+      requested_at: reqAt,
+      sent_at: sentAt
+    };
+  }
+  function renderReferred(){
+    var box = $('#referredList'); if (!box) return;
+    var list = app.referred || [];
+    box.innerHTML = '';
+    if (!list.length){
+      box.appendChild(ce('p', 'ref-empty', '아직 합류한 동료 짝꿍이 없습니다.'));
+      return;
+    }
+    list.forEach(function(rp, i){
+      var item = ce('div', 'ref-item ref-item-' + rp.gift_status);
+      item.setAttribute('data-ref-code', rp.partner_code || ('rp-' + (i + 1)));
+      item.setAttribute('data-ref-status', rp.gift_status);
+      if (rp.gift_id) item.setAttribute('data-ref-gift-id', rp.gift_id);
+
+      var top = ce('div', 'ref-top');
+      var who = ce('div', 'ref-who');
+      who.appendChild(ce('b', 'ref-name', maskName(rp.name) || '동료 짝꿍'));
+      var meta = ce('div', 'ref-meta');
+      if (rp.joined_at) meta.appendChild(ce('span', 'ref-joined', '합류일 ' + rp.joined_at));
+      if (meta.childNodes.length) who.appendChild(meta);
+      top.appendChild(who);
+      if (rp.gift_status === 'sent'){
+        top.appendChild(ce('span', 'ref-badge ref-badge-sent', '✅ ' + (rp.item || '선물') + ' 발송 완료'));
+      } else if (rp.gift_status === 'pending'){
+        top.appendChild(ce('span', 'ref-badge ref-badge-pending', '발송 대기'));
+      } else if (rp.gift_status === 'eligible'){
+        top.appendChild(ce('span', 'ref-badge ref-badge-eligible', '선물 선택 가능'));
+      } else {
+        top.appendChild(ce('span', 'ref-badge ref-badge-locked', '입금 확인 전'));
+      }
+      item.appendChild(top);
+
+      var det = ce('div', 'ref-detail');
+      if (rp.gift_status === 'eligible'){
+        det.appendChild(ce('span', 'ref-detail-txt', '첫 유료 매장 입금이 확인되어 선물을 고를 수 있습니다.'));
+        item.appendChild(det);
+        var bp = ce('button', 'gift-pick-btn card-btn ref-btn ref-pick-btn', '🎁 선물 고르기');
+        bp.type = 'button';
+        bp.setAttribute('data-ref-gift-id', rp.gift_id || '');
+        bp.setAttribute('data-ref-code', rp.partner_code || '');
+        bp.addEventListener('click', function(){
+          if (!rp.gift_id) return;
+          openGiftModal(rp.gift_id, rp);
+        });
+        item.appendChild(bp);
+      } else if (rp.gift_status === 'pending'){
+        if (rp.item){ det.appendChild(ce('span', '', '선택 품목: ')).appendChild(ce('b', 'gift-chosen', rp.item)); }
+        if (rp.requested_at) det.appendChild(ce('span', '', '신청 일시: ' + rp.requested_at));
+        item.appendChild(det);
+        var lk = ce('button', 'gift-lock-btn ref-btn is-locked', '🔒 신청 완료');
+        lk.type = 'button'; lk.disabled = true; lk.setAttribute('aria-disabled', 'true');
+        item.appendChild(lk);
+      } else if (rp.gift_status === 'sent'){
+        if (rp.item){ det.appendChild(ce('span', '', '선택 품목: ')).appendChild(ce('b', 'gift-chosen', rp.item)); }
+        if (rp.sent_at) det.appendChild(ce('span', '', '발송 일시: ' + rp.sent_at));
+        item.appendChild(det);
+      } else {
+        det.appendChild(ce('span', 'ref-cheer', '함께 챙겨서 선물 받아 가세요!'));
+        item.appendChild(det);
+        var ap = ce('button', 'gift-lock-btn ref-btn ref-apply-btn', '🎁 선물 신청');
+        ap.type = 'button'; ap.disabled = true; ap.setAttribute('aria-disabled', 'true');
+        ap.setAttribute('data-ref-apply', rp.partner_code || '');
+        item.appendChild(ap);
+      }
+      box.appendChild(item);
+    });
+  }
+  function readSeenReferredCodes(){
+    try {
+      var raw = localStorage.getItem(SEEN_REF_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.map(function(x){ return String(x); });
+    } catch(e){ return []; }
+  }
+  function writeSeenReferredCodes(arr){
+    try { localStorage.setItem(SEEN_REF_KEY, JSON.stringify(arr)); } catch(e){}
+  }
+  function renderJoinBanner(){
+    var banner = $('#referredJoinBanner'); if (!banner) return;
+    var seen = readSeenReferredCodes();
+    var codes = [], names = [];
+    (app.referred || []).forEach(function(rp){
+      if (!rp.has_code || !rp.partner_code) return;
+      if (seen.indexOf(rp.partner_code) !== -1) return;
+      if (codes.indexOf(rp.partner_code) === -1){
+        codes.push(rp.partner_code);
+        names.push(maskName(rp.name));
+      }
+    });
+    app.newReferredCodes = codes;
+    var who = $('#refJoinWho');
+    if (!codes.length){
+      banner.hidden = true;
+      if (who) who.textContent = '';
+      return;
+    }
+    if (who) who.textContent = '새로 합류: ' + names.filter(function(x){ return !!x; }).join(', ');
+    banner.hidden = false;
+  }
+  function dismissJoinBanner(){
+    var seen = readSeenReferredCodes();
+    (app.newReferredCodes || []).forEach(function(c){ if (seen.indexOf(c) === -1) seen.push(c); });
+    writeSeenReferredCodes(seen);
+    app.newReferredCodes = [];
+    renderJoinBanner();
+  }
+  function showGiftModalErr(msg){
+    var el = $('#giftModalErr'); if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('show', !!msg);
+  }
+  function openGiftModal(giftId, fallbackRp){
+    var g = findGift(giftId);
+    if ((!g || g.status !== 'eligible') && fallbackRp && fallbackRp.gift_status === 'eligible'){
+      g = { gift_id: giftId, role: 'referrer', target_code: fallbackRp.partner_code || '', target_name: fallbackRp.name || '', status: 'eligible', item: '', requested_at: '', sent_at: '' };
+    }
+    if (!g || g.status !== 'eligible') return;
+    var items = GIFT_ITEMS[g.role] || [];
+    if (!items.length) return;
+    app.giftAlert = '';
+    app.giftModal = { giftId: g.gift_id, role: g.role, busy: false };
+    $('#giftModalTitle').textContent = g.role === 'referrer' ? '🎁 추천인 선물 고르기' : '🎁 신규 짝꿍 선물 고르기';
+    $('#giftModalSub').textContent = giftRoleLabel(g) + ' · ' + giftWhoText(g) + ' · ' + items.length + '종 중 1가지 선택';
+    var box = $('#giftModalItems');
+    box.innerHTML = '';
+    items.forEach(function(item, idx){
+      var lab = ce('label', 'gm-item');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = 'giftItem'; inp.value = String(idx);
+      inp.addEventListener('change', function(){
+        if (app.giftModal && !app.giftModal.busy){ $('#giftModalSubmit').disabled = false; showGiftModalErr(''); }
+      });
+      lab.appendChild(inp);
+      lab.appendChild(ce('span', 'gm-item-txt', item));
+      box.appendChild(lab);
+    });
+    showGiftModalErr('');
+    var btn = $('#giftModalSubmit');
+    btn.disabled = true; btn.innerHTML = '신청하기';
+    $('#giftModalClose').disabled = false; $('#giftModalCancel').disabled = false;
+    var md = $('#giftModal');
+    md.hidden = false;
+    document.body.classList.add('gift-modal-open');
+    try { md.scrollTop = 0; } catch(e){}
+    setTimeout(function(){ try { var first = box.querySelector('input'); if (first) first.focus(); } catch(e){} }, 30);
+  }
+  function closeGiftModal(){
+    var md = $('#giftModal'); if (!md) return;
+    md.hidden = true;
+    document.body.classList.remove('gift-modal-open');
+    app.giftModal = null;
+    renderGifts();
+    renderReferred();
+  }
+  function isDuplicateGiftError(err){
+    if (!err) return false;
+    var d = err.data || {};
+    var code = String(d.error || d.code || d.message || err.message || '').toLowerCase();
+    return d.status === 409 || d.duplicate === true || code === 'duplicate' || code.indexOf('duplicate') !== -1 || /이미.*신청|이미.*완료/.test(code);
+  }
+  function syncAfterGiftDuplicate(giftId, item){
+    api('partner_load', { id_token: app.idToken }).then(function(res){
+      applyLoad(res);
+      closeGiftModal();
+      toast('이미 신청이 완료된 선물입니다 · 최신 상태로 새로고침했습니다');
+    }).catch(function(){
+      var g = findGift(giftId);
+      if (g){ g.status = 'pending'; if (!g.item) g.item = item; if (!g.requested_at) g.requested_at = nowLocalText(); }
+      var rp0 = findReferredByGift(giftId);
+      if (rp0){ rp0.gift_status = 'pending'; if (!rp0.item) rp0.item = item; if (!rp0.requested_at) rp0.requested_at = nowLocalText(); }
+      closeGiftModal();
+      toast('이미 신청이 완료된 선물입니다');
+    });
+  }
+  function submitGift(){
+    var gm = app.giftModal;
+    if (!gm || gm.busy) return;
+    var sel = document.querySelector('#giftModalItems input[name="giftItem"]:checked');
+    if (!sel){ showGiftModalErr('받으실 선물 품목을 하나 선택해 주세요.'); return; }
+    var item = (GIFT_ITEMS[gm.role] || [])[parseInt(sel.value, 10)] || '';
+    if (!item){ showGiftModalErr('선물 품목을 확인할 수 없습니다.'); return; }
+    gm.busy = true;
+    var btn = $('#giftModalSubmit');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-spin"></span>신청 중…';
+    $$('#giftModalItems input[name="giftItem"]').forEach(function(i){ i.disabled = true; });
+    $('#giftModalCancel').disabled = true; $('#giftModalClose').disabled = true;
+    api('partner_gift_submit', { id_token: app.idToken, gift_id: gm.giftId, item: item }).then(function(res){
+      var reqAt = (res && (res.requested_at || res.requestedAt)) || ((res && res.gift && (res.gift.requested_at || res.gift.requestedAt)) || nowLocalText());
+      var g = findGift(gm.giftId);
+      if (g){
+        g.status = 'pending';
+        g.item = item;
+        g.requested_at = reqAt;
+      }
+      var rp = findReferredByGift(gm.giftId);
+      if (rp){
+        rp.gift_status = 'pending';
+        rp.item = item;
+        rp.requested_at = reqAt;
+      }
+      gm.busy = false;
+      closeGiftModal();
+      toast('선물 신청이 완료되었습니다 · 발송 대기');
+    }).catch(function(err){
+      gm.busy = false;
+      if (isDuplicateGiftError(err)){
+        showGiftModalErr('이미 신청이 완료된 선물입니다. 최신 상태로 다시 불러옵니다.');
+        app.giftAlert = '이미 신청이 완료된 선물입니다. 상태를 새로고침했습니다.';
+        syncAfterGiftDuplicate(gm.giftId, item);
+        return;
+      }
+      btn.disabled = false;
+      btn.innerHTML = '신청하기';
+      $$('#giftModalItems input[name="giftItem"]').forEach(function(i){ i.disabled = false; });
+      $('#giftModalCancel').disabled = false; $('#giftModalClose').disabled = false;
+      var raw = (err && err.message) ? String(err.message) : '';
+      var msg = (raw && raw.toLowerCase().indexOf('duplicate') === -1) ? raw : '선물 신청에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+      showGiftModalErr(msg);
+      toast(msg);
+    });
+  }
+
+  /* ── 👑 관리자 원클릭 탭 (partner_admin_list → 3개 섹션 + 3종 액션) ── */
+  function normAdminStatus(st){
+    var s = String(st == null ? '' : st).trim().toLowerCase();
+    if (s === 'approved' || s === '승인완료' || s === '승인') return 'approved';
+    if (s === 'contracted' || s === '계약완료') return 'contracted';
+    if (s === 'suspended' || s === '중지') return 'suspended';
+    return 'pending';
+  }
+  function normAdminPartner(p){
+    p = p || {};
+    var cs = (p.contract_signed === true || p.contract_signed === 'Y' || p.contract_signed === 'true' || p.contract_signed === '서명완료' || p['계약서서명'] === 'Y' || p['계약서서명'] === true);
+    return {
+      name: String(p.name || p['이름'] || '').trim(),
+      email: String(p.email || p['이메일'] || '').trim().toLowerCase(),
+      phone: String(p.phone || p['연락처'] || '').trim(),
+      code: String(p.code || p.partner_code || p['추천코드'] || '').trim(),
+      registered_at: String(p.registered_at || p.applied_at || p['신청일'] || p['등록일'] || ''),
+      approved_at: String(p.approved_at || p['승인일'] || ''),
+      contract_signed: cs,
+      status: normAdminStatus(p.status || p['상태'] || 'pending')
+    };
+  }
+  function normAdminStore(s){
+    s = s || {};
+    var paidRaw = (s.paid !== undefined) ? s.paid : (s['입금확인'] !== undefined ? s['입금확인'] : s['입금확인여부']);
+    return {
+      store_id: String(s.store_id || s.storeId || s.id || s['매장ID'] || s['접수ID'] || ''),
+      store_name: String(s.store_name || s.storeName || s['매장명'] || s.name || '매장').trim(),
+      partner_name: String(s.partner_name || s.partnerName || s['담당짝꿍'] || s['파트너명'] || s['파트너이름'] || '').trim(),
+      partner_code: String(s.partner_code || s.partnerCode || s['파트너코드'] || '').trim(),
+      plan: String(s.plan || s['요금제'] || '').trim(),
+      status: String(s.status || s['상태'] || '').trim(),
+      eligible: yn(s.eligible != null ? s.eligible : (s['수당대상여부'] != null ? s['수당대상여부'] : 'N')),
+      paid: (paidRaw === true || paidRaw === 'true' || yn(paidRaw) === 'Y')
+    };
+  }
+  function normAdminGift(g){
+    g = g || {};
+    var roleRaw = String(g.role || g['역할'] || g['구분'] || '').toLowerCase();
+    var role = (roleRaw.indexOf('ref') !== -1 || roleRaw.indexOf('추천인') !== -1) ? 'referrer'
+             : ((roleRaw.indexOf('new') !== -1 || roleRaw.indexOf('신규') !== -1) ? 'new' : '');
+    var st = String(g.status || g['상태'] || '').trim().toLowerCase();
+    if (st === '신청완료' || st === '신청 완료' || st === '발송대기' || st === '발송 대기' || st === 'requested') st = 'pending';
+    if (st === '발송완료' || st === '발송 완료' || st === 'done') st = 'sent';
+    if (!st) st = 'pending';
+    return {
+      gift_id: String(g.gift_id || g.giftId || g['선물ID'] || g.id || ''),
+      eligibility_id: String(g.eligibility_id || g.eligibilityId || g['자격_ID'] || g['자격ID'] || g.gift_id || g['선물ID'] || ''),
+      role: role,
+      name: String(g.target_name || g.name || g['이름'] || g['대상이름'] || g['신규짝꿍명'] || '').trim(),
+      phone: String(g.phone || g.target_phone || g['연락처'] || '').trim(),
+      item: String(g.item || g['품목'] || '').trim(),
+      requested_at: String(g.requested_at || g.requestedAt || g['신청일시'] || ''),
+      sent_at: String(g.sent_at || g.sentAt || g['발송일시'] || ''),
+      status: st
+    };
+  }
+  function setAdminAlert(msg, kind){
+    var el = $('#adminAlert'); if (!el) return;
+    if (!msg){ el.textContent = ''; el.hidden = true; el.className = 'admin-alert'; return; }
+    el.textContent = msg; el.hidden = false; el.className = 'admin-alert ' + (kind === 'info' ? 'is-info' : 'is-err');
+  }
+  function adminErrorMessage(err, fallback){
+    var d = (err && err.data) || {};
+    var raw = String((err && err.message) || d.error || d.message || '').trim();
+    if (/admin|forbidden|unauthor|권한|관리자/i.test(raw)) return '관리자 권한이 없습니다. 관리자 계정으로 다시 로그인해 주세요.';
+    if (/already|이미|duplicate/i.test(raw)) return '이미 처리된 항목입니다. 목록을 새로고침했습니다.';
+    if (!raw || !/[가-힣]/.test(raw)) return fallback + ' 문의: ' + CONFIG.CONTACT_PHONE;
+    return raw;
+  }
+  function lockAdminBtn(btn, text){
+    if (!btn) return;
+    btn.setAttribute('data-busy', '1');
+    btn.disabled = true;
+    if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
+    btn.innerHTML = '<span class="btn-spin"></span>' + (text || '처리 중…');
+  }
+  function unlockAdminBtn(btn){
+    if (!btn) return;
+    btn.removeAttribute('data-busy');
+    btn.disabled = false;
+    if (btn.getAttribute('data-label')) btn.innerHTML = btn.getAttribute('data-label');
+  }
+  function adminFail(msg){ setAdminAlert(msg, 'err'); toast(msg); }
+
+  function loadAdminData(silent){
+    if (!isAdmin()) return;
+    if (PREVIEW){
+      window.__mockPartners = window.__mockPartners || [];
+      window.__mockAdminStores = window.__mockAdminStores || [];
+      window.__mockAdminGifts = window.__mockAdminGifts || [];
+      app.adminPartners = window.__mockPartners.map(normAdminPartner);
+      app.adminStores = window.__mockAdminStores.map(normAdminStore);
+      app.adminGifts = window.__mockAdminGifts.map(normAdminGift);
+      renderAdmin();
+      return;
+    }
+    if (app.adminLoading) return;
+    app.adminLoading = true;
+    api('partner_admin_list', { id_token: app.idToken }).then(function(res){
+      app.adminLoading = false;
+      res = res || {};
+      app.adminPartners = (res.partners || []).map(normAdminPartner);
+      app.adminStores = (res.stores || []).map(normAdminStore);
+      app.adminGifts = (res.gifts || []).map(normAdminGift);
+      renderAdmin();
+      if (!silent) toast('관리자 목록을 새로고침했습니다');
+    }).catch(function(err){
+      app.adminLoading = false;
+      adminFail(adminErrorMessage(err, '관리자 목록을 불러오지 못했습니다.'));
+    });
+  }
+  function loadAdminList(){ loadAdminData(); }
+
   function renderAdmin(){
     if (!isAdmin()) return;
-    if (app.adminPartners === null){ loadAdminList(); return; }
-    var list = app.adminPartners || [];
-    var box = $('#adminList'); box.innerHTML = '';
-    $('#adminCount').textContent = list.length + '명';
-    $('#adminEmpty').hidden = list.length > 0;
-    list.forEach(function(p){
-      p = p || {};
-      var email = String(p.email || '').toLowerCase();
-      var st = String(p.status || 'pending');
+    if (app.adminPartners === null || app.adminStores === null || app.adminGifts === null){ loadAdminData(true); return; }
+    var partners = app.adminPartners || [];
+    var box = $('#adminList'); if (!box) return;
+    box.innerHTML = '';
+    $('#adminCount').textContent = partners.length + '명';
+    var waitCount = partners.filter(function(p){ return p.status !== 'approved'; }).length;
+    var pc = $('#adminPartnersCount'); if (pc) pc.textContent = waitCount + '건';
+    $('#adminEmpty').hidden = partners.length > 0;
+
+    partners.forEach(function(p){
+      var st = p.status;
       var stLabel = st === 'approved' ? '승인완료' : (st === 'contracted' ? '계약완료' : (st === 'suspended' ? '중지' : '승인대기'));
       var item = ce('div', 'admin-item');
+      item.setAttribute('data-partner-code', p.code || '');
       var top = ce('div', 'admin-top');
-      top.appendChild(ce('b', '', (p.name || '이름 없음') + ' · ' + email));
+      top.appendChild(ce('b', '', (p.name || '이름 없음') + ' · ' + (p.email || '이메일 없음')));
       var pillCls = st === 'approved' ? 'st st-keep' : (st === 'suspended' ? 'st st-end' : (st === 'contracted' ? 'st st-try' : 'st st-recv'));
       top.appendChild(ce('span', pillCls, stLabel));
       item.appendChild(top);
       var sub = [];
+      sub.push('추천코드 ' + (p.code || '—'));
+      sub.push('신청일 ' + (p.registered_at || '—'));
+      sub.push('계약서 ' + (p.contract_signed ? '서명완료' : '미서명'));
       if (p.phone) sub.push('연락처 ' + p.phone);
-      sub.push('계약서 ' + ((p.contract_signed === true || p.contract_signed === 'Y' || st === 'contracted' || st === 'approved') ? '서명완료' : '미서명'));
-      sub.push('사본 다운로드 ' + yn(p.copy_downloaded));
       if (p.approved_at) sub.push('승인일 ' + p.approved_at);
-      if (p.registered_at) sub.push('등록일 ' + p.registered_at);
-      if (p.bank_name) sub.push(p.bank_name + ' ' + (p.bank_account || '') + (p.account_holder ? ' (' + p.account_holder + ')' : ''));
       item.appendChild(ce('div', 'admin-sub', sub.join(' · ')));
 
-      var acts = ce('div', 'admin-acts');
-      var bApprove = ce('button', 'btn sm-ok', st === 'suspended' ? '중지 해제 · 승인완료' : '승인 완료');
-      bApprove.type = 'button'; bApprove.setAttribute('data-adm', 'approve'); bApprove.setAttribute('data-email', email);
-      if (st === 'approved') bApprove.hidden = true;
-      acts.appendChild(bApprove);
-      var bSus = ce('button', 'btn sm-no', '이용 중지'); bSus.type = 'button';
-      bSus.setAttribute('data-adm', 'suspend'); bSus.setAttribute('data-email', email);
-      if (st === 'suspended') bSus.hidden = true;
-      acts.appendChild(bSus);
-      item.appendChild(acts);
+      if (st !== 'approved'){
+        var acts = ce('div', 'admin-acts');
+        var bApprove = ce('button', 'btn sm-ok', '승인');
+        bApprove.type = 'button';
+        bApprove.setAttribute('data-adm', 'approve'); bApprove.setAttribute('data-adm-action', 'approve');
+        bApprove.setAttribute('data-decision', 'approved');
+        bApprove.setAttribute('data-partner-code', p.code || ''); bApprove.setAttribute('data-email', p.email || '');
+        acts.appendChild(bApprove);
+        var bHold = ce('button', 'btn', '보류');
+        bHold.type = 'button';
+        bHold.setAttribute('data-adm', 'hold'); bHold.setAttribute('data-adm-action', 'hold');
+        bHold.setAttribute('data-decision', 'pending');
+        bHold.setAttribute('data-partner-code', p.code || ''); bHold.setAttribute('data-email', p.email || '');
+        acts.appendChild(bHold);
+        item.appendChild(acts);
+      }
       box.appendChild(item);
     });
-  }
-  function adminDecide(email, decision, btn){
-    btn.disabled = true;
-    api('partner_admin_approve', { id_token: app.idToken, email: email, decision: decision }).then(function(res){
-      toast((decision === 'approve' ? '승인 완료 처리했습니다' : '이용 중지 처리했습니다'));
-      if (app.adminPartners){
-        app.adminPartners.forEach(function(p){ if (String(p.email || '').toLowerCase() === email) p.status = (res && res.status) ? (res.status === 'approved' ? 'approved' : (res.status === 'suspended' ? 'suspended' : res.status)) : (decision === 'approve' ? 'approved' : 'suspended'); });
+
+    /* 2) 매장 입금 확인 */
+    var stores = app.adminStores || [];
+    var sbox = $('#adminStores'); sbox.innerHTML = '';
+    $('#adminStoresEmpty').hidden = stores.length > 0;
+    var sc = $('#adminStoresCount'); if (sc) sc.textContent = stores.length + '곳';
+    stores.forEach(function(s){
+      var paid = s.paid || (s.eligible === 'Y' && s.status === '유지');
+      var row = ce('div', 'admin-row');
+      row.setAttribute('data-store-id', s.store_id || '');
+      var top = ce('div', 'admin-row-top');
+      top.appendChild(ce('b', 'admin-row-title', s.store_name || '매장'));
+      top.appendChild(ce('span', 'admin-badge ' + (paid ? 'ab-ok' : 'ab-wait'), paid ? '✅ 입금 확인 완료' : (s.status || '입금 확인 대기')));
+      row.appendChild(top);
+      var dl = ce('dl', 'admin-kv');
+      function kv(k, v){ dl.appendChild(ce('dt', '', k)); dl.appendChild(ce('dd', '', v)); }
+      kv('담당 짝꿍', (s.partner_name || '—') + (s.partner_code ? ' (' + s.partner_code + ')' : ''));
+      kv('요금제', s.plan || '—');
+      kv('현재 상태', s.status || '—');
+      kv('eligible', s.eligible);
+      row.appendChild(dl);
+      var acts = ce('div', 'admin-acts');
+      if (paid){
+        var lock = ce('button', 'btn sm-lock', '✅ 입금 확인 완료');
+        lock.type = 'button'; lock.disabled = true; lock.setAttribute('aria-disabled', 'true');
+        acts.appendChild(lock);
+      } else {
+        var bPay = ce('button', 'btn sm-ok', '입금 확인');
+        bPay.type = 'button'; bPay.setAttribute('data-adm-action', 'mark_paid'); bPay.setAttribute('data-store-id', s.store_id || '');
+        acts.appendChild(bPay);
       }
-      if (PREVIEW && window.__mockPartners){ window.__mockPartners.forEach(function(p){ if (p.email === email) p.status = decision === 'approve' ? 'approved' : 'suspended'; }); }
+      row.appendChild(acts);
+      sbox.appendChild(row);
+    });
+
+    /* 3) 선물 발송 대기 */
+    var gifts = app.adminGifts || [];
+    var gbox = $('#adminGifts'); gbox.innerHTML = '';
+    $('#adminGiftsEmpty').hidden = gifts.length > 0;
+    var gc = $('#adminGiftsCount'); if (gc) gc.textContent = gifts.filter(function(g){ return g.status === 'pending'; }).length + '건';
+    gifts.forEach(function(g){
+      var row = ce('div', 'admin-row');
+      row.setAttribute('data-gift-id', g.gift_id || '');
+      row.setAttribute('data-gift-status', g.status || '');
+      var top = ce('div', 'admin-row-top');
+      var titleWrap = ce('div', 'admin-row-title');
+      titleWrap.appendChild(ce('span', 'admin-badge ' + (g.role === 'referrer' ? 'ab-role-ref' : 'ab-role-new'), g.role === 'referrer' ? '추천인' : (g.role === 'new' ? '신규 짝꿍' : '선물')));
+      titleWrap.appendChild(document.createTextNode(' ' + (g.name || '이름 없음')));
+      top.appendChild(titleWrap);
+      var stLabel = g.status === 'sent' ? '✅ 발송 완료' : (g.status === 'pending' ? '발송 대기' : (g.status === 'eligible' ? '선물 선택 전' : g.status));
+      top.appendChild(ce('span', 'admin-badge ' + (g.status === 'sent' ? 'ab-ok' : (g.status === 'pending' ? 'ab-wait' : 'ab-hold')), stLabel));
+      row.appendChild(top);
+      var dl = ce('dl', 'admin-kv');
+      function kv2(k, v){ dl.appendChild(ce('dt', '', k)); dl.appendChild(ce('dd', '', v)); }
+      kv2('연락처', g.phone || '—');
+      kv2('고른 품목', g.item || '—');
+      kv2('자격_ID', g.eligibility_id || g.gift_id || '—');
+      kv2('신청일시', g.requested_at || '—');
+      if (g.status === 'sent') kv2('발송일시', g.sent_at || '—');
+      row.appendChild(dl);
+      var acts = ce('div', 'admin-acts');
+      if (g.status === 'sent'){
+        var lock = ce('button', 'btn sm-lock', '✅ 발송 완료');
+        lock.type = 'button'; lock.disabled = true; lock.setAttribute('aria-disabled', 'true');
+        acts.appendChild(lock);
+      } else if (g.status === 'pending'){
+        var bSend = ce('button', 'btn sm-wait', '발송 완료');
+        bSend.type = 'button'; bSend.setAttribute('data-adm-action', 'mark_gift_sent'); bSend.setAttribute('data-gift-id', g.gift_id || '');
+        acts.appendChild(bSend);
+      }
+      row.appendChild(acts);
+      gbox.appendChild(row);
+    });
+  }
+
+  function adminApprove(btn, decision){
+    var code = btn.getAttribute('data-partner-code') || '';
+    var email = btn.getAttribute('data-email') || '';
+    var partnerCode = code || email;
+    lockAdminBtn(btn, '처리 중…');
+    api('partner_admin_approve', { id_token: app.idToken, partner_code: partnerCode, decision: decision }).then(function(res){
+      var st = normAdminStatus((res && res.status) ? res.status : decision);
+      var changed = '';
+      (app.adminPartners || []).forEach(function(p){
+        if ((partnerCode && (p.code === partnerCode || p.email === partnerCode)) || (email && p.email === email)){ p.status = st; changed = p.name || p.email; }
+      });
+      if (PREVIEW && window.__mockPartners){
+        window.__mockPartners.forEach(function(p){ if ((p.code || '') === partnerCode || p.email === email) p.status = st; });
+      }
+      var actLabel = decision === 'approved' ? '승인 완료' : (decision === 'pending' ? '보류(승인 대기)' : '이용 중지');
+      var msg = (changed ? changed + ' 짝꿍을 ' : '') + actLabel + ' 처리했습니다.';
+      setAdminAlert(msg, 'info');
+      toast(msg);
       renderAdmin();
-    }).catch(function(err){ btn.disabled = false; toast(err.message || '처리에 실패했습니다'); });
+    }).catch(function(err){
+      unlockAdminBtn(btn);
+      adminFail(adminErrorMessage(err, '승인 처리에 실패했습니다.'));
+    });
+  }
+
+  function adminMarkPaid(btn){
+    var storeId = btn.getAttribute('data-store-id') || '';
+    lockAdminBtn(btn, '확인 중…');
+    api('partner_admin_mark_paid', { id_token: app.idToken, store_id: storeId, paid: true }).then(function(res){
+      res = res || {};
+      (app.adminStores || []).forEach(function(s){
+        if (s.store_id === storeId){ s.status = res.status || '유지'; s.eligible = (res.eligible != null ? yn(res.eligible) : 'Y'); s.paid = true; }
+      });
+      if (PREVIEW && window.__mockAdminStores){
+        window.__mockAdminStores.forEach(function(s){ if ((s.store_id || s.id || '') === storeId){ s.status = '유지'; s.eligible = 'Y'; s.paid = true; } });
+      }
+      var msg = '입금 확인 완료 — 매장이 「유지」로 바뀌었습니다. 추천인·신규 짝꿍 선물 자격이 자동으로 활성화됩니다.';
+      setAdminAlert(msg, 'info');
+      toast('입금 확인 완료 · 추천인·신규 짝꿍 선물 자격이 자동 활성화됩니다');
+      renderAdmin();
+      loadAdminData(true);
+    }).catch(function(err){
+      unlockAdminBtn(btn);
+      adminFail(adminErrorMessage(err, '입금 확인 처리에 실패했습니다.'));
+    });
+  }
+
+  function adminMarkGiftSent(btn){
+    var gid = btn.getAttribute('data-gift-id') || '';
+    var g = null;
+    (app.adminGifts || []).forEach(function(x){ if (x.gift_id === gid) g = x; });
+    var ok = true;
+    try {
+      ok = window.confirm('선물 발송을 완료 처리할까요?\n\n' +
+        '대상: ' + (g ? (g.name || '—') + (g.phone ? ' (' + g.phone + ')' : '') : '—') + '\n' +
+        '품목: ' + (g ? (g.item || '—') : '—') + '\n\n' +
+        '확인을 누르면 「✅ 발송 완료」로 잠깁니다.');
+    } catch(e){ ok = true; }
+    if (!ok) return;
+    lockAdminBtn(btn, '처리 중…');
+    api('partner_admin_mark_gift_sent', { id_token: app.idToken, gift_id: gid }).then(function(res){
+      res = res || {};
+      var sentAt = res.sent_at || res.sentAt || nowLocalText();
+      (app.adminGifts || []).forEach(function(x){ if (x.gift_id === gid){ x.status = 'sent'; x.sent_at = sentAt; } });
+      if (PREVIEW && window.__mockAdminGifts){
+        window.__mockAdminGifts.forEach(function(x){ if ((x.gift_id || '') === gid){ x.status = 'sent'; x.sent_at = sentAt; } });
+      }
+      setAdminAlert('선물 발송 완료 처리했습니다. ✅', 'info');
+      toast('선물 발송 완료 처리했습니다');
+      renderAdmin();
+    }).catch(function(err){
+      unlockAdminBtn(btn);
+      adminFail(adminErrorMessage(err, '선물 발송 처리에 실패했습니다.'));
+    });
+  }
+
+  function handleAdminAction(btn){
+    if (!btn || btn.disabled || btn.getAttribute('data-busy') === '1') return;
+    var act = btn.getAttribute('data-adm-action');
+    if (act === 'approve') return adminApprove(btn, 'approved');
+    if (act === 'hold') return adminApprove(btn, 'pending');
+    if (act === 'mark_paid') return adminMarkPaid(btn);
+    if (act === 'mark_gift_sent') return adminMarkGiftSent(btn);
   }
 
   /* ── 1장 제안서 링크 자리 ── */
@@ -2230,7 +3301,8 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     var base = {
       email: 'partner01@gmail.com', name: '제주바람',
       phone: '010-1234-5678', bank_name: '농협', bank_account: '302-0000-0001-23', account_holder: '제주바람',
-      copy: 'N', signed: false, status: 'pending', code: 'p01', role: 'partner',
+      copy: 'N', signed: false, status: 'pending', code: 'p01', role: 'partner', is_admin: false,
+      gifts: [], referred_partners: [],
       stores: [
         { id:'S-0001', store_name:'종달바다식당', plan:'스탠다드', monthly_fee:99000, contract_date:'2026-10-05', months:3, status:'유지', eligible:'Y' },
         { id:'S-0002', store_name:'성산감귤카페', plan:'스타터', monthly_fee:49000, contract_date:'2026-11-04', months:2, status:'유지', eligible:'Y' },
@@ -2248,7 +3320,25 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     if (view === 'C'){ base.signed = true; base.status = 'approved'; base.copy = 'N'; }
     if (view === 'C2'){ base.signed = true; base.status = 'approved'; base.copy = 'Y'; }
     if (view === 'SUSPENDED'){ base.signed = true; base.status = 'suspended'; base.copy = 'Y'; }
-    if (view === 'CADMIN'){ base.name = '토르손'; base.email = 'admin@jejupick.ai.kr'; base.code = ''; base.role = 'admin'; base.status = 'approved'; base.copy = 'Y'; base.signed = true; }
+    if (view === 'CADMIN'){ base.name = '토르손'; base.email = 'admin@jejupick.ai.kr'; base.code = ''; base.role = 'admin'; base.is_admin = true; base.status = 'approved'; base.copy = 'Y'; base.signed = true; }
+    if (view === 'CGIFT'){
+      base.signed = true; base.status = 'approved'; base.copy = 'Y';
+      base.gifts = [
+        { gift_id: 'G-REF-P01-P09', role: 'referrer', target_code: 'p01', target_name: '김신규', status: 'eligible', item: '', requested_at: '', sent_at: '' }
+      ];
+    }
+    if (view === 'CREF'){
+      base.signed = true; base.status = 'approved'; base.copy = 'Y';
+      base.gifts = [
+        { gift_id: 'G-REF-P01-P12', role: 'referrer', target_code: 'p01', target_name: '박*파', status: 'eligible', item: '', requested_at: '', sent_at: '' }
+      ];
+      base.referred_partners = [
+        { partner_code: 'p11', name: '김철수', joined_at: '2026-12-22 09:30', first_paid: '', gift_id: '', gift_status: 'locked', item: '', requested_at: '', sent_at: '' },
+        { partner_code: 'p12', name: '박*파', joined_at: '2026-12-21 14:00', first_paid: 'Y', gift_id: 'G-REF-P01-P12', gift_status: 'eligible', item: '', requested_at: '', sent_at: '' },
+        { partner_code: 'p13', name: '김수', joined_at: '2026-12-20 11:00', first_paid: 'Y', gift_id: 'G-REF-P01-P13', gift_status: 'pending', item: '배스킨라빈스 파인트', requested_at: '2026-12-22 10:15', sent_at: '' },
+        { partner_code: 'p14', name: '남궁철수', joined_at: '2026-12-17 16:00', first_paid: 'Y', gift_id: 'G-REF-P01-P14', gift_status: 'sent', item: '버거킹 몬스터와퍼 세트', requested_at: '2026-12-18 10:00', sent_at: '2026-12-19 16:40' }
+      ];
+    }
     return base;
   }
   function mockApply(m){
@@ -2257,12 +3347,21 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
       { name:'성산바다', email:'partner02@gmail.com', phone:'010-2222-3333', status:'pending', contract_signed:false, copy_downloaded:'N', approved_at:'', registered_at:'2026-12-22 10:05:00', code:'p02' },
       { name:'한라산들', email:'partner03@gmail.com', phone:'010-3333-4444', status:'approved', contract_signed:true, copy_downloaded:'Y', approved_at:'2026-12-22 10:10:00', registered_at:'2026-12-21 18:20:00', code:'p03' }
     ];
-    if (m.role === 'admin'){ mock = m; return { ok:true, status:'approved', role:'admin', partner:{ name:m.name, email:m.email, phone:'', bank_name:'', bank_account:'', account_holder:'', contract_signed:true, copy_downloaded:'Y', approved_at:'2026-12-01', code:'', registered_at:'2026-12-01' }, stores:[], payouts:[] }; }
+    window.__mockAdminStores = window.__mockAdminStores || [
+      { store_id:'S-2001', store_name:'종달바다식당', partner_name:'제주바람', partner_code:'p01', plan:'스탠다드', status:'유지', eligible:'Y' },
+      { store_id:'S-2002', store_name:'성산감귤카페', partner_name:'성산바다', partner_code:'p02', plan:'스타터', status:'신청', eligible:'N' },
+      { store_id:'S-2003', store_name:'고성흑돼지구이', partner_name:'한라산들', partner_code:'p03', plan:'스타터', status:'신청', eligible:'N' }
+    ];
+    window.__mockAdminGifts = window.__mockAdminGifts || [
+      { gift_id:'G-REF-P01-P09', eligibility_id:'E-0001', role:'referrer', target_name:'김신규', phone:'010-2222-3333', item:'배스킨라빈스 파인트', requested_at:'2026-12-22 15:10:00', status:'pending', sent_at:'' },
+      { gift_id:'G-NEW-P10', eligibility_id:'E-0002', role:'new', target_name:'한중간', phone:'010-4444-5555', item:'스타벅스 아메리카노/라떼 T', requested_at:'2026-12-20 11:20:00', status:'sent', sent_at:'2026-12-21 09:00:00' }
+    ];
+    if (m.role === 'admin'){ mock = m; return { ok:true, status:'approved', role:'admin', is_admin:true, partner:{ name:m.name, email:m.email, phone:'', bank_name:'', bank_account:'', account_holder:'', contract_signed:true, copy_downloaded:'Y', approved_at:'2026-12-01', code:'', registered_at:'2026-12-01' }, stores:[], payouts:[], gifts:[] }; }
     return {
-      ok: true, status: m.status, role: m.role,
+      ok: true, status: m.status, role: m.role, is_admin: !!m.is_admin,
       partner: { name: m.name, email: m.email, phone: m.phone, bank_name: m.bank_name, bank_account: m.bank_account, account_holder: m.account_holder,
         contract_signed: m.signed, copy_downloaded: m.copy, approved_at: m.status === 'approved' ? '2026-12-22 10:30:00' : '', code: m.code, registered_at: '2026-12-22 10:00:00' },
-      stores: m.stores, payouts: m.payouts
+      stores: m.stores, payouts: m.payouts, gifts: m.gifts || [], referred_partners: m.referred_partners || []
     };
   }
   function mockApi(action, payload){
@@ -2281,10 +3380,39 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
           resolve({ ok:true, pdf_base64: tinyPdfBase64(), filename:'2026-12-22_제주바람_제주픽짝꿍_위촉계약서.pdf', copy_downloaded:'Y' });
           return;
         }
-        if (action === 'partner_admin_list'){ resolve({ ok:true, partners: window.__mockPartners || [] }); return; }
+        if (action === 'partner_gift_submit'){
+          var gl = (mock.gifts || []);
+          var hit = null;
+          gl.forEach(function(g){ if (g.gift_id === payload.gift_id) hit = g; });
+          if (!hit || hit.status !== 'eligible'){ reject(new Error('이미 신청이 완료된 선물입니다.')); return; }
+          hit.status = 'pending'; hit.item = payload.item; hit.requested_at = nowLocalText();
+          (mock.referred_partners || []).forEach(function(r){
+            if (r.gift_id === payload.gift_id && r.gift_status === 'eligible'){ r.gift_status = 'pending'; r.item = hit.item; r.requested_at = hit.requested_at; }
+          });
+          resolve({ ok:true, gift_id: hit.gift_id, status:'pending', item: hit.item, requested_at: hit.requested_at });
+          return;
+        }
+        if (action === 'partner_admin_list'){ resolve({ ok:true, partners: window.__mockPartners || [], stores: window.__mockAdminStores || [], gifts: window.__mockAdminGifts || [] }); return; }
         if (action === 'partner_admin_approve'){
-          (window.__mockPartners || []).forEach(function(p){ if (p.email === payload.email) p.status = payload.decision === 'approve' ? 'approved' : 'suspended'; });
-          resolve({ ok:true, email: payload.email, status: payload.decision === 'approve' ? 'approved' : 'suspended' });
+          var dec = payload.decision === 'approve' ? 'approved' : (payload.decision === 'approved' ? 'approved' : (payload.decision === 'pending' ? 'pending' : 'suspended'));
+          var hitP = null;
+          (window.__mockPartners || []).forEach(function(p){ if ((payload.partner_code && p.code === payload.partner_code) || (payload.email && p.email === payload.email)){ p.status = dec; hitP = p; } });
+          if (!hitP){ reject(new Error('해당 짝꿍을 찾을 수 없습니다.')); return; }
+          resolve({ ok:true, partner_code: payload.partner_code || hitP.code, email: hitP.email, status: dec });
+          return;
+        }
+        if (action === 'partner_admin_mark_paid'){
+          var hitS = null;
+          (window.__mockAdminStores || []).forEach(function(s){ if ((s.store_id || s.id || '') === payload.store_id){ s.status = '유지'; s.eligible = 'Y'; s.paid = true; hitS = s; } });
+          if (!hitS){ reject(new Error('해당 매장을 찾을 수 없습니다.')); return; }
+          resolve({ ok:true, store_id: payload.store_id, status:'유지', eligible:'Y' });
+          return;
+        }
+        if (action === 'partner_admin_mark_gift_sent'){
+          var hitG = null;
+          (window.__mockAdminGifts || []).forEach(function(g){ if (g.gift_id === payload.gift_id){ if (g.status === 'sent'){ hitG = g; return; } g.status = 'sent'; g.sent_at = nowLocalText(); hitG = g; } });
+          if (!hitG){ reject(new Error('해당 선물 신청을 찾을 수 없습니다.')); return; }
+          resolve({ ok:true, gift_id: payload.gift_id, status:'sent', sent_at: hitG.sent_at });
           return;
         }
         reject(new Error('알 수 없는 요청입니다.'));
@@ -2310,8 +3438,8 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
   /* ── 이벤트 연결 ── */
   function bind(){
     $('#brandHome').addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    $('#btnLogout').addEventListener('click', function(){ clearToken(); app.idToken = null; showLogin(); toast('로그아웃되었습니다'); });
-    $('#btnLogoutSus').addEventListener('click', function(){ clearToken(); app.idToken = null; showLogin(); });
+    $('#btnLogout').addEventListener('click', function(){ clearToken(); clearPref(); app.idToken = null; disableGoogleAutoSelect(); showLogin(); toast('로그아웃되었습니다'); });
+    $('#btnLogoutSus').addEventListener('click', function(){ clearToken(); clearPref(); app.idToken = null; disableGoogleAutoSelect(); showLogin(); });
 
     // A
     // (GIS 버튼은 initGoogle 에서 렌더링)
@@ -2345,11 +3473,12 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     // B2
     $('#btnGetPdf').addEventListener('click', function(){ onDownloadPdf(this); });
     $('#btnRefresh').addEventListener('click', function(){ reloadSession(false); });
-    $('#btnOtherAccount').addEventListener('click', function(){ clearToken(); app.idToken = null; showLogin(); });
+    $('#btnOtherAccount').addEventListener('click', function(){ clearToken(); clearPref(); app.idToken = null; disableGoogleAutoSelect(); showLogin(); });
 
-    // C
-    $$('.tab').forEach(function(t){
-      t.addEventListener('click', function(){ setTab(t.getAttribute('data-tab')); });
+    // C (탭은 관리자 탭 동적 삽입 대응으로 이벤트 위임 사용)
+    $('#tabsBar').addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('.tab') : null;
+      if (t) setTab(t.getAttribute('data-tab'));
     });
     $('#copyCode').addEventListener('click', function(){
       var btn = this; var text = btn.getAttribute('data-copy');
@@ -2362,7 +3491,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
       });
     });
     $('#btnBannerPdf').addEventListener('click', function(){ onDownloadPdf(this); });
-    $('#footContractLink').addEventListener('click', function(e){ e.preventDefault(); if (app.contract && app.contract.signed) onDownloadPdf(null); });
+    $('#footContractLink').addEventListener('click', function(e){ e.preventDefault(); if (app.contract && (app.contract.has_contract || app.contract.contract_id)) onDownloadPdf(null); });
     $('#copyScript').addEventListener('click', function(){
       var lines = $$('#scriptList li p').map(function(p){ return p.textContent.trim(); });
       var end = $('#scriptEnd').textContent.trim();
@@ -2373,11 +3502,18 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
         setTimeout(function(){ label.textContent = '멘트 복사'; }, 1800);
       });
     });
-    $('#btnAdminRefresh').addEventListener('click', function(){ loadAdminList(); toast('목록을 새로고침했습니다'); });
-    $('#adminList').addEventListener('click', function(e){
-      var btn = e.target && e.target.closest ? e.target.closest('[data-adm]') : null;
-      if (!btn) return;
-      adminDecide(btn.getAttribute('data-email'), btn.getAttribute('data-adm'), btn);
+    $('#refJoinOk').addEventListener('click', dismissJoinBanner);
+    $('#refJoinClose').addEventListener('click', dismissJoinBanner);
+    $('#giftModalSubmit').addEventListener('click', submitGift);
+    $('#giftModalCancel').addEventListener('click', function(){ if (app.giftModal && app.giftModal.busy) return; closeGiftModal(); });
+    $('#giftModalClose').addEventListener('click', function(){ if (app.giftModal && app.giftModal.busy) return; closeGiftModal(); });
+    $('#giftModal').addEventListener('click', function(e){ if (e.target === this && !(app.giftModal && app.giftModal.busy)) closeGiftModal(); });
+    document.addEventListener('keydown', function(e){ if ((e.key === 'Escape' || e.key === 'Esc') && app.giftModal && !app.giftModal.busy) closeGiftModal(); });
+    document.addEventListener('click', function(e){
+      var el = e.target && e.target.closest ? e.target.closest('#btnAdminRefresh, [data-adm-action]') : null;
+      if (!el) return;
+      if (el.id === 'btnAdminRefresh'){ if (el.disabled) return; loadAdminData(); return; }
+      handleAdminAction(el);
     });
   }
 
