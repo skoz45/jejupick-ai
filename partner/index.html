@@ -502,6 +502,16 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 .fld input[readonly]{background:var(--cream-2);color:var(--ink-2)}
 .fld.is-bad input{border-color:var(--red);background:#FFF9F8}
 .fld .fhint{font-size:11px;color:var(--muted);line-height:1.5;font-weight:500}
+.fld.is-warn input{border-color:#D98A1F;background:#FFFDF7}
+.acct-msg{padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:700;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.acct-msg[hidden]{display:none}
+.acct-msg.is-err{background:var(--red-soft);border:1px solid #F0C5C0;color:var(--red)}
+.acct-msg.is-warn{background:#FFF6E8;border:1px solid #F1D09B;color:#9A5B08}
+.acct-confirm{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border:1.5px solid #F1D09B;border-radius:10px;background:#FFFBF3;cursor:pointer}
+.acct-confirm[hidden]{display:none}
+.acct-confirm input{width:18px;height:18px;flex:none;margin:0;padding:0;border-radius:4px;accent-color:var(--orange)}
+.acct-confirm span{font-size:12px;line-height:1.5;font-weight:700;color:#7A4706}
+.acct-confirm.is-bad{border-color:var(--red);background:var(--red-soft)}
 .bank-row{margin-top:2px}
 
 /* 손가락 서명 패드 */
@@ -931,7 +941,7 @@ body.gift-modal-open{overflow:hidden}
 <div class="c-meta">문서번호 JP-PARTNER-2026-01 · 버전 v1.2 (2026-12-22) · 법률·세무 검토 전 초안<br>적용 대상: 제주픽 AI 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너", 자유직업소득자)</div>
 <div class="c-party">
 <div><b>갑 (위촉인 · 회사)</b><span>상호: 제주픽 AI (JejuPick AI)</span><span>사업자등록번호: [기입]</span><span>주소: 제주특별자치도 서귀포시 성산읍 [기입]</span><span>대표자: [기입]</span><span>공식 홈페이지: https://jejupick.ai.kr</span></div>
-<div><b>을 (수임인 · 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너"))</b><span>성명: [기입]</span><span>생년월일: [기입]</span><span>연락처: [기입]</span><span>주소: [기입]</span><span>이메일: [기입]</span><span>전용 추천 코드: ?ref=[기입]</span></div>
+<div><b>을 (수임인 · 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너"))</b><span>성명: [기입]</span><span>생년월일: [기입]</span><span>연락처: [기입]</span><span>주소: [기입]</span><span>이메일: [기입]</span><span>전용 추천 코드: 승인 후 자동 부여</span></div>
 </div>
 <p style="font-size:11px;color:#637384">＊을의 정보([기입])는 아래 2·3단계에서 입력·서명하신 내용으로 계약서 PDF에 자동으로 기입됩니다.</p>
 <p>제주픽 AI(이하 "갑")와 위 "을", 즉 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너", 조항에서 당사자를 지칭할 때에는 "을"이라 한다)은 갑이 제공하는 제주 지역 매장 대상 홍보 대행 서비스의 영업 업무를 을에게 위촉함에 있어, 상호 대등한 지위에서 다음과 같이 업무 위촉 계약(이하 "본 계약")을 체결한다.</p>
@@ -1135,6 +1145,11 @@ body.gift-modal-open{overflow:hidden}
             <div class="fld" id="fldAcct">
               <label for="fAcct">입금 계좌번호 <em>*</em></label>
               <input type="text" id="fAcct" inputmode="numeric" autocomplete="off" placeholder="- 없이 숫자만" maxlength="20">
+              <div class="acct-msg" id="acctMsg" role="status" aria-live="polite" hidden></div>
+              <label class="acct-confirm" id="acctConfirmRow" for="fAcctOk" hidden>
+                <input type="checkbox" id="fAcctOk">
+                <span>오타가 없음을 확인했습니다</span>
+              </label>
             </div>
             <div class="fld span2" id="fldHolder">
               <label for="fHolder">예금주 <em>*</em></label>
@@ -2154,6 +2169,7 @@ body.gift-modal-open{overflow:hidden}
     var refEl = $('#fRef');
     if (refEl && !refEl.value && app.pref) refEl.value = app.pref;
     hideFormErr();
+    if (typeof updateAcctCheck === 'function') updateAcctCheck();
     setTimeout(function(){ sig.setup(); }, 30);
   }
   function showFormErr(msg){
@@ -2163,13 +2179,87 @@ body.gift-modal-open{overflow:hidden}
   function hideFormErr(){ $('#signErr').classList.remove('show'); }
   function markBad(fldId, bad){ var el = $(fldId); if (el) el.classList.toggle('is-bad', !!bad); }
 
+  /* ── 입금 계좌번호 자릿수 검증 (개인정보 저장·로그 없음, 순수 클라이언트 계산) ── */
+  var ACCT_BANK_RULES = [
+    { label: '국민', keys: ['국민', 'kb'], digits: [12, 14] },
+    { label: '신한', keys: ['신한'], digits: [11, 12, 14] },
+    { label: '농협', keys: ['농협', 'nh'], digits: [11, 12, 13] },
+    { label: '우리', keys: ['우리'], digits: [13] },
+    { label: '하나', keys: ['하나', 'keb'], digits: [14] },
+    { label: '기업', keys: ['기업', 'ibk'], digits: [10, 11, 12, 14] },
+    { label: '카카오뱅크', keys: ['카카오'], digits: [13] },
+    { label: '토스뱅크', keys: ['토스'], digits: [12] },
+    { label: '케이뱅크', keys: ['케이뱅크', 'k뱅크'], digits: [12] },
+    { label: '새마을금고', keys: ['새마을', 'mg'], digits: [13, 14] },
+    { label: '우체국', keys: ['우체국'], digits: [14] },
+    { label: 'SC제일', keys: ['sc제일', '제일은행', 'standard chartered'], digits: [11] },
+    { label: '신협', keys: ['신협'], digits: [12, 13] },
+    { label: '수협', keys: ['수협'], digits: [11, 12] },
+    { label: '지방은행', keys: ['부산', '대구', '경남', '광주', '전북', '제주', 'bnk', 'im뱅크', '아이엠뱅크'], digits: [11, 12, 13, 14] }
+  ];
+  var ACCT_DEFAULT_DIGITS = [10, 11, 12, 13, 14, 15, 16];
+  function acctDigits(val){ return String(val == null ? '' : val).replace(/[^0-9]/g, ''); }
+  function acctBankRule(bank){
+    var b = String(bank == null ? '' : bank).toLowerCase().replace(/\s+/g, '');
+    if (!b) return null;
+    for (var i = 0; i < ACCT_BANK_RULES.length; i++){
+      var r = ACCT_BANK_RULES[i];
+      for (var j = 0; j < r.keys.length; j++){
+        if (b.indexOf(r.keys[j]) !== -1) return r;
+      }
+    }
+    return null;
+  }
+  function acctExpectedText(rule){
+    return rule ? (rule.label + ' ' + rule.digits.join('·') + '자리') : '10~16자리';
+  }
+  function acctCheckState(){
+    var digits = acctDigits($('#fAcct').value);
+    var rule = acctBankRule($('#fBank').value);
+    var allowed = rule ? rule.digits : ACCT_DEFAULT_DIGITS;
+    var short10 = digits.length < 10;
+    var mismatch = !short10 && allowed.indexOf(digits.length) === -1;
+    return { digits: digits, rule: rule, allowed: allowed, short10: short10, mismatch: mismatch };
+  }
+  function updateAcctCheck(){
+    var st = acctCheckState();
+    var msg = $('#acctMsg'), row = $('#acctConfirmRow'), cb = $('#fAcctOk'), fld = $('#fldAcct'), inp = $('#fAcct');
+    if (!msg || !row || !cb || !fld || !inp) return st;
+    var raw = inp.value.trim();
+    if (!raw){
+      msg.hidden = true; msg.textContent = ''; msg.className = 'acct-msg';
+      row.hidden = true; cb.checked = false; row.classList.remove('is-bad');
+      fld.classList.remove('is-bad', 'is-warn');
+      return st;
+    }
+    if (st.short10){
+      msg.hidden = false; msg.className = 'acct-msg is-err';
+      msg.textContent = '계좌번호는 숫자 10자리 이상 입력해 주세요.';
+      row.hidden = true; cb.checked = false; row.classList.remove('is-bad');
+      fld.classList.remove('is-warn'); fld.classList.add('is-bad');
+      return st;
+    }
+    if (st.mismatch){
+      msg.hidden = false; msg.className = 'acct-msg is-warn';
+      msg.textContent = '선택하신 은행의 일반 계좌번호 자릿수와 다릅니다(' + acctExpectedText(st.rule) + ') — 오타가 없는지 확인해 주세요.';
+      row.hidden = false;
+      fld.classList.remove('is-bad'); fld.classList.add('is-warn');
+      return st;
+    }
+    msg.hidden = true; msg.textContent = ''; msg.className = 'acct-msg';
+    row.hidden = true; cb.checked = false; row.classList.remove('is-bad');
+    fld.classList.remove('is-bad', 'is-warn');
+    return st;
+  }
+
   function validateSignForm(){
     var name = $('#fName').value.trim();
     var birth = $('#fBirth').value.trim();
     var phone = $('#fPhone').value.trim();
     var addr = $('#fAddr').value.trim();
     var bank = $('#fBank').value.trim();
-    var acct = $('#fAcct').value.replace(/[^0-9]/g, '');
+    var acctSt = updateAcctCheck();
+    var acct = acctSt.digits;
     var holder = $('#fHolder').value.trim();
     var agree = $('#fAgree').checked;
     var sigData = sig.dataUrl();
@@ -2181,7 +2271,9 @@ body.gift-modal-open{overflow:hidden}
     var okPhone = bad('#fldPhone', digits.length >= 9 && digits.length <= 11);
     var okAddr = bad('#fldAddr', addr.length >= 5);
     var okBank = bad('#fldBank', bank.length >= 2);
-    var okAcct = bad('#fldAcct', acct.length >= 6);
+    var okAcct = bad('#fldAcct', acct.length >= 10);
+    var okAcctConfirm = !acctSt.mismatch || $('#fAcctOk').checked;
+    $('#acctConfirmRow').classList.toggle('is-bad', !okAcctConfirm);
     var okHolder = bad('#fldHolder', holder.length >= 2);
     var okAgree = agree; $('#agreeRow').classList.toggle('is-bad', !okAgree);
     var okSig = !!sigData; $('#sigPad').classList.toggle('is-bad', !okSig);
@@ -2191,7 +2283,8 @@ body.gift-modal-open{overflow:hidden}
     if (!okPhone) return { msg: '연락처(휴대폰 번호)를 정확히 입력해 주세요.', focus: '#fPhone' };
     if (!okAddr) return { msg: '주소를 입력해 주세요.', focus: '#fAddr' };
     if (!okBank) return { msg: '은행명을 입력해 주세요.', focus: '#fBank' };
-    if (!okAcct) return { msg: '입금 계좌번호(숫자)를 정확히 입력해 주세요.', focus: '#fAcct' };
+    if (!okAcct) return { msg: '계좌번호는 숫자 10자리 이상 입력해 주세요.', focus: '#fAcct' };
+    if (!okAcctConfirm) return { msg: '선택하신 은행의 일반 계좌번호 자릿수와 다릅니다. 오타가 없음을 확인하셨다면 ‘오타가 없음을 확인했습니다’에 체크해 주세요.', focus: '#fAcctOk' };
     if (!okHolder) return { msg: '예금주를 입력해 주세요.', focus: '#fHolder' };
     if (!okSig) return { msg: '손가락 서명 칸에 서명해 주세요.', focus: '#sigPad' };
     if (!okAgree) return { msg: '계약서 내용 확인 및 동의에 체크해 주세요.', focus: '#fAgree' };
@@ -3542,8 +3635,9 @@ body.gift-modal-open{overflow:hidden}
     $('#fHolder').addEventListener('input', function(){ this.setAttribute('data-touched', '1'); markBad('#fldHolder', false); });
     $('#fBirth').addEventListener('change', function(){ markBad('#fldBirth', false); });
     $('#fAddr').addEventListener('input', function(){ markBad('#fldAddr', false); });
-    $('#fBank').addEventListener('input', function(){ markBad('#fldBank', false); });
-    $('#fAcct').addEventListener('input', function(){ this.value = this.value.replace(/[^0-9\-]/g, ''); markBad('#fldAcct', false); });
+    $('#fBank').addEventListener('input', function(){ markBad('#fldBank', false); updateAcctCheck(); });
+    $('#fAcct').addEventListener('input', function(){ this.value = this.value.replace(/[^0-9\-]/g, ''); markBad('#fldAcct', false); updateAcctCheck(); });
+    $('#fAcctOk').addEventListener('change', function(){ if (this.checked) $('#acctConfirmRow').classList.remove('is-bad'); });
     $('#fPhone').addEventListener('input', function(){
       var v = this.value.replace(/[^0-9]/g, '').slice(0, 11);
       var out = v;
