@@ -595,6 +595,16 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 .btn-spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:sp 0.7s linear infinite;vertical-align:-3px;margin-right:5px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
+/* ══════════ 2026-12-22 개정: 수당 기준표·목표 달성 특별 보너스 (좁은 화면 세로 스택으로 박스 넘침 방지) ══════════ */
+.rate-card li span{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+.rate-card li b{flex:none}
+.bonus-tiers li{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex-wrap:nowrap;gap:4px}
+.bt-goal,.bt-pay{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.bt-cap{display:block;max-width:100%;font-size:12px;font-weight:700;line-height:1.5;color:var(--muted);white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.bt-cap b{font-weight:900;color:var(--navy)}
+.bonus-tiers li .bt-ex{flex:none;width:100%;max-width:100%;margin-top:3px;overflow-wrap:anywhere;word-break:keep-all}
+.note p b{display:inline;font-size:inherit;font-weight:900;letter-spacing:-.01em;color:var(--navy)}
+
 </style>
 </head>
 <body>
@@ -732,7 +742,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
             <div class="ico"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></div>
             <div class="txt">
               <h2>제주픽 AI 「제주픽 짝꿍」 업무 위촉 계약서</h2>
-              <span class="sub">문서번호 JP-PARTNER-2026-01 · v1.1 (2026-12-22) · 독립 위촉(근로자 아님) · 작성계약 방지 3종 반영</span>
+              <span class="sub">문서번호 JP-PARTNER-2026-01 · v1.2 (2026-12-22) · 독립 위촉(근로자 아님) · 24개월 상한·6개월 휴면 전환 반영</span>
             </div>
           </div>
           <div class="contract-tools">
@@ -744,7 +754,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
           <div class="contract-box" id="contractBox" tabindex="0" aria-label="제주픽 짝꿍 업무 위촉 계약서 전문">
 <h3>제주픽 AI 「제주픽 짝꿍」 업무 위촉 계약서</h3>
 <div class="c-sub">INDEPENDENT SALES PARTNER AGREEMENT</div>
-<div class="c-meta">문서번호 JP-PARTNER-2026-01 · 버전 v1.1 (2026-12-22) · 법률·세무 검토 전 초안<br>적용 대상: 제주픽 AI 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너", 자유직업소득자)</div>
+<div class="c-meta">문서번호 JP-PARTNER-2026-01 · 버전 v1.2 (2026-12-22) · 법률·세무 검토 전 초안<br>적용 대상: 제주픽 AI 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너", 자유직업소득자)</div>
 <div class="c-party">
 <div><b>갑 (위촉인 · 회사)</b><span>상호: 제주픽 AI (JejuPick AI)</span><span>사업자등록번호: [기입]</span><span>주소: 제주특별자치도 서귀포시 성산읍 [기입]</span><span>대표자: [기입]</span><span>공식 홈페이지: https://jejupick.ai.kr</span></div>
 <div><b>을 (수임인 · 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너"))</b><span>성명: [기입]</span><span>생년월일: [기입]</span><span>연락처: [기입]</span><span>주소: [기입]</span><span>이메일: [기입]</span><span>전용 추천 코드: ?ref=[기입]</span></div>
@@ -792,14 +802,15 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 <p><b>6.</b> 추천 코드와 추천 링크는 갑의 자산이며, 을은 위촉 업무의 목적 외로 이를 사용할 수 없고 본 계약이 종료되면 지체 없이 사용을 중단하여야 한다.</p>
 <h4>제6조 (수당의 기준 및 산정)</h4>
 <p><b>1.</b> 갑은 귀속 매장이 유료 결제를 완료하고 그 입금이 확인된 달을 "1개월 차"로 하여, 매장이 가입한 요금제와 유지 개월 차에 따라 다음 각 호의 수당을 을에게 지급한다. 요금제 표시 금액은 모두 부가가치세 별도이다.</p>
-<ul><li>가. 스타터(월 49,000원, 부가세 별도): 1개월 차 20,000원 · 2개월 차 10,000원 · 3개월 차부터 매월 5,000원</li><li>나. 스탠다드(월 99,000원, 부가세 별도): 1개월 차 40,000원 · 2개월 차 20,000원 · 3개월 차부터 매월 10,000원</li></ul>
-<p><b>2.</b> 수당은 매장의 실제 결제 입금 확인을 기준으로 산정하며, 해당 월 구독이 유지되는 동안 발생한다. 매장이 해지·환불·미납된 경우 그 사유가 발생한 달부터 수당이 발생하지 아니하며, 이미 지급된 수당은 환수할 수 있다.</p>
+<ul><li>가. 스타터(월 49,000원, 부가세 별도): 1개월 차 20,000원 · 2개월 차 10,000원 · 3개월 차부터 매월 5,000원 (최초 유료 결제월 포함 최대 24개월 차까지 지급, 25개월 차부터 미발생)</li><li>나. 스탠다드(월 99,000원, 부가세 별도): 1개월 차 40,000원 · 2개월 차 20,000원 · 3개월 차부터 매월 10,000원 (최초 유료 결제월 포함 최대 24개월 차까지 지급, 25개월 차부터 미발생)</li></ul>
+<p><b>2.</b> 수당은 매장의 실제 결제 입금 확인을 기준으로 산정하며, 해당 월 구독이 유지되는 동안 발생한다. 다만 제1항의 월간 유지 수당은 개별 귀속 매장의 최초 유료 결제월(1개월 차)을 포함하여 최대 24개월 차까지만 산정·지급하며, 25개월 차부터는 유지 수당이 발생하지 아니한다. 매장이 해지·환불·미납된 경우 그 사유가 발생한 달부터 수당이 발생하지 아니하며, 이미 지급된 수당은 환수할 수 있다.</p>
 <p><b>3.</b> 구독이 중단되었다가 다시 유료 결제가 이루어진 경우에는 재결제된 달을 기준으로 해당 매장의 유지 개월 차를 다시 산정할 수 있다.</p>
 <p><b>4.</b> 매장이 요금제를 변경한 경우에는 변경된 요금제와 유지 개월 차에 따라 변경 시점부터 수당을 산정한다.</p>
 <p><b>5.</b> 다음 각 호의 단건 상품 등에 대해서는 별도의 서면 합의가 없는 한 수당을 지급하지 아니한다. 다만 갑이 별도로 정하여 안내하는 경우에는 그러하지 아니하다.</p>
 <ul><li>가. QR 메뉴판 단독, 배달앱 사진 보정·소개글, 카카오톡·인스타그램 자동응대 세팅, 리뷰 답글 비서, 약관·제안서 PDF 등 단건 서비스</li></ul>
 <p><b>6.</b> 수당은 부가가치세 별도 금액을 기준으로 산정하며, 지급 시 제3조 제5항에 따라 3.3%를 원천징수한다.</p>
 <p><b>7.</b> (유지 수당 활동 조건 — 최근 3개월 신규 0건) 을의 최근 3개월 연속 신규 유료 결제(귀속 매장의 최초 유료 결제) 실적이 0건인 경우, 갑은 그 다음 달부터 제1항 각 호의 수당 중 2개월 차 이후의 유지 수당을 50% 감액하여 지급하거나 그 지급을 정지할 수 있다. 초기 운영 기준은 갑이 [① 유지 수당 50% 감액 / ② 유지 수당 지급 정지] 중 선택하여 시행하며, 갑은 시행 전 을에게 그 내용을 서면(카카오톡·이메일 등 전자적 방법 포함)으로 안내한다. 이후 신규 유료 결제 실적이 발생한 경우 그 다음 정산월부터 감액·정지 이전의 기준으로 회복한다.</p>
+<p><b>8.</b> (장기 무실적 시 휴면 전환 및 선택적 해지) 갑은 을의 최근 6개월 연속 신규 유료 결제 실적이 없는 경우, 사전 통지(카카오톡·이메일 등 전자적 방법 포함) 후 을의 파트너 권한 및 추천 링크를 휴면 상태로 전환하거나 본 계약을 해지할 수 있다. 다만 이는 자동 해지를 의미하지 아니하며, 을이 활동 재개를 희망하는 경우 갑의 확인을 거쳐 다시 활동을 시작할 수 있다.</p>
 <h4>제7조 (목표 달성 특별 보너스)</h4>
 <p><b>1.</b> 갑은 을의 영업 성과를 장려하기 위하여 기존의 매월 유지 수당과는 별도로 "목표 달성 특별 보너스"를 지급한다.</p>
 <p><b>2.</b> (2개월 유지 카운트) 목표 달성의 기준이 되는 누적 매장 수 및 제3항의 유지 매장 수는 최소 2개월 차 유료 결제까지 유지된 매장만을 기준으로 산정한다. 1개월 차 유료 결제 후 2개월 차 결제 없이 해지·환불·미납된 매장은 누적 매장 수와 유지 매장 수에서 모두 제외한다. 무료 체험은 제외하며, 2개월 차 유료 결제까지 유지된 뒤 해지·이탈한 매장은 누적 매장 수에는 포함한다.</p>
@@ -883,7 +894,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 <p><b>1.</b> 본 계약에서 정하지 아니하거나 달리 정하기로 한 사항은 다음과 같다.</p>
 <ul><li>[기입]</li><li>[기입]</li></ul>
 <h4>부칙</h4>
-<p><b>1.</b> (문서 상태) 본 계약서는 제주픽 AI 「제주픽 짝꿍」 업무 위촉 계약의 표준안 마련을 위한 초안(v1.1, 2026-12-22)이며, 실제 체결 전 법률·세무 검토를 거쳐 최종 확정한다.</p>
+<p><b>1.</b> (문서 상태) 본 계약서는 제주픽 AI 「제주픽 짝꿍」 업무 위촉 계약의 표준안 마련을 위한 초안(v1.2, 2026-12-22)이며, 실제 체결 전 법률·세무 검토를 거쳐 최종 확정한다.</p>
 <p><b>2.</b> (시행) 최종 확정된 계약서는 갑과 을이 서명·날인한 날로부터 효력이 발생한다. 다만 갑과 을이 별도로 체결일을 정한 경우 그에 따른다.</p>
 <h4>계약 체결 전 확인 사항 (을 확인용)</h4>
 <p>1. 을은 근로자가 아닌 독립된 제주픽 짝꿍(이하 "파트너" 또는 "위촉 파트너", 자유직업소득자)이며, 기본급·4대보험·퇴직금이 없고 수당 지급 시 3.3%가 원천징수된다.</p>
@@ -892,22 +903,25 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 <p>4. 허수 계약·자가 결제·추천 코드 도용·부정 수급이 적발되면 즉시 해지, 미지급 수당 지급 거절(몰수), 기지급분 전액 환수 및 손해배상 청구의 대상이 된다.</p>
 <p>5. (작성계약 방지) 특별 보너스는 최소 2개월 차 유료 결제까지 유지된 매장만 카운트하며, 구간별 상한(10곳 구간 최대 10곳, 50곳 구간 최대 50곳, 100곳 구간 최대 100곳)이 적용된다.</p>
 <p>6. (작성계약 방지) 최근 3개월 연속 신규 유료 결제 실적이 0건이면 그 다음 달부터 2개월 차 이후의 유지 수당이 50% 감액되거나 지급이 정지될 수 있다.</p>
+<p>7. (유지 수당 상한·장기 무실적) 유지 수당은 매장별 최초 유료 결제월(1개월 차)을 포함해 최대 24개월 차까지 지급되며(25개월 차부터 미발생), 최근 6개월 연속 신규 유료 결제 실적이 없으면 사전 통지 후 파트너 권한 및 추천 링크가 휴면 전환되거나 계약이 해지될 수 있다. (자동 해지 아님 · 활동 재개 희망 시 갑의 확인 후 재개 가능) (제6조 제2항·제8항)</p>
 <h4>서명 및 날인</h4>
 <p>본 계약의 내용을 확인하고, 갑과 을은 각 1부씩 보관한다. 을의 서명은 전자 서명(손가락 서명 이미지)으로 하며, 갑은 전자 문서로 보관한다.</p>
 <h4>별첨 1. 수당 기준표</h4>
-<table class="c-table"><thead><tr><th>요금제</th><th>월 구독료(부가세 별도)</th><th>1개월 차</th><th>2개월 차</th><th>3개월 차부터</th></tr></thead><tbody><tr><td>스타터</td><td>49,000원</td><td>20,000원</td><td>10,000원</td><td>매월 5,000원</td></tr><tr><td>스탠다드</td><td>99,000원</td><td>40,000원</td><td>20,000원</td><td>매월 10,000원</td></tr></tbody></table>
+<table class="c-table"><thead><tr><th>요금제</th><th>월 구독료(부가세 별도)</th><th>1개월 차</th><th>2개월 차</th><th>3~24개월 차 (최대 24개월)</th></tr></thead><tbody><tr><td>스타터</td><td>49,000원</td><td>20,000원</td><td>10,000원</td><td>매월 5,000원</td></tr><tr><td>스탠다드</td><td>99,000원</td><td>40,000원</td><td>20,000원</td><td>매월 10,000원</td></tr></tbody></table>
 <p>· 1개월 차는 귀속 매장의 최초 유료 결제 입금이 확인된 달을 기준으로 한다.</p>
 <p>· 수당은 매장의 실제 결제 입금 확인 기준이며, 해지·환불·미납 시 그 달부터 발생하지 아니한다.</p>
 <p>· 모든 수당은 3.3% 원천징수 후 지급한다.</p>
+<p>· 유지 수당은 매장별 최초 유료 결제월(1개월 차)을 포함해 최대 24개월 차까지 지급되며, 25개월 차부터는 발생하지 아니한다. (제6조 제1항·제2항)</p>
 <h4>별첨 2. 목표 달성 특별 보너스 (2개월 유지 카운트 · 상한 적용)</h4>
 <table class="c-table"><thead><tr><th>누적 달성 구간</th><th>보너스 산정식</th><th>상한(최대 인정 매장 수)</th><th>예시</th></tr></thead><tbody><tr><td>10곳 달성</td><td>유지 매장 수 × 5,000원</td><td>10곳 (최대 50,000원)</td><td>9곳 유지 시 45,000원</td></tr><tr><td>50곳 달성</td><td>유지 매장 수 × 7,000원</td><td>50곳 (최대 350,000원)</td><td>45곳 유지 시 315,000원</td></tr><tr><td>100곳 달성</td><td>유지 매장 수 × 11,000원</td><td>100곳 (최대 1,100,000원)</td><td>90곳 유지 시 990,000원</td></tr></tbody></table>
 <p>· 누적 달성 기준: 최초 유료 결제 완료 매장의 누적 수 중 최소 2개월 차 유료 결제까지 유지된 매장만 카운트(무료 체험 제외). 1개월 차 결제 후 2개월 차 결제 없이 해지·환불·미납된 매장은 제외.</p>
 <p>· 각 구간 최초 달성 시 1회에 한하여 지급하는 일회성 보너스이며, 기존의 매월 유지 수당과 별도로 지급한다. (3.3% 원천징수 후 지급)</p>
 <p>· 한 달에 여러 구간을 동시에 달성해도 각 구간은 각 구간의 기준 수(10곳·50곳·100곳)까지만 인정한다. (예: 한 달에 70곳 달성 시 10곳 구간 최대 50,000원 + 50곳 구간 최대 350,000원)</p>
-<h4>별첨 3. 작성계약(단타) 방지 3종 조항 요약</h4>
+<h4>별첨 3. 작성계약(단타) 방지 3종 및 장기 무실적 조항 요약</h4>
 <p>① 2개월 유지 카운트 — 특별 보너스 누적 달성 수와 유지 매장 수는 최소 2개월 차 유료 결제까지 유지된 매장만 카운트한다. (제7조 제2항)</p>
 <p>② 보너스 상한 — 10곳 구간 최대 10곳(50,000원), 50곳 구간 최대 50곳(350,000원), 100곳 구간 최대 100곳(1,100,000원) 한도. 한 달 동시 달성 시에도 각 구간 기준 수까지만 인정한다. (제7조 제3항·제4항)</p>
 <p>③ 유지 수당 활동 조건 — 최근 3개월 연속 신규 유료 결제 0건 시 유지 수당 50% 감액 또는 지급 정지. (제6조 제7항)</p>
+<p>④ 장기 무실적(6개월) — 최근 6개월 연속 신규 0건 시 사전 통지 후 휴면 전환 또는 선택적 해지 가능(자동 해지 아님, 확인 후 재활동 가능). (제6조 제8항)</p>
 <div class="c-check"><b>갑의 초기 운영 선택 (시행 전 을에게 서면 안내)</b><br>□ 유지 수당 50% 감액 / □ 유지 수당 지급 정지</div>
 <h4>전자 서명</h4>
 <p>아래 2·3단계의 계약 정보 입력과 손가락 서명으로 전자 서명이 완료됩니다. 서명된 계약서 PDF 원본은 갑의 비공개 드라이브 폴더에 보관되며, 서명 직후 본인 사본을 저장할 수 있습니다.</p>
@@ -1214,7 +1228,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
               <ul>
                 <li><span>1개월 차</span><b>20,000원</b></li>
                 <li><span>2개월 차</span><b>10,000원</b></li>
-                <li><span>3개월 차~</span><b>매월 5,000원</b></li>
+                <li><span>3개월 차~24개월 차</span><b>매월 5,000원</b></li>
               </ul>
             </div>
             <div class="rate-card rate-hi">
@@ -1222,11 +1236,12 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
               <ul>
                 <li><span>1개월 차</span><b>40,000원</b></li>
                 <li><span>2개월 차</span><b>20,000원</b></li>
-                <li><span>3개월 차~</span><b>매월 10,000원</b></li>
+                <li><span>3개월 차~24개월 차</span><b>매월 10,000원</b></li>
               </ul>
             </div>
           </div>
           <p class="fine">＊위 수당 기준과 금액은 확정된 기준의 안내입니다. 실제 수당·정산 조건은 위촉 계약 내용을 따릅니다. ＊프리미엄 요금제 수당은 별도 협의 기준에 따릅니다. ＊모든 수당은 부가세 별도 금액 기준이며 3.3% 원천징수 후 지급됩니다.</p>
+          <p class="fine">＊유지 수당은 매장별 최초 유료 결제월(1개월 차)을 포함해 최대 24개월 차까지 지급되며, 25개월 차부터는 발생하지 않습니다.</p>
 
           <div class="bonus-box" aria-label="목표 달성 특별 보너스">
             <div class="bonus-head">
@@ -1235,9 +1250,22 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
             </div>
             <p class="bonus-base"><b>누적 달성 기준</b> · 최초 유료 결제 완료 매장 중 <b>최소 2개월 차 유료 결제까지 유지된 매장만</b> 카운트 (무료 체험 제외 · 1개월 차 결제 후 2개월 차 결제 없이 해지·환불·미납된 매장 제외)</p>
             <ul class="bonus-tiers" aria-label="목표 달성 특별 보너스 3단계">
-              <li><span class="bt-goal"><b>10곳</b> 달성</span><span class="bt-pay">유지 매장 × <b>5,000원</b> · 최대 10곳 (50,000원)</span></li>
-              <li><span class="bt-goal"><b>50곳</b> 달성</span><span class="bt-pay">유지 매장 × <b>7,000원</b> · 최대 50곳 (350,000원)</span></li>
-              <li class="bonus-hi"><span class="bt-goal"><b>100곳</b> 달성</span><span class="bt-pay">유지 매장 × <b>11,000원</b> · 최대 100곳 (1,100,000원)</span><span class="bt-ex">예: 90곳 유지 시 <b>990,000원</b> 일시 지급 (90곳 × 11,000원) · 한 달에 여러 구간을 동시에 달성해도 각 구간은 최대 10곳·50곳·100곳까지만 인정 (한 달에 70곳 달성 시 10곳 구간 최대 50,000원 + 50곳 구간 최대 350,000원)</span></li>
+              <li>
+                <span class="bt-goal"><b>10곳</b> 달성</span>
+                <span class="bt-pay">유지 매장 × <b>5,000원</b></span>
+                <span class="bt-cap">최대 10곳 · 50,000원 한도</span>
+              </li>
+              <li>
+                <span class="bt-goal"><b>50곳</b> 달성</span>
+                <span class="bt-pay">유지 매장 × <b>7,000원</b></span>
+                <span class="bt-cap">최대 50곳 · 350,000원 한도</span>
+              </li>
+              <li class="bonus-hi">
+                <span class="bt-goal"><b>100곳</b> 달성</span>
+                <span class="bt-pay">유지 매장 × <b>11,000원</b></span>
+                <span class="bt-cap">최대 100곳 · 1,100,000원 한도</span>
+                <span class="bt-ex">예: 90곳 유지 시 <b>990,000원</b> 일시 지급 (90곳 × 11,000원) · 한 달에 여러 구간을 동시에 달성해도 각 구간은 최대 10곳·50곳·100곳까지만 인정 (한 달에 70곳 달성 시 10곳 구간 최대 50,000원 + 50곳 구간 최대 350,000원)</span>
+              </li>
             </ul>
             <p class="bonus-note">＊기존 매월 지급되는 유지 수당과는 별도로, 각 구간(10·50·100곳) 최초 달성 시 1회에 한해 지급되는 일회성 특별 보너스입니다. (3.3% 원천징수 후 지급)</p>
           </div>
@@ -1248,7 +1276,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
             <div class="ico ico-navy"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div>
             <div class="txt">
               <h2>유지 수당 활동 조건</h2>
-              <span class="sub">작성계약(단타) 방지를 위한 활동 조건입니다</span>
+              <span class="sub">작성계약(단타) 방지·장기 무실적 관리를 위한 활동 조건입니다</span>
             </div>
           </div>
           <div class="pay-notes">
@@ -1256,8 +1284,12 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
               <span class="note-ico"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>
               <div><b>최근 3개월 연속 신규 유료 결제 0건 시</b><p>그 다음 달부터 2개월 차 이후의 유지 수당이 <b>50% 감액</b>되거나 지급이 <b>정지</b>될 수 있습니다. (초기 운영 기준은 대표가 선택해 시행 전 서면 안내) 신규 유료 결제가 다시 발생하면 그 다음 정산월부터 회복됩니다.</p></div>
             </div>
+            <div class="note">
+              <span class="note-ico"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <div><b>최근 6개월 연속 신규 유료 결제 0건 시</b><p>사전 안내(카카오톡·이메일 등) 후 파트너 계정과 추천 링크가 <b>휴면 상태</b>로 전환되거나, 회사 선택에 따라 계약이 <b>해지</b>될 수 있습니다. 무조건 자동 해지되는 것은 아니며, 다시 활동을 원하시면 회사 확인 후 재개할 수 있습니다.</p></div>
+            </div>
           </div>
-          <p class="fine">＊자세한 내용은 위촉 계약서 제6조 제7항, 제7조 및 별첨 3을 따릅니다.</p>
+          <p class="fine">＊자세한 내용은 위촉 계약서 제6조 제7항·제8항, 제7조 및 별첨 3을 따릅니다.</p>
         </div>
 
         <div class="card">
@@ -1477,7 +1509,7 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
     APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0p9ncoXPJkhRDrpkyPLBiqG6Sd-VpzPvtE1aRJeHgBLlJ_hc3M7Vf/exec',
     ADMIN_EMAILS: [],
     PROPOSAL_1P_URL: '',
-    CONTRACT_VERSION: 'v1.1 (2026-12-22)',
+    CONTRACT_VERSION: 'v1.2 (2026-12-22)',
     SITE_URL: 'https://jejupick.ai.kr',
     KAKAO_URL: 'https://open.kakao.com/o/sLMm1z1i',
     CONTACT_PHONE: '010-3187-0118'
