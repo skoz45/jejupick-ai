@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주픽 AI 서비스 이용 계약서 · 전자서명</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF6EF">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="제주픽 전자계약">
+<link rel="icon" href="../assets/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0B1B33; --ink2:#22384F; --muted:#5C6B7C; --faint:#8B98A8;
+  --cream:#FBF6EF; --cream2:#F4EBE0; --white:#fff;
+  --orange:#FF7A2F; --orange-deep:#D9531A; --orange-soft:#FFE7D8;
+  --emerald:#1F6F63; --emerald-soft:#E3EFEC;
+  --red:#C2410C; --red-soft:#FDECE5;
+  --line:rgba(11,27,51,.10); --line2:rgba(11,27,51,.055);
+  --shadow-s:0 1px 3px rgba(11,27,51,.06);
+  --shadow-m:0 14px 34px -16px rgba(11,27,51,.30);
+  --shadow-l:0 30px 70px -30px rgba(11,27,51,.42);
+  --r-s:12px; --r-m:16px; --r-l:22px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.6; letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased; min-height:100dvh;
+  background-image:radial-gradient(120% 60% at 100% 0%, #FFF3E6 0%, rgba(255,243,230,0) 60%),
+                   radial-gradient(90% 50% at 0% 0%, #EFF5F3 0%, rgba(239,245,243,0) 55%);
+  background-attachment:fixed;
+  padding-bottom:calc(28px + var(--safe-b));
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+input,textarea{font:inherit;color:inherit}
+[hidden]{display:none !important}
+::selection{background:rgba(255,122,47,.22)}
+
+/* ---------- test banner ---------- */
+.testbar{position:sticky;top:0;z-index:40;padding:calc(8px + var(--safe-t)) 14px 8px;background:#FFF1D6;border-bottom:1px solid #F0D9A8;color:#7A4A08;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
+
+/* ---------- header ---------- */
+.hdr{max-width:620px;margin:0 auto;padding:16px 18px 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.hdr-brand img{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);flex:none}
+.hdr-brand b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.hdr-brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--faint)}
+.hdr-sec{flex:none;font-size:11px;font-weight:800;color:var(--emerald);background:var(--emerald-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+.hero{padding:14px 4px 12px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--orange-deep)}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--orange);border-radius:2px}
+.hero h1{font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1.22;margin-top:7px}
+.hero .sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.dotsep{color:var(--faint);margin:0 4px}
+
+/* ---------- key points ---------- */
+.points{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.point{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 10px;line-height:1.4}
+.point.e{color:var(--emerald);background:var(--emerald-soft);border-color:transparent}
+
+/* ---------- cards ---------- */
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow-s);padding:18px 16px 16px;margin-top:13px}
+.card-h{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.sn{flex:none;width:26px;height:26px;border-radius:9px;background:var(--orange);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.card-h h2{font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.card-h p{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+.field{margin-top:12px}
+.field:first-of-type{margin-top:0}
+.field label,.flabel{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin-bottom:6px;letter-spacing:-.015em}
+.req{color:var(--orange-deep);margin-left:2px}
+.opt{font-weight:600;color:var(--faint);margin-left:4px;font-size:11.5px}
+.input{width:100%;min-height:50px;padding:13px 14px;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:var(--r-s);outline:none;transition:.15s}
+.input:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(255,122,47,.13)}
+.input::placeholder{color:var(--faint);font-size:14.5px}
+.input.is-bad,.sig-wrap.is-bad{border-color:#D9531A;box-shadow:0 0 0 4px rgba(217,83,26,.12)}
+.note{font-size:12.5px;line-height:1.6;color:var(--ink2);background:#FDF3E3;border:1px solid #F2DFC2;border-radius:var(--r-s);padding:10px 12px;margin-top:8px}
+.note b{color:#8A5A12;font-weight:800}
+.note.tel{background:#EFF5F3;border-color:#D8E7E2;color:var(--ink2)}
+.note.tel b{color:var(--emerald)}
+.note a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- plans ---------- */
+.plans{display:flex;flex-direction:column;gap:8px}
+.plan{position:relative;display:block;cursor:pointer}
+.plan input{position:absolute;opacity:0;pointer-events:none}
+.plan-box{display:flex;align-items:flex-start;gap:11px;border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 13px;background:var(--cream);transition:.15s}
+.plan input:checked + .plan-box{border-color:var(--orange);background:#FFF8F2;box-shadow:0 0 0 3px rgba(255,122,47,.12)}
+.plan input:focus-visible + .plan-box{outline:2px solid var(--orange);outline-offset:2px}
+.plan-radio{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #C7D0DB;background:#fff;margin-top:2px;display:grid;place-items:center;transition:.15s}
+.plan input:checked + .plan-box .plan-radio{border-color:var(--orange);background:var(--orange)}
+.plan input:checked + .plan-box .plan-radio::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+.plan-main{flex:1;min-width:0}
+.plan-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plan-name{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.plan-price{font-size:13.5px;font-weight:800;color:var(--orange-deep);white-space:nowrap}
+.plan-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
+.plan-foot{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:9px}
+
+/* ---------- terms ---------- */
+.terms-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.terms-head h3{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.terms-toggle{font-size:12px;font-weight:800;color:var(--orange-deep);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.consent-clause{font-size:12.5px;line-height:1.62;color:var(--ink2);background:var(--emerald-soft);border:1px solid #D2E5E0;border-radius:var(--r-s);padding:10px 12px;margin-bottom:9px}
+.consent-clause b{color:var(--emerald)}
+.terms{max-height:300px;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r-s);padding:12px 13px;background:#FCFAF7;font-size:12.5px;line-height:1.65;color:var(--ink2);overscroll-behavior:contain}
+.terms h3{font-size:12.8px;font-weight:800;color:var(--ink);margin:13px 0 4px;line-height:1.4}
+.terms h3:first-child{margin-top:0}
+.terms p{margin:0 0 5px;word-break:keep-all}
+.terms ol,.terms ul{margin:0 0 6px;padding-left:17px}
+.terms li{margin:0 0 3px;word-break:keep-all}
+.terms strong{color:var(--ink);font-weight:800}
+.terms code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#F1E9DF;padding:1px 4px;border-radius:4px}
+.terms table{width:100%;border-collapse:collapse;margin:6px 0 9px;font-size:11.5px}
+.terms th,.terms td{border:1px solid #D9E0E8;padding:5px 6px;text-align:left;vertical-align:top;line-height:1.45}
+.terms th{background:#F1F5F9;font-weight:800}
+.terms-fade{position:relative}
+.terms-fade::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:34px;border-radius:0 0 12px 12px;pointer-events:none;background:linear-gradient(rgba(252,250,247,0),#FCFAF7 78%)}
+.terms-fade.open::after{display:none}
+.terms.open{max-height:none}
+
+/* ---------- signature ---------- */
+.sig-hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:9px}
+.sig-wrap{position:relative;border:1.5px dashed #C7D0DB;border-radius:var(--r-m);background:#FDFBF8;overflow:hidden;touch-action:none}
+.sig-wrap.is-signed{border-style:solid;border-color:var(--emerald);background:#fff}
+.sig-wrap canvas{display:block;width:100%;height:168px;touch-action:none;cursor:crosshair}
+.sig-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;font-weight:700;color:#A9B4C2;pointer-events:none;letter-spacing:.02em}
+.sig-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.sig-tip{font-size:11.5px;color:var(--faint);line-height:1.45}
+.sig-clear{flex:none;min-height:40px;padding:0 13px;border-radius:10px;background:var(--cream2);color:var(--ink2);font-size:12.5px;font-weight:800}
+.sig-clear:active{background:#EADFD0}
+
+/* ---------- agree ---------- */
+.agree{display:flex;align-items:flex-start;gap:10px;margin-top:14px;background:var(--cream);border:1.5px solid var(--line);border-radius:var(--r-m);padding:12px 13px;cursor:pointer;transition:.15s}
+.agree.is-bad{border-color:#D9531A;background:#FFF6F2}
+.agree input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange);cursor:pointer}
+.agree span{font-size:13px;line-height:1.58;color:var(--ink2);word-break:keep-all}
+.agree b{color:var(--ink);font-weight:800}
+.agree-sub{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+.err{margin-top:12px;font-size:13px;font-weight:700;color:var(--red);background:var(--red-soft);border-radius:var(--r-s);padding:10px 12px;line-height:1.55}
+.submit{margin-top:14px;width:100%;min-height:56px;padding:0 18px;border-radius:var(--r-m);background:var(--ink);color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.025em;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow-m);transition:.15s}
+.submit:active{transform:translateY(1px)}
+.submit[disabled]{opacity:.62;pointer-events:none}
+.submit.busy{background:#33475F}
+.fine{font-size:11.5px;color:var(--faint);line-height:1.6;margin-top:10px;text-align:center;word-break:keep-all}
+.fine a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- done ---------- */
+.done{margin-top:14px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow-l);padding:26px 18px 20px;text-align:center}
+.done-ico{width:64px;height:64px;border-radius:50%;background:var(--emerald);color:#fff;font-size:32px;font-weight:800;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 14px 30px -12px rgba(31,111,99,.55)}
+.done h2{font-size:22px;font-weight:800;letter-spacing:-.035em;line-height:1.3}
+.done-sub{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:6px;word-break:keep-all}
+.done-info{margin:16px 0 0;border:1px solid var(--line);border-radius:var(--r-m);background:var(--cream);text-align:left;overflow:hidden}
+.done-info > div{display:flex;gap:10px;padding:10px 13px;border-top:1px solid var(--line2)}
+.done-info > div:first-child{border-top:0}
+.done-info dt{flex:none;width:92px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
+.done-info dd{flex:1;min-width:0;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5;word-break:break-word}
+.pdf-btn{margin-top:15px;width:100%;min-height:56px;padding:0 18px;border-radius:var(--r-m);background:var(--emerald);color:#fff;font-size:16px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 14px 30px -14px rgba(31,111,99,.55);transition:.15s}
+.pdf-btn:active{transform:translateY(1px)}
+.pdf-btn.saved{background:var(--ink)}
+.inapp{font-size:12px;color:var(--muted);line-height:1.6;background:#F4F7FA;border:1px solid var(--line);border-radius:var(--r-s);padding:9px 11px;margin-top:10px;text-align:left}
+.inapp b{color:var(--ink2)}
+.mailmsg{font-size:12.5px;font-weight:700;color:var(--emerald);line-height:1.6;margin-top:12px;background:var(--emerald-soft);border-radius:var(--r-s);padding:10px 12px;text-align:left}
+.mailmsg.warn{color:var(--red);background:var(--red-soft)}
+.mailmsg.plain{color:var(--ink2);font-weight:600;background:var(--cream);border:1px solid var(--line)}
+
+/* ---------- footer ---------- */
+.foot{max-width:620px;margin:22px auto 0;padding:0 20px;text-align:center;font-size:11.5px;color:var(--faint);line-height:1.7}
+.foot b{color:var(--muted);font-weight:700}
+.foot a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(22px + var(--safe-b));transform:translateX(-50%);z-index:60;max-width:calc(100vw - 40px);background:rgba(11,27,51,.94);color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow-m);text-align:center;line-height:1.45}
+
+@media (min-width:700px){
+  .hero h1{font-size:32px}
+  .card{padding:22px 22px 20px}
+  .sig-wrap canvas{height:190px}
+  .done{padding:34px 28px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<div class="testbar" id="testbar" hidden>⚠️ 테스트 모드 — Apps Script 주소(APPS_SCRIPT_URL)가 아직 연결되지 않아 실제 제출·저장은 되지 않습니다.</div>
+
+<header class="hdr">
+  <div class="hdr-brand">
+    <img src="../assets/logo.png" alt="제주픽 AI">
+    <div>
+      <b>제주픽 AI</b>
+      <small>JEJUPICK AI</small>
+    </div>
+  </div>
+  <span class="hdr-sec">전자계약 · 안전 서명</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">제주픽 AI 전자계약</span>
+    <h1>서비스 이용 계약서</h1>
+    <p class="sub">문서번호 JP-CLIENT-2026-01 <span class="dotsep">·</span> 손가락 서명으로 1분이면 완료됩니다.</p>
+    <div class="points">
+      <span class="point e">무약정 · 위약금 0원</span>
+      <span class="point">해지 시 해당 월까지만</span>
+      <span class="point">AI 연출 일부 포함 표시</span>
+      <span class="point">성과 미보장</span>
+      <span class="point">주민등록번호 수집 안 함</span>
+    </div>
+  </section>
+
+  <!-- ══════════ 입력 폼 ══════════ -->
+  <form id="contractForm" novalidate autocomplete="on">
+
+    <section class="card" aria-labelledby="sec1">
+      <div class="card-h">
+        <span class="sn" aria-hidden="true">1</span>
+        <div>
+          <h2 id="sec1">매장 · 대표자 정보</h2>
+          <p>계약서에 기재될 내용입니다. 정확히 입력해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="storeName">매장명 (상호)<span class="req">*</span></label>
+        <input class="input" id="storeName" name="store_name" type="text" maxlength="40" placeholder="예) 종달돌담피자" autocomplete="organization" enterkeyhint="next" required>
+      </div>
+
+      <div class="field">
+        <label for="ceoName">대표자 성명<span class="req">*</span></label>
+        <input class="input" id="ceoName" name="name" type="text" maxlength="30" placeholder="예) 홍길동" autocomplete="name" enterkeyhint="next" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">연락처<span class="req">*</span></label>
+        <input class="input" id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="예) 010-0000-0000" autocomplete="tel" enterkeyhint="next" required>
+      </div>
+
+      <div class="field">
+        <span class="flabel" id="planLabel">이용 요금제<span class="req">*</span></span>
+        <div class="plans" role="radiogroup" aria-labelledby="planLabel">
+          <label class="plan">
+            <input type="radio" name="plan" value="스타터" data-desc="월 49,000원 (VAT 별도)">
+            <span class="plan-box">
+              <span class="plan-radio" aria-hidden="true"></span>
+              <span class="plan-main">
+                <span class="plan-top"><span class="plan-name">스타터</span><span class="plan-price">월 49,000원</span></span>
+                <span class="plan-desc">월 8회 콘텐츠 · 시네마틱 5초 인트로 첫 회 1회 서비스 · 5개 국어 QR 메뉴판 단독 제작 시 39,000원 별도</span>
+              </span>
+            </span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="plan" value="스탠다드" data-desc="월 99,000원 (VAT 별도)">
+            <span class="plan-box">
+              <span class="plan-radio" aria-hidden="true"></span>
+              <span class="plan-main">
+                <span class="plan-top"><span class="plan-name">스탠다드</span><span class="plan-price">월 99,000원</span></span>
+                <span class="plan-desc">월 15회 콘텐츠 · 시네마틱 5초 인트로 월 2회 정식 포함 · 5개 국어 QR 메뉴판 무료 포함</span>
+              </span>
+            </span>
+          </label>
+          <label class="plan">
+            <input type="radio" name="plan" value="선택형" data-desc="상담 후 결정">
+            <span class="plan-box">
+              <span class="plan-radio" aria-hidden="true"></span>
+              <span class="plan-main">
+                <span class="plan-top"><span class="plan-name">선택형</span><span class="plan-price">상담 후 결정</span></span>
+                <span class="plan-desc">QR 메뉴판 단독(39,000원 / 1회) 등 필요한 서비스만 골라 상담으로 정하는 방식입니다.</span>
+              </span>
+            </span>
+          </label>
+        </div>
+        <p class="plan-foot">모든 월간 요금제는 <b>부가가치세(VAT) 별도 · 무약정 · 위약금 0원</b>이며, 해지 의사 통보 시 해당 월까지만 진행됩니다.<br>결제 방식: <b>계좌이체 (홈택스 현금영수증 발급)</b> · 수납 명의: 꽃길만 걷차</p>
+      </div>
+
+      <div class="field">
+        <label for="email">이메일<span class="opt">(선택)</span></label>
+        <input class="input" id="email" name="email" type="email" inputmode="email" maxlength="80" placeholder="계약서 사본을 메일로 받으실 분만 적어 주세요" autocomplete="email" enterkeyhint="next">
+        <p class="note tel" id="contactNotice">※ 이메일이 없으신가요? 입력하지 않으셔도 되며, 제주픽 AI(010-3187-0118 · 전화/문자)로 요청하시면 사본을 보내드립니다.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec2">
+      <div class="card-h">
+        <span class="sn" aria-hidden="true">2</span>
+        <div>
+          <h2 id="sec2">계약 내용 확인</h2>
+          <p>서명하기 전에 계약서 전문과 확인 사항을 꼭 봐 주세요.</p>
+        </div>
+      </div>
+
+      <div class="consent-clause">
+        <b>전자문서·전자서명 동의</b> — 본 계약은 「전자문서 및 전자거래 기본법」·「전자서명법」에 따른 전자문서·전자서명으로 체결됩니다. 아래 <b>[동의 및 서명 완료]</b>를 누르면 계약서 전문을 확인하고 전자서명으로 체결하는 것에 동의한 것으로 봅니다.
+      </div>
+
+      <div class="terms-head">
+        <h3>계약서 전문 (제1조 ~ 제14조 · 확인 사항)</h3>
+        <button type="button" class="terms-toggle" id="termsToggle" aria-expanded="false" aria-controls="termsBox">펼쳐서 전체 보기</button>
+      </div>
+      <div class="terms-fade" id="termsFade">
+        <div class="terms" id="termsBox" tabindex="0" aria-label="제주픽 AI 서비스 이용 계약서 전문">
+<p>꽃길만 걷차(제주픽 AI)(이하 "갑")와 위 "을"은 갑이 제공하는 매장 사진 보정·온라인 콘텐츠 제작, 5개 국어 QR 메뉴판, AI 검색용 매장 정보 데이터 구축·관리 서비스(이하 "서비스")의 이용에 관하여 상호 대등한 지위에서 다음과 같이 서비스 이용 계약(이하 "본 계약")을 체결한다.</p>
+<h3>제1조 (목적 및 적용 범위)</h3>
+<ol class="ol">
+<li>본 계약은 갑이 제주 지역 매장(이하 "매장")의 대표자 또는 사업자인 을에게 제공하는 서비스의 이용 조건과 갑·을의 권리·의무 및 책임을 정하는 것을 목적으로 한다.</li>
+<li>본 계약에 정하지 않은 사항은 갑의 공식 홈페이지 이용약관(https://jejupick.ai.kr/terms/, 이하 "상세 약관") 및 개인정보 처리 안내에 따르며, 본 계약서·상담에서 확정한 개별 약정이 상세 약관과 다르면 개별 약정이 우선한다.</li>
+<li>본 계약은 을이 본 계약서에 매장 정보를 기재·서명하여 제출하고, 갑이 확인(접수·수락 안내 또는 요금 납부 확인)함으로써 성립한다.</li>
+</ol>
+<h3>제2조 (서비스의 내용 및 제공 범위)</h3>
+<ol class="ol">
+<li>갑은 을에게 다음 각 호의 서비스를 제공한다. 세부 제공량과 내용은 을이 선택한 요금제(제3조)와 상담·계약서에 적힌 조건에 따른다.</li>
+</ol>
+<ul class="ul">
+<li>가. <strong>매장 사진 보정 및 온라인 콘텐츠 제작·게시</strong>: 을이 촬영·제공한 매장·음식 사진 보정, 15~20초 내외의 릴스·쇼츠 영상 제작, 네이버 플레이스 소식·구글 지도·인스타그램·유튜브 등 채널 게시</li>
+<li>나. <strong>5개 국어 QR 메뉴판</strong>: 한국어·영어·일본어·중국어·스페인어 메뉴판 웹페이지 제작·호스팅(menu.jejupick.ai.kr 등 갑이 지정한 주소)</li>
+<li>다. <strong>AI 검색용 매장 정보 데이터 구축·관리</strong>: AI 검색·AI 비서가 매장 정보를 정확히 읽을 수 있도록 정리한 공개 데이터(llms.txt, menu.json 등, all-data-for-ai.jejupick.ai.kr 등 갑이 지정한 주소)의 제작·갱신</li>
+<li>라. <strong>시네마틱 5초 인트로</strong>: 매장 사진·대표 메뉴를 AI로 연출한 5초 내외의 도입 영상(제공 횟수는 제3조에 따른다)</li>
+</ul>
+<ol class="ol">
+<li><strong>QR 메뉴판 실물 비치 범위</strong>: 갑은 QR 메뉴판의 웹페이지 제작·호스팅, 인쇄용 파일(QR PNG · A4 POP PDF) 제공 및 테이블 비치 방법 안내까지 담당한다. <strong>실물 출력물 제작(방수 라벨·아크릴 거치대 등)·스티커 발주·매장 내 설치 대행은 서비스 범위에 포함되지 않으며</strong>, 을이 직접 제작·비치하거나 별도로 협의한다.</li>
+<li>갑은 AI 검색에서의 노출·추천·순위를 보장하지 않으며, AI 검색용 매장 정보 데이터는 AI가 매장 정보를 정확히 이해하도록 돕는 보조 자료이다.</li>
+</ol>
+<h3>제3조 (요금제 및 이용료)</h3>
+<ol class="ol">
+<li>갑의 유료 요금제는 다음 각 호와 같으며, 표시 금액은 모두 <strong>부가가치세(VAT) 별도</strong>이다.</li>
+</ol>
+<table class="tbl">
+<tr><th>요금제</th><th>이용료</th><th>주요 내용</th></tr>
+<tr><td>스타터</td><td>월 49,000원</td><td>월 8회 콘텐츠 · 시네마틱 5초 인트로 첫 회 1회 서비스 · 5개 국어 QR 메뉴판 단독 제작 시 39,000원 별도</td></tr>
+<tr><td>스탠다드</td><td>월 99,000원</td><td>월 15회 콘텐츠 · 시네마틱 5초 인트로 월 2회 정식 포함 · 5개 국어 QR 메뉴판 무료 포함</td></tr>
+<tr><td>QR 메뉴판 단독</td><td>39,000원 / 1회</td><td>5개 국어 QR 메뉴판 1회 제작·세팅(월 구독과 별개 단건)</td></tr>
+</table>
+<ol class="ol">
+<li>모든 월간 요금제는 <strong>약정 기간이 없는 무약정 구독</strong>이며, <strong>중도 해지 위약금은 0원</strong>이다.</li>
+<li>회차 수는 콘텐츠 1편(릴스·쇼츠 또는 요금제에서 정한 단위)을 1회로 계산하며, 사진이 여러 장이더라도 1편으로 제작되는 경우에는 1회로 계산한다.</li>
+<li>요금제 가격·구성을 변경할 때에는 최소 7일 전에 안내하며, 변경 전에 이미 결제한 결제 주기의 요금과 조건은 해당 주기가 끝날 때까지 그대로 적용한다.</li>
+</ol>
+<h3>제4조 (결제 및 수납)</h3>
+<ol class="ol">
+<li>월간 구독 이용료는 매월 초 또는 상담·계약서에서 정한 결제일에 <strong>다음 달분을 미리 납부(선납)</strong>하며, 다음 결제일 전까지 해지 의사가 없으면 매월 같은 조건으로 갱신된다.</li>
+<li>이용료는 <strong>계좌이체</strong>로 납부하며, 갑은 <strong>홈택스 현금영수증(지출증빙용 또는 소득공제용)</strong>을 발급할 수 있다. 갑은 현재 간이과세자로 세금계산서를 발행하지 않는다.</li>
+<li><strong>수납 명의 및 품목명</strong>: 운영·수납 명의는 <strong><code>꽃길만 걷차</code></strong>이며, 품목명은 <strong><code>매장 사진 보정 및 온라인 메뉴 데이터 구축</code></strong> 또는 <strong><code>AI 검색용 매장 정보 데이터 구축 및 관리</code></strong>로 표기한다.</li>
+<li><strong>계좌번호 안내</strong>: 계좌번호는 본 계약서 및 공개 문서에 기재하지 않으며, 확정 고객에게만 카카오톡 1:1 상담방으로 별도 안내한다.</li>
+<li>을은 상담을 통해 <strong>3개월 선불 묶음</strong> 결제를 선택할 수 있으며, 결제일·방법은 상담·계약서에서 정한다.</li>
+<li>을이 납부기한을 넘겨 이용료를 납부하지 않으면 갑은 상당한 기간을 정하여 이행을 최고한 뒤 서비스를 일시 중지할 수 있다. 갑의 귀책으로 제공하지 못한 회차는 환불하거나 다음 달로 이월한다.</li>
+</ol>
+<h3>제5조 (이용자의 자료 제공 의무 및 책임)</h3>
+<ol class="ol">
+<li>을은 서비스 제공에 필요한 매장 사진, 메뉴·가격, 원산지·성분·알레르기 정보, 영업시간 등 자료(이하 "제공 자료")를 카카오톡 1:1 상담방 또는 갑이 안내한 방법으로 제공한다.</li>
+<li><strong>사진 원본 기준</strong>: 제공 자료는 <strong>을이 직접 촬영한 원본</strong>을 기준으로 한다. 을은 타인이 촬영·제작한 사진, 포털·배달앱·리뷰에 올라온 사진, 다른 매장의 상호·상표가 크게 보이는 자료를 무단으로 제공하여서는 안 되며, 제공 전에 관련 권리자의 사용 허락을 받아야 한다.</li>
+<li><strong>초상권</strong>: 손님·종업원·미성년자가 알아볼 수 있게 나오는 사진·영상은 제공 전에 해당 인물의 동의를 받거나 <strong>모자이크·크롭</strong> 등으로 식별되지 않게 처리하며, 이와 관련된 초상권·저작권·상표권 분쟁의 책임은 을에게 있다.</li>
+<li>을은 제공 자료의 내용이 사실과 부합하는지 확인할 책임을 지며, 허위·과장 표시·광고로 인한 분쟁·행정처분·손해는 을이 책임진다. 제공 자료에 주민등록번호·계좌번호·카드번호 등 민감한 개인정보가 포함되지 않도록 주의한다.</li>
+<li>을이 자료 제공을 지연하거나 제공하지 않아 발생하는 일정 지연·품질 저하에 대하여 갑은 책임을 지지 않으며, 해당 회차는 상담을 통해 이월·조정한다.</li>
+</ol>
+<h3>제6조 (지식재산권 및 결과물의 사용)</h3>
+<ol class="ol">
+<li>갑이 서비스 제공 과정에서 제작·보정·편집·합성한 콘텐츠(사진·릴스·쇼츠·문구·QR 메뉴판·AI 검색용 매장 정보 데이터·시네마틱 인트로 등)의 저작권 및 지식재산권은 갑 또는 갑에 정당한 사용 권한을 부여한 권리자에게 귀속된다.</li>
+<li>을은 서비스 이용 기간 동안 및 서비스 종료 이후에도 완성 콘텐츠를 <strong>자기 매장의 홍보 목적</strong>(매장 내 게시, 매장 관련 SNS·채널 게시, 인쇄물 제작 등)으로 자유롭게 사용할 수 있다. 이 허락은 비독점적이며 기간·지역의 제한이 없다.</li>
+<li>을은 갑의 사전 서면(카카오톡 등 전자적 방식 포함) 동의 없이 완성 콘텐츠를 제3자에게 양도·판매·대여하거나 일반 광고대행·콘텐츠 제작·재판매 목적으로 사용할 수 없다.</li>
+<li>갑은 완성 콘텐츠를 <strong>포트폴리오, 공식 홈페이지, 크몽, SNS 등 갑의 서비스 홍보 목적</strong>으로 사용할 수 있다. 을이 원하지 않으면 카카오톡 1:1 상담방으로 알려 주시면 갑은 지체 없이 게시 중단·삭제 등 필요한 조치를 취한다.</li>
+</ol>
+<h3>제7조 (AI 연출 고지 및 성과 보장의 부인)</h3>
+<ol class="ol">
+<li><strong>AI 연출 고지</strong>: 시네마틱 5초 인트로에는 <strong>AI로 생성·합성·연출한 이미지·영상</strong>이 일부 포함될 수 있으며, 해당 콘텐츠에는 <strong><code>*인트로 일부 AI 연출 이미지 포함</code></strong>을 자막·설명란 등에 표시한다. AI 연출 이미지는 실제 매장의 모습·조리 과정·재료·양 등과 다를 수 있다.</li>
+<li>을은 갑이 표시한 AI 연출 고지 문구를 임의로 삭제·변조하거나 AI 연출 콘텐츠를 실제 매장의 모습인 것처럼 허위·과장하여 표시·광고하여서는 안 된다.</li>
+<li><strong>성과 보장 불가</strong>: 갑은 서비스를 성실하게 제공할 의무를 부담하되, <strong>매출, 방문객 수, 예약 건수, 조회수, 좋아요·팔로워 수, 상위 노출·AI 검색 노출·추천·순위 등 구체적인 성과를 보장하지 않는다.</strong> 성과 리포트·통계 수치는 참고 자료이며 실제와 차이가 있을 수 있다.</li>
+</ol>
+<h3>제8조 (운영사 표기 — Powered by 제주픽 AI)</h3>
+<ol class="ol">
+<li>갑이 제작·호스팅 또는 운영하는 5개 국어 QR 메뉴판 및 AI 검색용 매장 정보 데이터의 맨 하단에는 운영사 표기로 <strong><code>Powered by 제주픽 AI</code></strong>와 공식 홈페이지 주소(https://jejupick.ai.kr)가 <strong>1줄</strong> 포함된다.</li>
+</ol>
+<ul class="ul">
+<li>표시 예시: <code>Powered by 제주픽 AI (https://jejupick.ai.kr) — 제주 소상공인 릴스·다국어 QR 메뉴판·AI 전용 매장 데이터 구축·운영</code></li>
+</ul>
+<ol class="ol">
+<li>운영사 표기는 갑이 제작·관리하는 데이터임을 밝히는 최소한의 출처 표기이며, 매장 메뉴 정보를 가리지 않도록 맨 아래에 1줄 이내로 표시한다. 을은 서비스 이용 기간 동안 이 표기가 유지되는 것에 동의한다.</li>
+</ol>
+<h3>제9조 (계약 기간·해지·환불)</h3>
+<ol class="ol">
+<li><strong>무약정 월간 구독</strong>: 본 계약은 약정 기간이 없으며 위약금은 0원이다. 을은 언제든지 다음 결제일 전까지 카카오톡 1:1 상담방으로 해지 의사를 밝히면 해지할 수 있고, <strong>해지 의사 통보 시 해당 월까지만 진행</strong>되며 다음 달부터 이용료가 청구되지 않는다.</li>
+<li><strong>환불 기준</strong>: 이미 결제한 이용료는 다음 각 호의 기준에 따라 환불한다.</li>
+</ol>
+<ul class="ul">
+<li>작업 착수 전: 결제일로부터 7일 이내 청약 철회·환불 요청 시 전액 환불</li>
+<li>작업 착수 후 발행 전: 진행 정도에 따른 제작 비용·자료·AI 생성 비용 등을 공제한 잔액 환불(공제 내역 안내)</li>
+<li>발행 완료 회차 및 이에 준하여 완성된 회차: 환불 제외</li>
+<li>을의 사정으로 자료를 제공하지 않아 진행하지 못한 회차: 환불 제외 가능(이월·조정 협의)</li>
+</ul>
+<ol class="ol">
+<li><strong>단건 서비스(QR 메뉴판 단독)</strong>: 제작 착수 전에는 전액 환불하며, 착수 후에는 진행 정도에 따라 협의한다. 이미 발급·전달이 완료된 파일(QR PNG·A4 POP PDF·메뉴판 HTML 등)은 환불 대상에서 제외될 수 있다.</li>
+<li><strong>갑의 귀책</strong>: 갑의 사유로 서비스를 제공하지 못한 회차는 을의 선택에 따라 환불하거나 다음 달로 이월한다. 이 조항은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관계 법령에서 정한 소비자의 권리를 제한하지 않는다.</li>
+</ol>
+<h3>제10조 (서비스의 변경·중지 및 종료)</h3>
+<ol class="ol">
+<li>갑은 서비스 품질 향상을 위해 구성·제공 방식을 변경할 수 있으며, 을에게 중요한 변경이 있는 경우 사전에 안내한다.</li>
+<li><strong>불가피한 서비스 종료</strong>: 갑은 불가피한 사유로 서비스를 종료하는 경우 <strong>60일 전에 사전 고지</strong>하고, <strong>장기 구독 고객에게는 2~3개월의 무상 유예 기간</strong>을 제공한다.</li>
+<li>시스템 점검·통신 장애, 천재지변·불가항력, 외부 플랫폼 장애·정책 변경, 을의 약관 위반 또는 이용료 연체 시 갑은 서비스를 일시 중지할 수 있다. 갑의 귀책 없는 사유로 중지된 기간은 을의 요청에 따라 기간 연장 또는 회차 조정한다.</li>
+</ol>
+<h3>제11조 (외부 플랫폼 및 책임의 한도)</h3>
+<ol class="ol">
+<li>갑은 유튜브·인스타그램·네이버·구글·당근·카카오톡·크몽 및 AI 검색 서비스 등 제3자 외부 플랫폼에 콘텐츠를 게시·등록한다. 외부 플랫폼의 약관·정책·알고리즘·심사 기준은 갑이 통제할 수 없으며, 그로 인한 노출 제한·삭제·계정 제재 등에 대하여 갑은 책임을 지지 않는다.</li>
+<li>갑의 <strong>고의 또는 중대한 과실</strong>로 인한 손해는 갑이 전부 배상한다. 갑의 경과실로 인한 손해는 <strong>손해 발생일 또는 청구일 기준 직전 3개월간 을이 갑에게 실제 지급한 이용료의 합계액</strong>(단건 서비스의 경우 해당 단건의 이용료)을 한도로 배상한다. 이 한도는 생명·신체에 대한 손해에는 적용되지 않는다.</li>
+<li>천재지변·전쟁·국가적 재난, 통신·전산 장애, 외부 플랫폼 정책·알고리즘 변경, 해킹 등 갑이 합리적으로 통제할 수 없는 사유로 인한 손해에 대하여 갑은 책임을 지지 않는다. 을의 귀책(자료의 권리 침해·허위 정보 제공·외부 플랫폼 약관 위반 등)으로 갑에 손해가 발생한 경우 을은 이를 배상한다.</li>
+</ol>
+<h3>제12조 (개인정보 보호 및 비밀유지)</h3>
+<ol class="ol">
+<li>갑은 다음 각 호의 정보를 본 계약의 체결·이행, 제작·상담 답변, 요금 청구·결제 확인 목적으로만 수집·이용하며, <strong>주민등록번호 등 민감한 개인정보를 수집하지 않는다.</strong></li>
+</ol>
+<ul class="ul">
+<li>필수: 매장명(상호), 사업자등록번호, 대표자 성함, 연락처, 선택 플랜, 이용 개시일, 서명, 계약 동의 여부 및 동의 시각</li>
+<li>선택: 월 결제 희망일, 특약 메모</li>
+</ul>
+<ol class="ol">
+<li>수집한 정보는 제3자에게 판매·제공하지 않으며, 계약·상담 종료 후 <strong>1년</strong> 보관한 뒤 지체 없이 파기한다(파기 요청 시 즉시 파기, 법령상 보존 기록은 해당 기간 보관).</li>
+<li>갑은 서비스 제공을 위해 Google LLC(Google Drive·Sheets·Apps Script), GitHub, Inc.(GitHub Pages) 등에 개인정보 처리 업무의 일부를 위탁할 수 있다.</li>
+<li>갑과 을은 서비스 과정에서 알게 된 상대방의 영업 비밀·매장 정보·가격·원가 정보 등을 제3자에게 누설하거나 서비스 목적 외로 사용하지 않으며, 이 의무는 계약 종료 후 <strong>3년간</strong> 존속한다. 을은 언제든지 본인 정보의 열람·정정·삭제·처리 정지를 카카오톡 1:1 상담방으로 요청할 수 있다.</li>
+</ol>
+<h3>제13조 (분쟁 해결 및 관할)</h3>
+<ol class="ol">
+<li>본 계약은 대한민국 법률을 준거법으로 하며, 분쟁이 발생한 경우 양 당사자는 먼저 상호 존중과 성실한 협의로 해결하기 위해 노력한다.</li>
+<li>협의가 이루어지지 않는 경우 <strong>제주지방법원</strong>을 제1심 관할 법원으로 한다. 다만 을이 「소비자기본법」 등 관련 법령에 따라 행사할 수 있는 권리는 제한되지 않는다.</li>
+<li>문의·불만·분쟁 접수: 공식 홈페이지 https://jejupick.ai.kr · 카카오톡 1:1 상담방 https://open.kakao.com/o/sLMm1z1i (접수일로부터 7일 이내 처리 결과 안내 노력).</li>
+</ol>
+<h3>제14조 (특약 사항)</h3>
+<p>본 계약에서 정하지 아니한 사항이나 상담을 통해 달리 합의한 사항이 있는 경우, 갑·을이 카카오톡 1:1 상담방 등 전자적 방법으로 합의한 내용에 따른다. 본 계약서에 별도로 기재된 특약 사항은 없다.</p>
+<h3>계약 체결 전 확인 사항 (을 확인용)</h3>
+<p>을은 서명하기 전에 다음 사항을 반드시 확인하여야 한다.</p>
+<ol class="ol">
+<li>모든 월간 요금제는 <strong>무약정·위약금 0원</strong>이며, 해지 의사 통보 시 <strong>해당 월까지만 진행</strong>된다.</li>
+<li>시네마틱 5초 인트로에는 <strong>일부 AI 연출 이미지가 포함</strong>되며 <code>*인트로 일부 AI 연출 이미지 포함</code> 표기가 들어간다. <strong>매출·방문객 수·예약·조회수·상위 노출·AI 검색 노출은 보장하지 않는다.</strong></li>
+<li>사진은 <strong>을이 직접 촬영한 원본</strong>을 기준으로 하며, 타인·리뷰 사진의 무단 사용과 초상권(모자이크·크롭) 책임은 을에게 있다. <strong>QR 메뉴판 실물 인쇄·설치 대행은 포함되지 않는다</strong>(웹페이지·인쇄용 파일(QR PNG·A4 POP PDF)·비치 방법 안내까지 제공).</li>
+<li>수납 명의는 <code>꽃길만 걷차</code>이고, 계좌번호는 계약서에 기재하지 않고 <strong>확정 고객에게 1:1 카카오톡으로 별도 안내</strong>한다(계좌이체 + 홈택스 현금영수증).</li>
+</ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec3">
+      <div class="card-h">
+        <span class="sn" aria-hidden="true">3</span>
+        <div>
+          <h2 id="sec3">서명 및 동의</h2>
+          <p>아래 칸에 성함을 손가락으로 서명해 주세요.</p>
+        </div>
+      </div>
+
+      <p class="sig-hint">서명은 계약서 PDF에 그대로 들어가며, 서명 시각(KST)·계약서 해시(SHA-256)와 함께 비공개 보관함에 안전하게 저장됩니다.</p>
+      <div class="sig-wrap" id="sigWrap">
+        <canvas id="sigCanvas" aria-label="손가락 서명 입력란"></canvas>
+        <span class="sig-ph" id="sigPh">여기에 서명</span>
+      </div>
+      <div class="sig-bar">
+        <span class="sig-tip">손가락(또는 마우스)으로 크게 서명해 주세요.</span>
+        <button type="button" class="sig-clear" id="sigClear">지우기</button>
+      </div>
+
+      <label class="agree" id="agreeWrap">
+        <input type="checkbox" id="agreeChk">
+        <span>
+          <b>위 계약 내용과 계약 체결 전 확인 사항을 모두 확인</b>하였으며, <b>전자문서·전자서명</b> 및 <b>개인정보 수집·이용</b>에 동의합니다.
+          <span class="agree-sub">수집 항목: 매장명(상호), 대표자 성명, 연락처, 선택 이메일, 요금제, 서명 · 이용 목적: 계약 체결·이행, 계약서 사본 발송 · 보관: 계약 종료 후 1년(파기 요청 시 즉시 파기). 주민등록번호는 수집하지 않습니다.</span>
+        </span>
+      </label>
+
+      <p class="err" id="formErr" role="alert" hidden></p>
+
+      <button type="submit" class="submit" id="submitBtn">
+        <span aria-hidden="true">✍️</span> 동의 및 서명 완료
+      </button>
+      <p class="fine">제출하시면 계약이 완료되고 계약서 PDF를 바로 저장하실 수 있어요. <a href="https://jejupick.ai.kr/terms/" target="_blank" rel="noopener noreferrer">상세 이용약관</a></p>
+    </section>
+  </form>
+
+  <!-- ══════════ 완료 화면 ══════════ -->
+  <section class="done" id="donePanel" hidden aria-live="polite">
+    <div class="done-ico" aria-hidden="true">✓</div>
+    <h2>계약이 완료되었습니다</h2>
+    <p class="done-sub">사장님, 제주픽 AI 서비스 이용 계약서가 전자서명으로 체결되었어요.</p>
+
+    <dl class="done-info">
+      <div><dt>계약ID</dt><dd id="doneId"></dd></div>
+      <div><dt>계약 일시</dt><dd id="doneAt"></dd></div>
+      <div><dt>매장 / 대표자</dt><dd id="doneWho"></dd></div>
+      <div><dt>요금제</dt><dd id="donePlan"></dd></div>
+    </dl>
+
+    <button type="button" class="pdf-btn" id="pdfBtn"><span aria-hidden="true">📥</span> 내 계약서 PDF 저장</button>
+    <p class="inapp">카톡·앱 안에서 저장이 안 되면 오른쪽 위 <b>⋯ → 다른 브라우저로 열기</b>(사파리·크롬)로 연 뒤 다시 눌러 주세요.</p>
+    <p class="mailmsg" id="mailMsg" hidden></p>
+    <p class="fine">이 화면을 닫아도 계약은 완료됩니다.<br>계약서 사본은 제주픽 AI 비공개 보관함에 안전하게 보관되며, 필요하시면 <span id="doneContact">제주픽 AI(010-3187-0118 · 전화/문자)</span>로 요청하시면 다시 보내드립니다.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <b>꽃길만 걷차 (제주픽 AI)</b> · <a href="https://jejupick.ai.kr" target="_blank" rel="noopener noreferrer">jejupick.ai.kr</a><br>
+  본 페이지는 검색에 노출되지 않는 전자계약 전용 페이지입니다.
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+/* ══════════════════════════════════════════════════════════════════════
+   ★ 제주픽 AI 전자계약 (/contract/) — 배포 후 손볼 곳은 이 CONFIG 하나입니다.
+   ──────────────────────────────────────────────────────────────────────
+   ① APPS_SCRIPT_URL : Apps Script [배포 → 배포 관리 → 새 버전] 후 나온
+                        웹앱 주소(https://script.google.com/macros/s/.../exec)를
+                        아래 따옴표 안에 한 줄만 붙여넣으면 바로 연결됩니다.
+                        (비워 두면 "테스트 모드" 안내 배너가 뜹니다)
+   ② CONTACT_PHONE · CONTACT_NOTICE : 이메일 칸 아래 안내 문구 (대표님 확인 완료 · 2026-12-22)
+                        번호를 바꾸려면 이 두 줄만 바꾸면 화면·완료 안내에 함께 반영됩니다.
+   ══════════════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  APPS_SCRIPT_URL: "",
+  CONTACT_PHONE: "010-3187-0118",
+  CONTACT_NOTICE: "※ 이메일이 없으신가요? 입력하지 않으셔도 되며, 제주픽 AI(010-3187-0118 · 전화/문자)로 요청하시면 사본을 보내드립니다.",
+  DOC_NO: "JP-CLIENT-2026-01",
+  DOC_VERSION: "JP-CLIENT-2026-01 · v1.0",
+  PAYMENT_METHOD: "계좌이체(홈택스 현금영수증)",
+  PLAN_LABELS: { "스타터": "스타터 · 월 49,000원 (VAT 별도)", "스탠다드": "스탠다드 · 월 99,000원 (VAT 별도)", "선택형": "선택형 · 상담 후 결정" },
+  COMPANY: "꽃길만 걷차 (제주픽 AI)",
+  TERMS_URL: "https://jejupick.ai.kr/terms/"
+};
+
+/* 테스트/로컬 모킹용 훅 (주소창 파라미터로는 바꿀 수 없음 — 개발자가 콘솔/주입으로만 지정) */
+const APPS_SCRIPT_URL = (typeof window !== "undefined" && window.__JP_CONTRACT_APPS_URL) || CONFIG.APPS_SCRIPT_URL || "";
+
+const $ = (id) => document.getElementById(id);
+const form = $("contractForm");
+const errEl = $("formErr");
+let toastTimer = null;
+
+function toast(msg, ms) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms || 2600);
+}
+function pad2(n) { return String(n).padStart(2, "0"); }
+function kstStamp(d) {
+  const t = new Date(d.getTime() + 9 * 3600 * 1000);
+  return t.getUTCFullYear() + "-" + pad2(t.getUTCMonth() + 1) + "-" + pad2(t.getUTCDate()) + " " +
+    pad2(t.getUTCHours()) + ":" + pad2(t.getUTCMinutes()) + ":" + pad2(t.getUTCSeconds());
+}
+
+/* ---------- 순수 JS SHA-256 (구형 카톡 인앱 브라우저에서도 동작) ---------- */
+function sha256Hex(str) {
+  function utf8Bytes(s) {
+    const out = [];
+    for (let i = 0; i < s.length; i++) {
+      let c = s.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        const c2 = s.charCodeAt(i + 1);
+        c = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        i++;
+      }
+      if (c < 128) out.push(c);
+      else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+      else if (c < 65536) out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+      else out.push(240 | (c >> 18), 128 | ((c >> 12) & 63), 128 | ((c >> 6) & 63), 128 | (c & 63));
+    }
+    return out;
+  }
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const bytes = utf8Bytes(String(str));
+  const bitLen = bytes.length * 8;
+  bytes.push(128);
+  while ((bytes.length % 64) !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) {
+    if (i < 4) bytes.push((bitLen >>> (i * 8)) & 0xff);
+    else bytes.push(0);
+  }
+  const w = new Array(64);
+  for (let off = 0; off < bytes.length; off += 64) {
+    for (let i = 0; i < 16; i++) {
+      w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+      const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map((x) => x.toString(16).padStart(8, "0")).join("");
+}
+window.__jpSha256Hex = sha256Hex;   // 로컬 검증용
+
+/* ---------- 손가락 서명 캔버스 ---------- */
+const sigWrap = $("sigWrap");
+const canvas = $("sigCanvas");
+const ctx = canvas.getContext("2d");
+const sigPh = $("sigPh");
+let hasInk = false;
+let drawing = false;
+let lastPt = null;
+
+function setupCanvas() {
+  const r = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const w = Math.max(1, Math.round(r.width * dpr));
+  const h = Math.max(1, Math.round(r.height * dpr));
+  const prev = hasInk ? canvas.toDataURL("image/png") : null;
+  canvas.width = w;
+  canvas.height = h;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 2.8;
+  ctx.strokeStyle = "#0B1B33";
+  if (prev) {
+    const img = new Image();
+    img.onload = () => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(img, 0, 0); ctx.restore(); };
+    img.src = prev;
+  }
+}
+function pt(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+function startDraw(e) {
+  if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+  e.preventDefault();
+  drawing = true;
+  lastPt = pt(e);
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  ctx.beginPath();
+  ctx.moveTo(lastPt.x, lastPt.y);
+  ctx.lineTo(lastPt.x + 0.01, lastPt.y);
+  ctx.stroke();
+  setInk(true);
+}
+function moveDraw(e) {
+  if (!drawing) return;
+  e.preventDefault();
+  const p = pt(e);
+  const mid = { x: (lastPt.x + p.x) / 2, y: (lastPt.y + p.y) / 2 };
+  ctx.beginPath();
+  ctx.moveTo(lastPt.x, lastPt.y);
+  ctx.quadraticCurveTo(lastPt.x, lastPt.y, mid.x, mid.y);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  lastPt = p;
+}
+function endDraw(e) {
+  if (!drawing) return;
+  drawing = false;
+  lastPt = null;
+  try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+}
+function setInk(v) {
+  hasInk = v;
+  sigPh.hidden = v;
+  sigWrap.classList.toggle("is-signed", v);
+  if (v) sigWrap.classList.remove("is-bad");
+}
+function clearSig() {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.restore();
+  setInk(false);
+}
+canvas.addEventListener("pointerdown", startDraw);
+canvas.addEventListener("pointermove", moveDraw);
+canvas.addEventListener("pointerup", endDraw);
+canvas.addEventListener("pointercancel", endDraw);
+canvas.addEventListener("pointerleave", endDraw);
+$("sigClear").addEventListener("click", clearSig);
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(setupCanvas, 180);
+});
+setupCanvas();
+
+/* ---------- 계약서 전문 펼치기 ---------- */
+const termsBox = $("termsBox");
+const termsFade = $("termsFade");
+const termsToggle = $("termsToggle");
+termsToggle.addEventListener("click", () => {
+  const open = !termsBox.classList.contains("open");
+  termsBox.classList.toggle("open", open);
+  termsFade.classList.toggle("open", open);
+  termsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  termsToggle.textContent = open ? "접기" : "펼쳐서 전체 보기";
+  if (open) termsBox.scrollTop = 0;
+});
+
+/* ---------- CONFIG → 화면 반영 ---------- */
+if (!APPS_SCRIPT_URL) $("testbar").hidden = false;
+$("contactNotice").textContent = CONFIG.CONTACT_NOTICE;
+$("doneContact").textContent = "제주픽 AI(" + CONFIG.CONTACT_PHONE + " · 전화/문자)";
+const CONTACT_NOTICE = CONFIG.CONTACT_NOTICE;
+
+/* ---------- 검증 ---------- */
+function showErr(msg, focusEl) {
+  errEl.textContent = msg;
+  errEl.hidden = false;
+  try { errEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (e2) {} }
+}
+function clearErr() {
+  errEl.hidden = true;
+  errEl.textContent = "";
+  form.querySelectorAll(".is-bad").forEach((el) => el.classList.remove("is-bad"));
+  $("agreeWrap").classList.remove("is-bad");
+  sigWrap.classList.remove("is-bad");
+}
+function selectedPlan() {
+  const el = form.querySelector('input[name="plan"]:checked');
+  return el ? el.value : "";
+}
+function collect() {
+  const storeName = $("storeName").value.trim();
+  const name = $("ceoName").value.trim();
+  const phone = $("phone").value.trim();
+  const email = $("email").value.trim();
+  const plan = selectedPlan();
+  return { storeName, name, phone, email, plan };
+}
+function validate() {
+  const v = collect();
+  if (!v.storeName) { $("storeName").classList.add("is-bad"); return { msg: "매장명(상호)을 입력해 주세요.", el: $("storeName") }; }
+  if (!v.name) { $("ceoName").classList.add("is-bad"); return { msg: "대표자 성명을 입력해 주세요.", el: $("ceoName") }; }
+  if (!v.phone) { $("phone").classList.add("is-bad"); return { msg: "연락처를 입력해 주세요.", el: $("phone") }; }
+  if (!/^[0-9+\-\s()]{8,20}$/.test(v.phone) || (v.phone.replace(/\D/g, "").length < 8)) {
+    $("phone").classList.add("is-bad"); return { msg: "연락처를 숫자로 다시 확인해 주세요. (예: 010-0000-0000)", el: $("phone") };
+  }
+  if (!v.plan) return { msg: "이용 요금제를 하나 선택해 주세요.", el: form.querySelector('input[name="plan"]') };
+  if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) {
+    $("email").classList.add("is-bad"); return { msg: "이메일 주소를 확인해 주세요.", el: $("email") };
+  }
+  if (!hasInk) { sigWrap.classList.add("is-bad"); return { msg: "서명 칸에 손가락으로 성명을 서명해 주세요.", el: canvas }; }
+  if (!$("agreeChk").checked) { $("agreeWrap").classList.add("is-bad"); return { msg: "계약 내용 확인 및 전자문서·전자서명 동의에 체크해 주세요.", el: $("agreeChk") }; }
+  return null;
+}
+
+/* ---------- 제출 ---------- */
+let submitting = false;
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (submitting) return;
+  clearErr();
+  const bad = validate();
+  if (bad) { showErr(bad.msg, bad.el); return; }
+
+  if (!APPS_SCRIPT_URL) {
+    showErr("지금은 테스트 모드입니다 — Apps Script 주소(APPS_SCRIPT_URL)가 아직 연결되지 않아 실제 제출·저장은 되지 않습니다.");
+    return;
+  }
+
+  const v = collect();
+  const now = new Date();
+  const signature = canvas.toDataURL("image/png");
+  const docHash = sha256Hex(
+    "JP-CLIENT-2026-01|" + CONFIG.DOC_VERSION + "|" + termsBox.innerText.trim() + "|" +
+    JSON.stringify({ store_name: v.storeName, name: v.name, phone: v.phone, plan: v.plan, payment_method: CONFIG.PAYMENT_METHOD })
+  );
+  const payload = {
+    action: "contract_submit",
+    store_name: v.storeName,
+    name: v.name,
+    phone: v.phone,
+    plan: v.plan,
+    payment_method: CONFIG.PAYMENT_METHOD,
+    email: v.email,
+    signature: signature,
+    agree: true,
+    agree_electronic: true,
+    agree_privacy: true,
+    signed_at: now.toISOString(),
+    signed_at_kst: kstStamp(now),
+    ua: navigator.userAgent || "",
+    doc_version: CONFIG.DOC_VERSION,
+    doc_hash: docHash,
+    page: location.origin + location.pathname
+  };
+
+  const btn = $("submitBtn");
+  const btnHtml = btn.innerHTML;
+  submitting = true;
+  btn.disabled = true;
+  btn.classList.add("busy");
+  btn.innerHTML = "서명 확인·계약서 만드는 중…";
+  let timer = setTimeout(() => { btn.innerHTML = "계약서 PDF 만드는 중…"; }, 2500);
+
+  try {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const to = ctrl ? setTimeout(() => ctrl.abort(), 60000) : null;
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (to) clearTimeout(to);
+    const text = await res.text();
+    let j = null;
+    try { j = JSON.parse(text); } catch (err) {}
+    if (!res.ok || !j || j.ok !== true) {
+      throw new Error((j && (j.message || j.error)) || "서버 응답을 확인하지 못했습니다");
+    }
+    showDone(j, v, payload);
+  } catch (err) {
+    const m = (err && err.name === "AbortError") ? "응답이 늦어지고 있어요. 잠시 후 다시 눌러 주세요." : ((err && err.message) || "전송하지 못했습니다");
+    showErr("전송이 잠시 막혔습니다: " + m + " — 입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 눌러 주세요. 계속 안 되면 " + CONTACT_NOTICE + "로 연락 주세요.");
+  } finally {
+    clearTimeout(timer);
+    submitting = false;
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.innerHTML = btnHtml;
+  }
+});
+
+/* ---------- 완료 화면 ---------- */
+const state = { pdfBase64: "", pdfName: "", saved: false };
+function showDone(j, v, payload) {
+  state.pdfBase64 = typeof j.pdf_base64 === "string" ? j.pdf_base64 : "";
+  state.pdfName = j.pdf_filename || ("제주픽AI_이용계약서_" + (j.contract_id || "계약서") + ".pdf");
+  state.saved = false;
+
+  $("doneId").textContent = j.contract_id || "-";
+  $("doneAt").textContent = (j.signed_at_kst || payload.signed_at_kst) + " (KST)";
+  $("doneWho").textContent = v.storeName + " · " + v.name;
+  $("donePlan").textContent = CONFIG.PLAN_LABELS[v.plan] || v.plan;
+
+  const mail = $("mailMsg");
+  if (v.email) {
+    if (j.email_status === "sent") {
+      mail.textContent = "이메일을 입력하셨다면 메일로도 사본이 자동 발송됐어요. (" + v.email + ")";
+      mail.className = "mailmsg";
+    } else {
+      mail.textContent = "이메일 사본 발송을 확인하지 못했어요. 아래 [내 계약서 PDF 저장] 버튼으로 바로 저장해 주세요. (" + v.email + ")";
+      mail.className = "mailmsg warn";
+    }
+    mail.hidden = false;
+  } else {
+    mail.textContent = "이메일을 입력하지 않으셔도 계약은 완료됩니다. 사본이 필요하시면 " + CONTACT_NOTICE + "로 요청해 주세요.";
+    mail.className = "mailmsg plain";
+    mail.hidden = false;
+  }
+
+  const pdfBtn = $("pdfBtn");
+  if (!state.pdfBase64) {
+    pdfBtn.hidden = true;
+  } else {
+    pdfBtn.hidden = false;
+    pdfBtn.classList.remove("saved");
+    pdfBtn.innerHTML = '<span aria-hidden="true">📥</span> 내 계약서 PDF 저장';
+  }
+
+  form.hidden = true;
+  $("donePanel").hidden = false;
+  try { $("donePanel").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  try { window.scrollTo(0, 0); } catch (e2) {}
+}
+
+function savePdf() {
+  if (!state.pdfBase64) return;
+  try {
+    const bin = atob(state.pdfBase64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = state.pdfName;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} a.remove(); }, 5000);
+    if (!state.saved) {
+      state.saved = true;
+      const btn = $("pdfBtn");
+      btn.classList.add("saved");
+      btn.innerHTML = '<span aria-hidden="true">✓</span> 계약서 PDF 저장을 눌렀어요 · 다시 저장';
+    }
+    toast("계약서 PDF를 다운로드 폴더에 저장했어요");
+  } catch (err) {
+    toast("저장이 막혔어요. 카톡이면 ⋯ → 다른 브라우저로 열기 후 다시 눌러 주세요.", 4200);
+  }
+}
+$("pdfBtn").addEventListener("click", savePdf);
+
+window.__JP_CONTRACT_DEBUG = { sha256Hex: sha256Hex, CONFIG: CONFIG };
+</script>
+</body>
+</html>
