@@ -2981,9 +2981,19 @@ body.gift-modal-open{overflow:hidden}
   function adminErrorMessage(err, fallback){
     var d = (err && err.data) || {};
     var raw = String((err && err.message) || d.error || d.message || '').trim();
-    if (/admin|forbidden|unauthor|권한|관리자/i.test(raw)) return '관리자 권한이 없습니다. 관리자 계정으로 다시 로그인해 주세요.';
-    if (/already|이미|duplicate/i.test(raw)) return '이미 처리된 항목입니다. 목록을 새로고침했습니다.';
-    if (!raw || !/[가-힣]/.test(raw)) return fallback + ' 문의: ' + CONFIG.CONTACT_PHONE;
+    var rawShort = raw.replace(/\s+/g, ' ').slice(0, 80);
+    var isEn = !!raw && !/[가-힣]/.test(raw);
+    /* 영문 오류 코드는 쉬운 한국어로 바꾸되, 현장 디버깅을 위해 괄호 안에 원인을 살짝 함께 보여 줍니다. */
+    var cause = (isEn && rawShort) ? ' (원인: ' + rawShort + ')' : '';
+    var tail = ' 문의: ' + CONFIG.CONTACT_PHONE;
+    if (!raw) return fallback + tail;
+    if (/admin|forbidden|unauthor|권한|관리자/i.test(raw)) return '관리자 권한이 없습니다. 관리자 계정으로 다시 로그인해 주세요.' + cause;
+    if (/already|이미|duplicate/i.test(raw)) return '이미 처리된 항목입니다. 목록을 새로고침한 뒤 다시 시도해 주세요.' + cause;
+    if (/token|expired|만료|재로그인/i.test(raw)) return '로그인이 만료되었습니다. 관리자 계정으로 다시 로그인해 주세요.' + cause;
+    if (/not[_ ]?found|no[_ ]?such|not[_ ]?exist|missing|없는|없습니다|찾을 수 없|찾지 못/i.test(raw)) return '대상 짝꿍(매장·선물)을 찾지 못했습니다. 목록을 새로고침한 뒤 다시 시도해 주세요.' + cause;
+    if (/invalid|bad[_ ]?request|required|필수|누락/i.test(raw)) return '입력값이 올바르지 않습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.' + cause;
+    if (/server|internal|exception|timeout|network|fetch|failed|오류/i.test(raw)) return fallback + ' 잠시 후 다시 시도해 주세요.' + cause + tail;
+    if (isEn) return fallback + cause + tail;
     return raw;
   }
   function lockAdminBtn(btn, text){
@@ -3153,21 +3163,38 @@ body.gift-modal-open{overflow:hidden}
   }
 
   function adminApprove(btn, decision){
-    var code = btn.getAttribute('data-partner-code') || '';
-    var email = btn.getAttribute('data-email') || '';
-    var partnerCode = code || email;
+    var code = String(btn.getAttribute('data-partner-code') || '').trim();
+    var email = String(btn.getAttribute('data-email') || '').trim();
+    var emailLc = email.toLowerCase();
     lockAdminBtn(btn, '처리 중…');
-    api('partner_admin_approve', { id_token: app.idToken, partner_code: partnerCode, decision: decision }).then(function(res){
-      var st = normAdminStatus((res && res.status) ? res.status : decision);
+    /* 미승인 파트너는 추천코드가 없을 수 있으므로 partner_code와 email을 각각 정확히 분리 전달합니다. */
+    api('partner_admin_approve', { id_token: app.idToken, partner_code: code, email: email, decision: decision }).then(function(res){
+      res = res || {};
+      var st = normAdminStatus(res.status ? res.status : decision);
+      var issuedCode = String(res.partner_code || res.partnerCode || '').trim();
       var changed = '';
+      function hitPartner(p){
+        var pCode = String(p.code || '').trim();
+        var pEmail = String(p.email || '').trim().toLowerCase();
+        return !!((code && pCode && pCode === code) || (emailLc && pEmail && pEmail === emailLc) || (issuedCode && pCode === issuedCode));
+      }
       (app.adminPartners || []).forEach(function(p){
-        if ((partnerCode && (p.code === partnerCode || p.email === partnerCode)) || (email && p.email === email)){ p.status = st; changed = p.name || p.email; }
+        if (hitPartner(p)){
+          p.status = st;
+          if (issuedCode) p.code = issuedCode;
+          changed = p.name || p.email;
+        }
       });
       if (PREVIEW && window.__mockPartners){
-        window.__mockPartners.forEach(function(p){ if ((p.code || '') === partnerCode || p.email === email) p.status = st; });
+        window.__mockPartners.forEach(function(p){
+          if (hitPartner(p)){
+            p.status = st;
+            if (issuedCode) p.code = issuedCode;
+          }
+        });
       }
       var actLabel = decision === 'approved' ? '승인 완료' : (decision === 'pending' ? '보류(승인 대기)' : '이용 중지');
-      var msg = (changed ? changed + ' 짝꿍을 ' : '') + actLabel + ' 처리했습니다.';
+      var msg = (changed ? changed + ' 짝꿍을 ' : '') + actLabel + ' 처리했습니다.' + (issuedCode ? ' (추천코드: ' + issuedCode + ')' : '');
       setAdminAlert(msg, 'info');
       toast(msg);
       renderAdmin();
@@ -3440,10 +3467,22 @@ body.gift-modal-open{overflow:hidden}
         if (action === 'partner_admin_list'){ resolve({ ok:true, partners: window.__mockPartners || [], stores: window.__mockAdminStores || [], gifts: window.__mockAdminGifts || [] }); return; }
         if (action === 'partner_admin_approve'){
           var dec = payload.decision === 'approve' ? 'approved' : (payload.decision === 'approved' ? 'approved' : (payload.decision === 'pending' ? 'pending' : 'suspended'));
+          var pcode = String(payload.partner_code || '').trim();
+          var pemail = String(payload.email || '').trim().toLowerCase();
           var hitP = null;
-          (window.__mockPartners || []).forEach(function(p){ if ((payload.partner_code && p.code === payload.partner_code) || (payload.email && p.email === payload.email)){ p.status = dec; hitP = p; } });
+          (window.__mockPartners || []).forEach(function(p){
+            var pc = String(p.code || '').trim();
+            var pe = String(p.email || '').trim().toLowerCase();
+            if ((pcode && pc && pc === pcode) || (pcode && pe && pe === pcode.toLowerCase()) || (pemail && pe && pe === pemail)){ p.status = dec; hitP = p; }
+          });
           if (!hitP){ reject(new Error('해당 짝꿍을 찾을 수 없습니다.')); return; }
-          resolve({ ok:true, partner_code: payload.partner_code || hitP.code, email: hitP.email, status: dec });
+          /* 미리보기에서도 서버처럼 미승인(코드 없음) 짝꿍 승인 시 추천코드를 새로 발급합니다. */
+          if (dec === 'approved' && !hitP.code){
+            var maxCodeN = 16;
+            (window.__mockPartners || []).forEach(function(x){ var mm = /^p(\d+)$/i.exec(String(x.code || '')); if (mm) maxCodeN = Math.max(maxCodeN, parseInt(mm[1], 10)); });
+            hitP.code = 'p' + String(maxCodeN + 1);
+          }
+          resolve({ ok:true, partner_code: hitP.code || '', email: hitP.email, status: dec });
           return;
         }
         if (action === 'partner_admin_mark_paid'){
