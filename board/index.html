@@ -541,9 +541,14 @@ input,select,textarea{font:inherit;color:inherit}
 .clc-btn.k.copied{background:#2F6B4F;color:#fff}
 .clc-btn.ghost{grid-column:1 / -1;background:var(--cream2);color:var(--ink2)}
 .clc-btn.ghost:active{background:#EADFD0}
+/* v15 · 짝꿍 수당·선물 1장 요약 PDF 카드 (한 줄 전체 폭) */
+.clc-card.wide{grid-column:1 / -1}
+.clc-card.wide .clc-btns{grid-template-columns:1fr}
 @media (min-width:640px){
   .clc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .clc-btn.ghost{grid-column:auto}
+  .clc-card.wide .clc-btns{display:flex}
+  .clc-card.wide .clc-btn{flex:0 0 auto;min-width:240px;padding:0 22px}
 }
 .vault-card{margin-top:13px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:14px 15px 13px;box-shadow:var(--shadow-s)}
 .vault-head{display:flex;align-items:flex-start;gap:10px}
@@ -665,7 +670,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v14</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v15</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -802,7 +807,7 @@ input,select,textarea{font:inherit;color:inherit}
       <div class="clip-list" id="clipList"></div>
     </section>
 
-    <!-- 계약서 보관함 탭 (v14 · 링크 1초 복사 + 비공개 보관함 바로가기) -->
+    <!-- 계약서 보관함 탭 (v15 · 링크 1초 복사 + 비공개 보관함 바로가기 + 짝꿍 1장 요약 PDF) -->
     <section id="contractPanel" hidden aria-label="계약서 보관함">
       <div class="sec-head">
         <div>
@@ -842,6 +847,21 @@ input,select,textarea{font:inherit;color:inherit}
             <button type="button" class="clc-btn primary" data-copy="link" data-kind="partner">🔗 링크 복사</button>
             <button type="button" class="clc-btn k" data-copy="kakao" data-kind="partner">💬 카톡 안내문+링크</button>
             <a class="clc-btn ghost" href="https://jejupick.ai.kr/partner/" target="_blank" rel="noopener noreferrer">열기 ↗</a>
+          </div>
+        </article>
+
+        <!-- 짝꿍 수당·선물 1장 요약 PDF (v15 · 비공개 저장소 docs/contracts에서 Blob으로 열기·저장) -->
+        <article class="clc-card wide" id="partnerSummaryCard">
+          <div class="clc-head">
+            <span class="clc-ico" aria-hidden="true">📄</span>
+            <div>
+              <h3>짝꿍 수당·선물 1장 요약 PDF</h3>
+              <p class="clc-url">docs/contracts/제주픽짝꿍_수당_추천안내_1장요약.pdf</p>
+            </div>
+          </div>
+          <p class="clc-desc">짝꿍께 안내할 <b>본인 수당 · 동료 추천 감사 선물 · 참여 방법</b>을 1장으로 정리한 PDF(101 KB)입니다. 파일은 <b>비공개 저장소에만</b> 있고, 보드 토큰으로 받아 바로 열거나 저장합니다. 아이폰은 다운로드(파일 앱) 후 공유하세요.</p>
+          <div class="clc-btns">
+            <button type="button" class="clc-btn primary" id="partnerSummaryBtn" data-contract-pdf="partner-summary">📄 열기 · 저장</button>
           </div>
         </article>
       </div>
@@ -1109,7 +1129,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v14";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v15";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -2869,7 +2889,7 @@ function askDeleteClip(id) {
   });
 }
 
-/* ---------------- 계약서 보관함 (v14 · 링크 1초 복사 + 비공개 보관함 바로가기) ---------------- */
+/* ---------------- 계약서 보관함 (v15 · 링크 1초 복사 + 비공개 보관함 바로가기 + 짝꿍 1장 요약 PDF) ---------------- */
 const CONTRACT_PAGES = {
   client:  { url: "https://jejupick.ai.kr/contract/", name: "사장님 유료 계약서" },
   partner: { url: "https://jejupick.ai.kr/partner/",  name: "제주픽 짝꿍 위촉 계약서" }
@@ -2913,6 +2933,55 @@ async function copyContractBtn(btn) {
     toast(isKakao ? "카톡 안내문+링크를 복사했어요! 카톡에 붙여넣으세요" : "계약 링크를 복사했어요!", 2600);
   } else {
     toast("자동 복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.", 4000);
+  }
+}
+
+/* 계약서 탭: 짝꿍 수당·선물 1장 요약 PDF — 비공개 저장소(docs/contracts)에서 Blob으로 받아 열기·저장.
+   파일 자체는 공개 저장소에 없다. 보드 PAT(jejupick-maker)로 Contents API에서 내려받는다. */
+const PARTNER_SUMMARY_PDF = {
+  path: "docs/contracts/제주픽짝꿍_수당_추천안내_1장요약.pdf",
+  name: "제주픽짝꿍_수당_추천안내_1장요약.pdf"
+};
+function isIOSDevice() {
+  const ua = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+async function openPartnerSummaryPdf(btn) {
+  if (state.mode === "demo") { toast("샘플 미리보기입니다. 토큰을 연결하면 PDF를 열 수 있습니다."); return; }
+  if (state.mode !== "ready" || !state.token) { toast("보드 토큰을 연결하면 PDF를 열 수 있습니다."); return; }
+  if (btn && btn.disabled) return;
+  const encPath = clipFilePath({ file_path: PARTNER_SUMMARY_PDF.path });
+  if (!encPath) { toast("파일 경로가 올바르지 않아요."); return; }
+  const old = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
+  try {
+    const raw = await fetchClipFile(encPath);
+    // 미리보기(새 탭)에서 PDF로 뜨도록 MIME을 application/pdf로 맞춘다
+    const pdf = new Blob([await raw.arrayBuffer()], { type: "application/pdf" });
+    if (isIOSDevice()) {
+      // 아이폰·아이패드: a.download → 파일 앱 '다운로드'에 저장, 거기서 카톡·공유 가능
+      triggerBlobDownload(pdf, PARTNER_SUMMARY_PDF.name);
+      toast("다운로드에 저장했어요 · 파일 앱에서 열기·공유하세요", 3400);
+    } else {
+      const objUrl = URL.createObjectURL(pdf);
+      let w = null;
+      try { w = window.open(objUrl, "_blank"); } catch (e) {}
+      if (w) {
+        try { w.opener = null; } catch (e) {}
+        setTimeout(() => { try { URL.revokeObjectURL(objUrl); } catch (e) {} }, 60000);
+        toast("새 탭에서 열었어요 · 저장은 PDF 화면에서", 3000);
+      } else {
+        triggerBlobDownload(pdf, PARTNER_SUMMARY_PDF.name);
+        toast("다운로드 폴더에 저장했어요 · " + PARTNER_SUMMARY_PDF.name, 3400);
+      }
+    }
+    if (btn) {
+      btn.textContent = "✓ 열었어요";
+      setTimeout(() => { btn.disabled = false; btn.innerHTML = old; }, 1800);
+    }
+  } catch (e) {
+    toast((e && e.message) || "PDF를 불러오지 못했어요.", 3600);
+    if (btn) { btn.disabled = false; btn.innerHTML = old; }
   }
 }
 
@@ -3215,8 +3284,10 @@ function bindEvents() {
     });
   });
 
-  // 계약서 보관함: 링크·카톡 안내문 1초 복사
+  // 계약서 보관함: 링크·카톡 안내문 1초 복사 + 짝꿍 1장 요약 PDF 열기·저장
   $("contractPanel").addEventListener("click", (e) => {
+    const pdfBtn = e.target.closest("button[data-contract-pdf]");
+    if (pdfBtn) { openPartnerSummaryPdf(pdfBtn); return; }
     const b = e.target.closest("button[data-copy]"); if (!b) return;
     copyContractBtn(b);
   });
