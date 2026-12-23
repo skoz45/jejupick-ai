@@ -2014,6 +2014,8 @@ body.modal-open{overflow:hidden}
         <h4>상담</h4>
         <ul>
           <li><a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">카카오톡 1:1 상담</a></li>
+          <li><a href="tel:010-4888-1564">전화·문자 010-4888-1564</a></li>
+          <li><a href="mailto:help@jejupick.ai.kr">이메일 help@jejupick.ai.kr</a></li>
           <li><a href="#pricing">요금제 안내</a></li>
           <li><a href="#apply">사장님 접수</a></li>
           <li><a class="js-privacy" href="#privacy">개인정보처리방침</a></li>
@@ -2112,6 +2114,7 @@ body.modal-open{overflow:hidden}
       <ul>
         <li>상호: 제주픽 AI (제주특별자치도 서귀포시 성산읍)</li>
         <li>문의: <b>카카오톡 1:1 상담방</b> — <a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">open.kakao.com/o/sLMm1z1i</a></li>
+        <li>전화·문자: <b>010-4888-1564</b> · 이메일: <a href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a></li>
       </ul>
 
       <h4>9. 방침의 변경</h4>
@@ -2538,7 +2541,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     }
     /* 전화번호는 줄바꿈 없이 한 덩어리로 보이게 (문구 자체는 그대로) */
     var safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    last4Msg.innerHTML = safe.replace(/010-4888-1564/g, '<span class="og-nowrap">010-4888-1564</span>');
+    last4Msg.innerHTML = safe.replace(/010-4888-1564/g, '<span class="og-nowrap">010-4888-1564</span>').replace(/help@jejupick\.ai\.kr/g, '<span class="og-nowrap">help@jejupick.ai.kr</span>');
     last4Msg.className = "og-msg" + (tone ? " is-" + tone : "");
     last4Msg.hidden = false;
   }
@@ -2705,7 +2708,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
     ownerBusy = false;
     ownerBusyWhich = "";
     hideInitialRow();
-    setLast4Msg("보안을 위해 10분간 확인이 잠겼습니다. 잠시 후 다시 시도하거나 010-4888-1564로 문의해 주세요.", "locked");
+    setLast4Msg("보안을 위해 10분간 확인이 잠겼습니다. 잠시 후 다시 시도하거나 010-4888-1564 또는 help@jejupick.ai.kr로 문의해 주세요.", "locked");
     startLockCountdown();
     syncOwnerControls();
   }
@@ -2717,7 +2720,7 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
       var o = JSON.parse(raw);
       if (o && o.until && o.until > Date.now()) {
         ownerLockedUntil = o.until;
-        setLast4Msg("보안을 위해 10분간 확인이 잠겼습니다. 잠시 후 다시 시도하거나 010-4888-1564로 문의해 주세요.", "locked");
+        setLast4Msg("보안을 위해 10분간 확인이 잠겼습니다. 잠시 후 다시 시도하거나 010-4888-1564 또는 help@jejupick.ai.kr로 문의해 주세요.", "locked");
         startLockCountdown();
       } else {
         window.localStorage.removeItem(LOCK_LS);

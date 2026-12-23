@@ -862,6 +862,11 @@ body.privacy-modal-open{overflow:hidden}
 .privacy-modal #privacyModalOk{margin-top:14px}
 @media(max-width:380px){.privacy-modal .pm-table .tr{grid-template-columns:84px minmax(0,1fr)}.privacy-modal .pm-body p,.privacy-modal .pm-body li{font-size:12px}.privacy-modal .pm-table .td{font-size:11.5px}}
 
+/* ══════════ 2026-12-23 추가: 공식 이메일 help@jejupick.ai.kr 링크 ══════════ */
+.mail-link{color:#0E7BB8;font-weight:800;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap}
+.mail-link:hover{color:#0EA5E9}
+.privacy-modal .pm-body a[href^="mailto:"]{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -1268,7 +1273,7 @@ body.privacy-modal-open{overflow:hidden}
           <button type="button" class="btn-submit" id="btnSubmitSign">
             <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>동의 및 서명 완료
           </button>
-          <p class="submit-note">서명 완료 후 화면에서 <b>[내 계약서 PDF 저장]</b> 버튼으로 계약서 사본을 바로 받을 수 있습니다.<br>계약 문의: 제주픽 AI <b>010-4888-1564</b> (전화/문자)</p>
+          <p class="submit-note">서명 완료 후 화면에서 <b>[내 계약서 PDF 저장]</b> 버튼으로 계약서 사본을 바로 받을 수 있습니다.<br>계약 문의: 제주픽 AI <b>010-4888-1564</b> (전화/문자) · 이메일 <a class="mail-link" href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a></p>
         </div>
       </div>
 
@@ -1286,11 +1291,11 @@ body.privacy-modal-open{overflow:hidden}
           <h3>내 위촉 계약서 PDF 받기</h3>
           <p>서명하신 계약서 원본 PDF를 지금 바로 저장해 두세요.<br>한 번 받으시면 계약서 버튼은 깔끔하게 사라집니다.</p>
           <button type="button" class="dl-btn" id="btnGetPdf"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>내 계약서 PDF 저장</span></button>
-          <p class="dl-note">※ 이메일이 없으신가요? 제주픽 AI(<b>010-4888-1564</b> · 전화/문자)로 요청하시면 사본을 보내드립니다.</p>
+          <p class="dl-note">※ 이메일이 없으신가요? 제주픽 AI(<b>010-4888-1564</b> · 전화/문자) 또는 <a class="mail-link" href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a>로 요청하시면 사본을 보내드립니다.</p>
         </div>
         <div class="dl-done" id="bSignedDone" hidden>
           <svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>
-          <span>계약서 PDF를 받으셨습니다. 맨 아래 푸터의 <b>내 계약서 보기</b>에서 언제든 다시 열어 저장할 수 있습니다. (이메일이 없으시면 제주픽 AI <b>010-4888-1564</b> · 전화/문자로 요청해 주세요.)</span>
+          <span>계약서 PDF를 받으셨습니다. 맨 아래 푸터의 <b>내 계약서 보기</b>에서 언제든 다시 열어 저장할 수 있습니다. (이메일이 없으시면 제주픽 AI <b>010-4888-1564</b> · 전화/문자 또는 <a class="mail-link" href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a>로 요청해 주세요.)</span>
         </div>
 
         <div class="b-grid">
@@ -1359,7 +1364,7 @@ body.privacy-modal-open{overflow:hidden}
             <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>로그아웃
           </button>
         </div>
-        <p class="fine" style="text-align:center">＊승인까지 걸리는 시간은 경우에 따라 다를 수 있습니다. 급한 경우 제주픽 AI <b>010-4888-1564</b>(전화/문자)로 알려 주세요.</p>
+        <p class="fine" style="text-align:center">＊승인까지 걸리는 시간은 경우에 따라 다를 수 있습니다. 급한 경우 제주픽 AI <b>010-4888-1564</b>(전화/문자) 또는 <a class="mail-link" href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a>로 알려 주세요.</p>
       </div>
 
       <!-- B-3 · 이용 중지 -->
@@ -1371,7 +1376,7 @@ body.privacy-modal-open{overflow:hidden}
           <p class="lead">자세한 사유와 다시 이용하는 방법은 제주픽 AI로 문의해 주세요.</p>
         </div>
         <div class="card" style="text-align:center">
-          <p style="font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.7">제주픽 AI <b>010-4888-1564</b> (전화/문자)<br>또는 카카오톡 1:1 상담으로 연락해 주세요.</p>
+          <p style="font-size:14px;font-weight:700;color:var(--ink-2);line-height:1.7">제주픽 AI <b>010-4888-1564</b> (전화/문자)<br>이메일 <a class="mail-link" href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a><br>또는 카카오톡 1:1 상담으로 연락해 주세요.</p>
           <div class="btn-row" style="justify-content:center">
             <a class="btn primary" href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener" style="flex:0 1 auto"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>1:1 카톡 상담</a>
             <button type="button" class="btn" id="btnLogoutSus" style="flex:0 1 auto"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>로그아웃</button>
@@ -1894,7 +1899,7 @@ body.privacy-modal-open{overflow:hidden}
       <a href="#" id="footContractLink" class="foot-mini" hidden>내 계약서 보기</a>
       <button type="button" id="footInstallLink" class="foot-mini foot-install">📱 홈 화면에 추가</button>
     </div>
-    <p class="foot-desc" style="margin-top:10px">계약·수당 문의: 제주픽 AI <b>010-4888-1564</b> (전화/문자)</p>
+    <p class="foot-desc" style="margin-top:10px">계약·수당 문의: 제주픽 AI <b>010-4888-1564</b> (전화/문자) · 이메일 <a class="mail-link" href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a></p>
   </div>
 </footer>
 
@@ -1997,7 +2002,7 @@ body.privacy-modal-open{overflow:hidden}
       <h4>4. 보유 및 이용 기간</h4>
       <ul>
         <li>위촉 계약 기간 동안 보관하며, 계약이 종료된 날부터 <b>1년</b> 보관한 뒤 지체 없이 파기합니다.</li>
-        <li>파기를 요청하시면 <b>요청 즉시 파기</b>합니다. 전화·문자(<b>010-4888-1564</b>) 또는 카카오톡 1:1 상담방으로 말씀해 주세요.</li>
+        <li>파기를 요청하시면 <b>요청 즉시 파기</b>합니다. 전화·문자(<b>010-4888-1564</b>), 이메일(<a href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a>) 또는 카카오톡 1:1 상담방으로 말씀해 주세요.</li>
         <li>관련 법령에서 보존을 요구하는 경우(예: 계약·수당 정산·원천징수 기록)에는 해당 기간 동안 보관합니다.</li>
       </ul>
 
@@ -2023,7 +2028,7 @@ body.privacy-modal-open{overflow:hidden}
       <h4>8. 개인정보 보호 문의처</h4>
       <ul>
         <li>상호: 제주픽 AI (제주특별자치도 서귀포시 성산읍)</li>
-        <li>문의: <b>010-4888-1564</b> (전화/문자)</li>
+        <li>문의: <b>010-4888-1564</b> (전화/문자) · 이메일 <a href="mailto:help@jejupick.ai.kr">help@jejupick.ai.kr</a></li>
         <li>카카오톡 1:1 상담: <a href="https://open.kakao.com/o/sLMm1z1i" target="_blank" rel="noopener">open.kakao.com/o/sLMm1z1i</a></li>
       </ul>
 
@@ -2055,7 +2060,8 @@ body.privacy-modal-open{overflow:hidden}
     CONTRACT_VERSION: 'v1.2 (2026-12-22)',
     SITE_URL: 'https://jejupick.ai.kr',
     KAKAO_URL: 'https://open.kakao.com/o/sLMm1z1i',
-    CONTACT_PHONE: '010-4888-1564'
+    CONTACT_PHONE: '010-4888-1564',
+    CONTACT_EMAIL: 'help@jejupick.ai.kr'
   };
 
   var $ = function(sel, root){ return (root || document).querySelector(sel); };
@@ -2589,12 +2595,12 @@ body.privacy-modal-open{overflow:hidden}
     var d = (err && err.data) || {};
     var raw = String((err && err.message) || d.error || d.message || '');
     if (/contract\s*not\s*found|not\s*found|찾을 수 없|파일이\s*없/i.test(raw)){
-      return '아직 저장된 계약서 파일이 없습니다. 문의: ' + CONFIG.CONTACT_PHONE;
+      return '아직 저장된 계약서 파일이 없습니다. 문의: ' + CONFIG.CONTACT_PHONE + ' · ' + CONFIG.CONTACT_EMAIL;
     }
     var trimmed = raw.trim();
-    if (!trimmed) return '계약서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. 문의: ' + CONFIG.CONTACT_PHONE;
+    if (!trimmed) return '계약서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. 문의: ' + CONFIG.CONTACT_PHONE + ' · ' + CONFIG.CONTACT_EMAIL;
     /* 영문 서버 오류 메시지는 그대로 노출하지 않고 쉬운 한국어 안내로 바꿔 보여 준다 */
-    if (!/[가-힣]/.test(trimmed)) return '계약서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. 문의: ' + CONFIG.CONTACT_PHONE;
+    if (!/[가-힣]/.test(trimmed)) return '계약서를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요. 문의: ' + CONFIG.CONTACT_PHONE + ' · ' + CONFIG.CONTACT_EMAIL;
     return trimmed;
   }
   function setDownloadErr(msg){
@@ -3297,7 +3303,7 @@ body.privacy-modal-open{overflow:hidden}
     var isEn = !!raw && !/[가-힣]/.test(raw);
     /* 영문 오류 코드는 쉬운 한국어로 바꾸되, 현장 디버깅을 위해 괄호 안에 원인을 살짝 함께 보여 줍니다. */
     var cause = (isEn && rawShort) ? ' (원인: ' + rawShort + ')' : '';
-    var tail = ' 문의: ' + CONFIG.CONTACT_PHONE;
+    var tail = ' 문의: ' + CONFIG.CONTACT_PHONE + ' · ' + CONFIG.CONTACT_EMAIL;
     if (!raw) return fallback + tail;
     if (/admin|forbidden|unauthor|권한|관리자/i.test(raw)) return '관리자 권한이 없습니다. 관리자 계정으로 다시 로그인해 주세요.' + cause;
     if (/already|이미|duplicate/i.test(raw)) return '이미 처리된 항목입니다. 목록을 새로고침한 뒤 다시 시도해 주세요.' + cause;
