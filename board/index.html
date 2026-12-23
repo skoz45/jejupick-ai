@@ -3096,7 +3096,7 @@ function renderContracts() {
   }
 }
 let _contractSyncBusy = false;
-function pickBalancedDays(plan, existingClients) {
+function pickBalancedDays(plan, existingClients, startDateStr) {
   const weekdays = [1, 2, 3, 4, 5]; // 월~금
   const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   (existingClients || []).forEach(c => {
@@ -3105,7 +3105,11 @@ function pickBalancedDays(plan, existingClients) {
       if (counts[d] !== undefined) counts[d]++;
     });
   });
-  const sorted = weekdays.slice().sort((a, b) => (counts[a] - counts[b]) || (a - b));
+  const baseDate = startDateStr ? new Date(startDateStr + "T00:00:00+09:00") : new Date();
+  const baseDow = isNaN(baseDate.getTime()) ? new Date().getDay() : baseDate.getDay();
+  // 동률이면 계약일(오늘) 기준 가장 가까운 다음 평일부터 우선 배정 (접수 역전 방지)
+  const distFromStart = d => { const diff = (d - baseDow + 7) % 7; return diff === 0 ? 7 : diff; };
+  const sorted = weekdays.slice().sort((a, b) => (counts[a] - counts[b]) || (distFromStart(a) - distFromStart(b)));
   const isStd = String(plan || "").indexOf("스탠다드") >= 0;
   if (!isStd) return [sorted[0]]; // 스타터 등 주 1회: 가장 한가한 평일 1일
   // 스탠다드 주 2회: 가장 한가한 요일 + 최소 하루 간격 떨어진 한가한 요일
@@ -3166,7 +3170,7 @@ async function syncContractsToCalendar(opts) {
         name: storeName,
         plan: plan,
         status: "활성",
-        schedule_days: pickBalancedDays(plan, virtualClients),
+        schedule_days: pickBalancedDays(plan, virtualClients, started),
         closed_days: [],
         phone: String(it.phone || "").trim(),
         address: "",
