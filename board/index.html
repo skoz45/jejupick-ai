@@ -3092,14 +3092,26 @@ function renderContracts() {
     if (state.mode === "demo") sst.textContent = "샘플 모드에서는 자동 동기화가 꺼져 있어요.";
     else if (!apiUrl) sst.textContent = "비공개 board/contracts_config.json 에 apps_script_url 이 없어요.";
     else if (!savedRk) sst.textContent = "READ_KEY를 한 번 넣어 저장하면, 새로고침마다 신규 가게 계약이 달력에 자동 추가됩니다.";
-    else sst.textContent = "자동 연동 준비됨 (스탠다드 화·금 / 스타터 수 기본 배정 · 업체 탭에서 요일 수정 가능)";
+    else sst.textContent = "자동 연동 준비됨 (월~금 한가한 요일 자동 분산 배정 · 업체 탭에서 요일 수정 가능)";
   }
 }
 let _contractSyncBusy = false;
-function defaultScheduleDaysForPlan(plan) {
-  const p = String(plan || "");
-  if (p.indexOf("스탠다드") >= 0) return [2, 5]; // 화·금 (주 2회)
-  return [3]; // 스타터 등 기본: 수 (주 1회)
+function pickBalancedDays(plan, existingClients) {
+  const weekdays = [1, 2, 3, 4, 5]; // 월~금
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  (existingClients || []).forEach(c => {
+    if (!c || c.status === "일시정지") return;
+    (Array.isArray(c.schedule_days) ? c.schedule_days : []).forEach(d => {
+      if (counts[d] !== undefined) counts[d]++;
+    });
+  });
+  const sorted = weekdays.slice().sort((a, b) => (counts[a] - counts[b]) || (a - b));
+  const isStd = String(plan || "").indexOf("스탠다드") >= 0;
+  if (!isStd) return [sorted[0]]; // 스타터 등 주 1회: 가장 한가한 평일 1일
+  // 스탠다드 주 2회: 가장 한가한 요일 + 최소 하루 간격 떨어진 한가한 요일
+  const first = sorted[0];
+  const second = sorted.find(d => d !== first && Math.abs(d - first) >= 2) || sorted.find(d => d !== first);
+  return [first, second].sort((a, b) => a - b);
 }
 async function syncContractsToCalendar(opts) {
   const manual = !!(opts && opts.manual);
@@ -3134,6 +3146,7 @@ async function syncContractsToCalendar(opts) {
       const m = String(c.notes || "").match(/JP-C-[A-Z0-9-]+/i);
       if (m) existingIds.add(m[0].toUpperCase());
     });
+    const virtualClients = (state.clients || []).slice();
     let added = 0;
     for (const it of items) {
       const cid = String(it.contract_id || "").trim().toUpperCase();
@@ -3153,7 +3166,7 @@ async function syncContractsToCalendar(opts) {
         name: storeName,
         plan: plan,
         status: "활성",
-        schedule_days: defaultScheduleDaysForPlan(plan),
+        schedule_days: pickBalancedDays(plan, virtualClients),
         closed_days: [],
         phone: String(it.phone || "").trim(),
         address: "",
@@ -3162,6 +3175,7 @@ async function syncContractsToCalendar(opts) {
         created_at: now,
         updated_at: now
       };
+      virtualClients.push(client);
       await mutateClient("add", { client }, "계약 자동 등록 " + storeName);
       if (cid) existingIds.add(cid);
       existingNames.add(nmKey);
