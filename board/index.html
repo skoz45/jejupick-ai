@@ -125,7 +125,7 @@ input,select,textarea{font:inherit;color:inherit}
 .icon-btn.spin svg{animation:spin .9s linear infinite}
 
 /* tabs */
-.tabs{max-width:1000px;margin:0 auto;padding:0 12px 9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs{max-width:1000px;margin:0 auto;padding:0 12px 9px;display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tab{
   flex:none;min-height:36px;padding:0 15px;border-radius:999px;font-size:13px;font-weight:700;
@@ -415,6 +415,19 @@ input,select,textarea{font:inherit;color:inherit}
   .msg-copy{min-width:120px;padding:0 12px;font-size:13px}
 }
 
+/* ---------- 상단 복붙 멘트 탭 (영업·가입 / 매장 관리 / 짝꿍) ---------- */
+.q-head{display:flex;align-items:flex-start;gap:10px}
+.q-step{flex:none;width:28px;height:28px;margin-top:-1px;border-radius:50%;background:var(--orange);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:var(--shadow-s);font-variant-numeric:tabular-nums}
+.q-headtxt{flex:1;min-width:0}
+.q-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.q-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--white);color:var(--ink2);font-size:12.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;gap:4px}
+.q-link:active{transform:translateY(1px)}
+.q-link.copy{background:#F4FAF8;border-color:#BFD6CF;color:var(--emerald)}
+.q-note{margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--faint);word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:359px){
+  .q-copy{min-width:110px;padding:0 10px}
+}
+
 /* ---------- 전달함 (원터치 복사) ---------- */
 .clip-tip{
   font-size:12.5px;line-height:1.6;color:var(--muted);background:#EFF5F3;border:1px solid #D8E7E2;
@@ -573,7 +586,7 @@ input,select,textarea{font:inherit;color:inherit}
 .vault-guide code{background:var(--cream2);padding:1px 5px;border-radius:5px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 .vault-guide-note{font-size:11.5px;color:var(--faint);line-height:1.55}
 
-/* 탭은 10개: 폰에서는 5칸 × 2줄로 고정해 줄바꿈·스크롤 없이 모두 보이게 한다 */
+/* 탭은 13개: 폰에서는 5칸 그리드(3줄)로 줄바꿈·스크롤 없이 모두 보이게 한다 */
 @media (max-width:759px){
   .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 9px 9px;overflow:visible}
   .tab{padding:0 1px;font-size:10.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.04em}
@@ -588,6 +601,8 @@ input,select,textarea{font:inherit;color:inherit}
 @media (min-width:760px){
   .wrap{padding:26px 24px 80px}
   .topbar-inner,.tabs{padding-left:24px;padding-right:24px}
+  .tabs{gap:5px}
+  .tab{padding:0 11px}
   .brand h1{font-size:17px}
   .stats{gap:12px}
   .stat{padding:16px 18px}
@@ -670,7 +685,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v15</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v16</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -688,6 +703,9 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="today" aria-selected="false">오늘<span class="n" id="tabTodayN"></span></button>
       <button class="tab" role="tab" data-tab="repeat" aria-selected="false">주기<span class="n" id="tabRepeatN"></span></button>
       <button class="tab" role="tab" data-tab="done" aria-selected="false">완료<span class="n" id="tabDoneN"></span></button>
+      <button class="tab" role="tab" data-tab="sales" aria-selected="false">영업·가입</button>
+      <button class="tab" role="tab" data-tab="store" aria-selected="false">매장 관리</button>
+      <button class="tab" role="tab" data-tab="partner" aria-selected="false">짝꿍</button>
       <button class="tab" role="tab" data-tab="scripts" aria-selected="false">💬 응대</button>
       <button class="tab" role="tab" data-tab="clip" aria-selected="false">📋 전달함<span class="n" id="tabClipN"></span></button>
       <button class="tab" role="tab" data-tab="contract" aria-selected="false">📑 계약서</button>
@@ -718,6 +736,18 @@ input,select,textarea{font:inherit;color:inherit}
       <span>샘플 미리보기입니다. 실제 목록은 토큰을 연결하면 열립니다.</span>
       <button type="button" id="demoConnect">토큰 연결</button>
     </div>
+
+    <!-- 상단 복붙 멘트 탭 (영업·가입 / 매장 관리 / 짝꿍) -->
+    <section id="quickPanel" hidden aria-label="복붙 멘트">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title" id="quickTitle">복붙 멘트</h2>
+          <p class="sec-sub" id="quickSub">단계 순서대로 복사해 보내는 멘트입니다.</p>
+        </div>
+      </div>
+      <p class="msg-intro" id="quickIntro"><b>[복사]</b>를 누르면 문구 전체가 클립보드에 담깁니다.</p>
+      <div class="msg-list" id="quickList"></div>
+    </section>
 
     <!-- 응대 멘트 탭 -->
     <section id="scriptsPanel" hidden aria-label="응대 멘트">
@@ -1129,7 +1159,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v15";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v16";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -1146,6 +1176,7 @@ const state = {
   scripts: [],
   scriptsSha: null,
   scriptsErr: "",
+  quickTabs: null,
   clips: [],
   clipSha: null,
   clipErr: "",
@@ -1649,6 +1680,7 @@ function applyRemoteData(tRes, cRes, sRes, clRes, cfRes) {
   }
   if (sRes) {
     state.scripts = sRes.data && Array.isArray(sRes.data.scripts) ? sRes.data.scripts : [];
+    state.quickTabs = (sRes.data && sRes.data.tabs && typeof sRes.data.tabs === "object") ? sRes.data.tabs : null;
     state.scriptsSha = sRes.sha || null;
     state.scriptsErr = sRes.err || "";
   }
@@ -1771,10 +1803,12 @@ function render() {
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
 
   // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대·전달함 탭
-  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract";
+  const isQuick = state.tab === "sales" || state.tab === "store" || state.tab === "partner";
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract" && !isQuick;
   $("statsPanel").hidden = !showTasks;
   $("filtersPanel").hidden = !showTasks;
   $("list").hidden = !showTasks;
+  $("quickPanel").hidden = !isQuick;
   $("scriptsPanel").hidden = state.tab !== "scripts";
   $("clipPanel").hidden = state.tab !== "clip";
   $("contractPanel").hidden = state.tab !== "contract";
@@ -1790,6 +1824,7 @@ function render() {
   $("resetBtn").hidden = !(state.store || state.owner || state.tab !== "all");
 
   if (showTasks) renderTasks(); else $("countLine").innerHTML = "";
+  if (isQuick) renderQuick();
   if (state.tab === "scripts") renderScripts();
   if (state.tab === "clip") renderClipboard();
   if (state.tab === "clients") renderClients();
@@ -2034,6 +2069,118 @@ function renderScripts() {
       "</div>" +
     "</article>";
   }).join("");
+}
+
+/* ---------------- 상단 복붙 멘트 탭 (scripts.json의 tabs) -------------
+   영업·가입 / 매장 관리 / 짝꿍 탭. 데이터는 비공개 scripts.json 의 tabs 에서 읽는다.
+   ref 가 있으면 기존 scripts 항목(예: subscribe_pay)을 그대로 불러와 본문을 한 곳에서만 관리한다. */
+const QUICK_TABS = ["sales", "store", "partner"];
+function quickGroup(id) {
+  const t = state.quickTabs;
+  return (t && t[id] && Array.isArray(t[id].items)) ? t[id] : null;
+}
+function quickItem(id) {
+  const want = QUICK_TABS;
+  for (let i = 0; i < want.length; i++) {
+    const g = quickGroup(want[i]);
+    if (!g) continue;
+    const it = g.items.find(x => String(x.id) === String(id));
+    if (it) return it;
+  }
+  return null;
+}
+function quickBody(it) {
+  if (!it) return "";
+  if (it.ref) {
+    const src = (state.scripts || []).find(s => String(s.id) === String(it.ref));
+    return src ? String(src.body || "") : "";
+  }
+  return String(it.body || "");
+}
+function renderQuick() {
+  const box = $("quickList");
+  if (!box) return;
+  const g = quickGroup(state.tab);
+  const fallbackTitle = { sales: "영업·가입", store: "매장 관리", partner: "짝꿍" }[state.tab] || "복붙 멘트";
+  $("quickTitle").textContent = (g && g.title) || fallbackTitle;
+  $("quickSub").textContent = (g && g.sub) || "";
+  const intro = $("quickIntro");
+  if (!g || !g.items.length) {
+    intro.hidden = true;
+    let msg;
+    if (state.scriptsErr) msg = state.scriptsErr;
+    else if (state.mode === "ready") msg = "아직 등록된 멘트가 없습니다. board/scripts.json 의 tabs 에 멘트를 넣어 주세요.";
+    else msg = "비공개 멘트는 보드 토큰 연결 후 표시됩니다.";
+    box.innerHTML = '<div class="empty"><div class="big">🔒 비공개 멘트</div><p>' + esc(msg) + "</p></div>";
+    return;
+  }
+  intro.hidden = !g.intro;
+  if (g.intro) intro.innerHTML = g.intro; // scripts.json(비공개 저장소) 안의 안내문만 들어온다
+  box.innerHTML = g.items.map((m, i) => {
+    const id = String(m.id || ("q_" + i));
+    const open = state.openMsgs.has(id);
+    const step = Number(m.step) || (i + 1);
+    const body = quickBody(m);
+    const links = Array.isArray(m.links) ? m.links : [];
+    const linkHtml = links.length ? '<div class="q-links">' + links.map(l => {
+      if (l && l.copy) return '<button type="button" class="q-link copy" data-copyurl="' + esc(l.copy) + '">' + esc(l.label || "링크 복사") + "</button>";
+      if (l && l.url) return '<a class="q-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label || "열기") + " ↗</a>";
+      return "";
+    }).join("") + "</div>" : "";
+    return '<article class="msg-card q-card' + (open ? " open" : "") + '" data-msg="' + esc(id) + '" data-qstep="' + esc(step) + '">' +
+      '<div class="q-head">' +
+        '<span class="q-step" aria-hidden="true">' + esc(step) + "</span>" +
+        '<div class="q-headtxt">' +
+          '<h3 class="msg-title">' + esc(m.title || "멘트") + "</h3>" +
+          (m.desc ? '<p class="msg-desc">' + esc(m.desc) + "</p>" : "") +
+        "</div>" +
+      "</div>" +
+      (body ? '<div class="msg-body"><p class="msg-text">' + esc(body) + "</p></div>" : '<p class="q-note">기존 문구를 찾지 못했어요. board/scripts.json 의 scripts 에서 <b>' + esc(m.ref || "") + "</b> 항목을 확인해 주세요.</p>") +
+      linkHtml +
+      (m.note ? '<p class="q-note">' + esc(m.note) + "</p>" : "") +
+      '<div class="msg-actions">' +
+        '<button type="button" class="msg-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+        '<button type="button" class="msg-copy q-copy" data-copy="' + esc(id) + '" aria-label="' + esc((m.title || "멘트") + " 클립보드에 복사") + '" ' + (body ? "" : "disabled") + '>' +
+          '<span aria-hidden="true">📋</span> 복사</button>' +
+      "</div>" +
+    "</article>";
+  }).join("");
+}
+async function copyQuick(id, btn) {
+  const it = quickItem(id);
+  const text = quickBody(it);
+  if (!text) { toast("복사할 내용이 없어요."); return; }
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    toast("복사됐어요");
+    if (btn) {
+      const old = btn.innerHTML;
+      btn.classList.add("copied");
+      btn.textContent = "✓ 복사됐어요";
+      setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = old; }, 1600);
+    }
+    return;
+  }
+  const card = btn ? btn.closest(".q-card") : null;
+  if (card) {
+    const cid = card.dataset.msg;
+    if (cid) state.openMsgs.add(cid);
+    card.classList.add("open");
+    const more = card.querySelector(".msg-more");
+    if (more) { more.textContent = "접기"; more.setAttribute("aria-expanded", "true"); }
+    selectNodeText(card.querySelector(".msg-text"));
+  }
+  toast("자동 복사가 안 됐어요. 칠해진 멘트를 길게 눌러 복사해 주세요.", 4000);
+}
+async function copyQuickUrl(url, btn) {
+  const ok = await copyToClipboard(String(url || ""));
+  if (!ok) { toast("복사하지 못했어요. 길게 눌러 주소를 복사해 주세요.", 3600); return; }
+  toast("링크 복사됐어요");
+  if (btn) {
+    const old = btn.textContent;
+    btn.textContent = "✓ 복사됐어요";
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  }
 }
 
 /* ---------------- 전달함 (board/clipboard.json · 원터치 복사) ---------------- */
@@ -3274,7 +3421,7 @@ function bindEvents() {
         closeSheet(); closeClientSheet(); closeClipSheet();
         state.token = ""; state.tasks = []; state.sha = null; state.lastSync = null;
         state.clients = []; state.clientSha = null; state.calYear = 0; state.calMonth = 0; state.selectedDate = null;
-        state.scripts = []; state.scriptsSha = null; state.scriptsErr = ""; state.openMsgs.clear();
+        state.scripts = []; state.scriptsSha = null; state.scriptsErr = ""; state.quickTabs = null; state.openMsgs.clear();
         state.clips = []; state.clipSha = null; state.clipErr = ""; state.openClips.clear();
         state.uploadFiles = []; state.uploadProgress = ""; state.uploading = false;
         state.contractsCfg = null; state.contractsCfgSha = null; state.contractsCfgErr = "";
@@ -3390,6 +3537,25 @@ function bindEvents() {
     const d = +b.dataset.day;
     if (state.cfClosed.has(d)) state.cfClosed.delete(d); else state.cfClosed.add(d);
     b.setAttribute("aria-pressed", state.cfClosed.has(d) ? "true" : "false");
+  });
+
+  // 상단 복붙 멘트 탭 (영업·가입 / 매장 관리 / 짝꿍)
+  $("quickList").addEventListener("click", (e) => {
+    const card = e.target.closest(".q-card");
+    if (!card) return;
+    const id = card.dataset.msg;
+    const copyBtn = e.target.closest(".q-copy");
+    if (copyBtn) { copyQuick(copyBtn.dataset.copy || id, copyBtn); return; }
+    const urlBtn = e.target.closest("[data-copyurl]");
+    if (urlBtn) { copyQuickUrl(urlBtn.dataset.copyurl, urlBtn); return; }
+    if (e.target.closest(".msg-more")) {
+      const open = !card.classList.contains("open");
+      card.classList.toggle("open", open);
+      if (id) { if (open) state.openMsgs.add(id); else state.openMsgs.delete(id); }
+      const more = card.querySelector(".msg-more");
+      more.textContent = open ? "접기" : "펼쳐보기";
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+    }
   });
 
   // 응대 멘트 탭
