@@ -1425,6 +1425,7 @@ function normalizeClientsInPlace(clients) {
     if (typeof c.name !== "string") c.name = String(c.name == null ? "" : c.name);
     if (!Array.isArray(c.schedule_days)) c.schedule_days = [];
     if (!Array.isArray(c.closed_days)) c.closed_days = [];
+    if (!Array.isArray(c.done_dates)) c.done_dates = [];
     if (!c.status) c.status = "활성";
     if (typeof c.notes !== "string") c.notes = String(c.notes == null ? "" : c.notes);
   });
@@ -3343,20 +3344,52 @@ function renderDayPanel() {
   } else if (!info.list.length) {
     body += '<p class="cdp-empty">이 날은 작업 예정인 업체가 없어요.</p>';
   } else {
-    body += '<ul class="cdp-list">' + info.list.map(c =>
-      '<li><button type="button" class="cdp-item" data-client-id="' + esc(c.id) + '">' +
-        '<span class="nm">' + esc(c.name) + "</span>" +
-        '<span style="display:flex;align-items:center;gap:6px;flex:none">' +
-          (c.plan ? '<span class="pill plan">' + esc(c.plan) + "</span>" : "") +
-          '<span class="go">›</span>' +
-        "</span>" +
-      "</button></li>"
-    ).join("") + "</ul>";
+    const today = kstToday();
+    const isPast = ds < today;
+    body += '<ul class="cdp-list">' + info.list.map(c => {
+      const doneList = Array.isArray(c.done_dates) ? c.done_dates : [];
+      const isDone = !isPast && doneList.includes(ds);
+      const ctrl = isPast
+        ? ""
+        : (isDone
+            ? '<span class="pill" style="background:#E6F7EE;color:#157F47;font-weight:700;padding:4px 9px;border-radius:999px;font-size:12px;">✓ 완료</span>'
+            : '<button type="button" class="cal-done-btn" data-done-client-id="' + esc(c.id) + '" data-done-date="' + esc(ds) + '" style="border:1px solid #FF7A2F;background:#FFF4EC;color:#D9570E;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer;">완료</button>');
+      return '<li style="display:flex;align-items:center;gap:8px;">' +
+        '<button type="button" class="cdp-item" data-client-id="' + esc(c.id) + '" style="flex:1;' + (isDone ? "opacity:.65;" : "") + '">' +
+          '<span class="nm"' + (isDone ? ' style="text-decoration:line-through;"' : "") + ">" + esc(c.name) + "</span>" +
+          '<span style="display:flex;align-items:center;gap:6px;flex:none">' +
+            (c.plan ? '<span class="pill plan">' + esc(c.plan) + "</span>" : "") +
+            '<span class="go">›</span>' +
+          "</span>" +
+        "</button>" +
+        ctrl +
+      "</li>";
+    }).join("") + "</ul>";
   }
   if (info.excluded.length) {
     body += '<p class="cdp-excl">휴무일이라 제외: ' + info.excluded.map(c => esc(c.name) + "(" + DAY_NAMES[w] + "요일 휴무)").join(", ") + "</p>";
   }
   el.innerHTML = head + body;
+  el.querySelectorAll(".cal-done-btn").forEach(btn => {
+    btn.addEventListener("click", async ev => {
+      ev.stopPropagation();
+      const cid = btn.getAttribute("data-done-client-id");
+      const targetDate = btn.getAttribute("data-done-date");
+      const c = (state.clients || []).find(x => x.id === cid);
+      if (!c || !targetDate) return;
+      if (targetDate < kstToday()) return;
+      const ok = window.confirm("[" + c.name + "] " + targetDate + " 작업 완료 처리하시겠습니까?\n(완료 후에는 되돌리기 버튼이 표시되지 않습니다)");
+      if (!ok) return;
+      const todayNow = kstToday();
+      // 지난 날짜 완료 기록은 자동 제외하고, 오늘 이후 날짜만 유지
+      const keptDates = (Array.isArray(c.done_dates) ? c.done_dates : []).filter(d => d >= todayNow);
+      if (!keptDates.includes(targetDate)) keptDates.push(targetDate);
+      keptDates.sort();
+      const updated = Object.assign({}, c, { done_dates: keptDates, updated_at: nowISO() });
+      await mutateClient("update", { id: c.id, patch: { done_dates: keptDates } }, "달력 작업 완료 " + c.name + " " + targetDate);
+      toast("[" + c.name + "] " + targetDate + " 완료 처리됐어요!", 2400);
+    });
+  });
 }
 
 function setNum(el, n) {
