@@ -185,6 +185,7 @@ input,textarea{font:inherit;color:inherit}
 .pdf-btn{margin-top:15px;width:100%;min-height:56px;padding:0 18px;border-radius:var(--r-m);background:var(--emerald);color:#fff;font-size:16px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 14px 30px -14px rgba(31,111,99,.55);transition:.15s}
 .pdf-btn:active{transform:translateY(1px)}
 .pdf-btn.saved{background:var(--ink)}
+.pdf-hint{font-size:12px;font-weight:700;color:var(--emerald);line-height:1.55;background:var(--emerald-soft);border:1px solid #D2E5E0;border-radius:var(--r-s);padding:9px 12px;margin-top:8px;text-align:left;word-break:keep-all}
 .inapp{font-size:12px;color:var(--muted);line-height:1.6;background:#F4F7FA;border:1px solid var(--line);border-radius:var(--r-s);padding:9px 11px;margin-top:10px;text-align:left}
 .inapp b{color:var(--ink2)}
 .assure{font-size:12.5px;color:var(--ink2);line-height:1.65;background:var(--emerald-soft);border:1px solid #D2E5E0;border-radius:var(--r-s);padding:10px 12px;margin-top:10px;text-align:left;word-break:keep-all}
@@ -262,6 +263,7 @@ body.pm-open{overflow:hidden}
 .pm-submit:active{transform:translateY(1px)}
 .pm-submit[disabled]{opacity:.62;pointer-events:none}
 .pm-submit.busy{background:#8A4318}
+.pm-submit .pm-dots{display:inline-block;min-width:1.4em;text-align:left}
 .pm-prev{align-self:center;min-height:36px;padding:2px 12px;font-size:12px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .pm-prev[disabled]{opacity:.45;pointer-events:none}
 .pm-foot .err{margin-top:4px}
@@ -336,11 +338,11 @@ body.pm-open{overflow:hidden}
       <div class="field">
         <label for="phone1">연락처<span class="req">*</span></label>
         <div class="phone-row" id="phoneRow">
-          <input class="input phone-part" id="phone1" type="tel" inputmode="numeric" maxlength="4" value="010" placeholder="010" aria-label="전화번호 앞자리" autocomplete="tel-area-code" enterkeyhint="next" required>
+          <input class="input phone-part" id="phone1" type="tel" inputmode="tel" maxlength="20" value="010" placeholder="010" aria-label="전화번호 앞자리" autocomplete="tel" enterkeyhint="next" required>
           <span class="phone-dash" aria-hidden="true">-</span>
-          <input class="input phone-part" id="phone2" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="전화번호 가운데 자리" autocomplete="tel-local-prefix" enterkeyhint="next" required>
+          <input class="input phone-part" id="phone2" type="tel" inputmode="tel" maxlength="20" placeholder="0000" aria-label="전화번호 가운데 자리" autocomplete="tel-local-prefix" enterkeyhint="next" required>
           <span class="phone-dash" aria-hidden="true">-</span>
-          <input class="input phone-part" id="phone3" type="tel" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="전화번호 끝 4자리" autocomplete="tel-local-suffix" enterkeyhint="done" required>
+          <input class="input phone-part" id="phone3" type="tel" inputmode="tel" maxlength="20" placeholder="0000" aria-label="전화번호 끝 4자리" autocomplete="tel-local-suffix" enterkeyhint="done" required>
         </div>
         <input type="hidden" id="phone" name="phone" value="010--">
       </div>
@@ -594,6 +596,7 @@ body.pm-open{overflow:hidden}
     </dl>
 
     <button type="button" class="pdf-btn" id="pdfBtn"><span aria-hidden="true">📥</span> 내 계약서 PDF 저장</button>
+    <p class="pdf-hint" id="pdfHint" hidden></p>
     <p class="assure" id="doneTip">카톡에서 PDF가 바로 안 받아질 수 있습니다. 계약서는 이미 안전하게 저장되었으니 안심하시고, 사본이 필요하시면 제주픽 AI(010-4888-1564 · 전화/문자 · help@jejupick.ai.kr)로 연락 주시면 바로 보내드리겠습니다.</p>
     <p class="mailmsg" id="mailMsg" hidden></p>
     <p class="fine">이 화면을 닫아도 계약은 완료됩니다.<br>계약서 사본은 제주픽 AI 비공개 보관함에 안전하게 보관되며, 필요하시면 <span id="doneContact">제주픽 AI(010-4888-1564 · 전화/문자 · help@jejupick.ai.kr)</span>로 요청하시면 다시 보내드립니다.</p>
@@ -917,6 +920,7 @@ $("alreadyTip").textContent = "사본이 필요하시면 제주픽 AI(" + CONFIG
 /* ---------- 카톡 인앱 브라우저 감지 · 외부 브라우저 열기 ---------- */
 const UA = navigator.userAgent || "";
 const IS_KAKAOTALK = /KAKAOTALK/i.test(UA);
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (IS_KAKAOTALK) {
   $("kakaoBanner").hidden = false;
   const extUrl = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
@@ -925,10 +929,62 @@ if (IS_KAKAOTALK) {
   openBtn.setAttribute("data-ext-url", extUrl);
 }
 
-/* ---------- 전화번호 3칸 분할 입력 ---------- */
+/* ---------- 전화번호 3칸 분할 입력 (v1.9.1 · iPhone 자동완성 +82 대응) ---------- */
 const phoneEls = [$("phone1"), $("phone2"), $("phone3")];
 const MOBILE_PREFIX = /^(010|011|016|017|018|019)$/;
 function phoneDigits(s) { return String(s || "").replace(/\D/g, ""); }
+
+/* 국가번호(+82 / 82)로 들어온 번호를 국내 표기 숫자로 되돌린다.
+   +82 10-1234-5678 → 01012345678 · +82 010-1234-5678 → 01012345678 · 82-10-1234-5678 → 01012345678
+   +82 64-784-8272 → 0647848272 */
+function normalizePhoneDigits(raw) {
+  const s = String(raw || "").trim();
+  let d = s.replace(/\D/g, "");
+  if (!d) return "";
+  const plus82 = /^\+\s*82/.test(s);
+  if (plus82) {
+    let rest = d.slice(2);
+    if (rest.charAt(0) !== "0") rest = "0" + rest;
+    return rest;
+  }
+  if (d.slice(0, 2) === "82" && d.length >= 11 && d.length <= 13) {
+    let rest = d.slice(2);
+    if (rest.charAt(0) !== "0") rest = "0" + rest;
+    return rest;
+  }
+  return d;
+}
+/* 자리수 상한 — 050 안심번호는 12자리, 02는 10자리, 그 외는 11자리 */
+function clampPhoneDigits(d) {
+  d = String(d || "");
+  if (!d) return "";
+  if (d.indexOf("050") === 0) return d.slice(0, 12);
+  if (d.indexOf("02") === 0) return d.slice(0, 10);
+  return d.slice(0, 11);
+}
+function hasCountry82_(raw, d) {
+  return /^\s*\+\s*82/.test(String(raw || "")) || (d.slice(0, 2) === "82" && d.length >= 9);
+}
+/* 숫자열 → [앞자리, 가운데, 끝자리] · 모바일 3-4-4(11)/3-3-4(10) · 02 2-3/4-4 · 064 등 3-3/4-4 */
+function splitPhoneDigits(raw) {
+  const d = clampPhoneDigits(normalizePhoneDigits(raw));
+  if (d.length < 7) return null;
+  let areaLen = 3;
+  if (d.slice(0, 2) === "02") areaLen = 2;
+  else if (d.slice(0, 3) === "050" && d.length >= 12) areaLen = 4;
+  else if (d.slice(0, 4) === "0505") areaLen = 4;
+  const area = d.slice(0, areaLen);
+  const rest = d.slice(areaLen);
+  const midLen = rest.length >= 8 ? 4 : 3;
+  return [area, rest.slice(0, midLen), rest.slice(midLen, midLen + 4)];
+}
+function formatPhoneNumber(raw) {
+  const d = clampPhoneDigits(normalizePhoneDigits(raw));
+  if (!d) return "";
+  const parts = splitPhoneDigits(d);
+  if (!parts) return d;
+  return [parts[0], parts[1], parts[2]].filter((x) => x !== "").join("-");
+}
 function assemblePhone() {
   return phoneDigits(phoneEls[0].value) + "-" + phoneDigits(phoneEls[1].value) + "-" + phoneDigits(phoneEls[2].value);
 }
@@ -939,40 +995,79 @@ function setPhoneParts(a, b, c) {
   phoneEls[2].value = phoneDigits(c).slice(0, 4);
   syncPhoneHidden();
 }
-function splitPhoneDigits(raw) {
-  const d = phoneDigits(raw);
-  if (d.length < 7) return null;
-  let areaLen = 3;
-  if (d.slice(0, 2) === "02") areaLen = 2;
-  else if (d.slice(0, 3) === "050" && d.length >= 11) areaLen = 4;
-  const area = d.slice(0, areaLen);
-  const rest = d.slice(areaLen);
-  const midLen = rest.length >= 8 ? 4 : 3;
-  return [area, rest.slice(0, midLen), rest.slice(midLen, midLen + 4)];
+function advanceAfterPart(idx) {
+  if (idx === 0) {
+    const v = phoneEls[0].value;
+    if (v.length >= 4 || (v.length === 3 && MOBILE_PREFIX.test(v))) phoneEls[1].focus();
+  } else if (idx === 1 && phoneEls[1].value.length >= 4) {
+    phoneEls[2].focus();
+  }
 }
-phoneEls.forEach((el, idx) => {
-  el.addEventListener("input", () => {
-    const d = phoneDigits(el.value);
-    if (d.length > el.maxLength) {
-      // 붙여넣기·자동완성으로 한 칸에 전체 번호가 들어온 경우 3칸에 나눠 채움
-      const parts = splitPhoneDigits(d);
+/* 한 칸에 통째로 들어온 번호(자동완성·붙여넣기·+82)를 3칸으로 나눠 채운다 */
+function handlePhoneInsertion(idx, rawText) {
+  const raw = String(rawText || "");
+  const d0 = phoneDigits(raw);
+  if (!d0) { phoneEls[idx].value = ""; syncPhoneHidden(); return; }
+  const country = hasCountry82_(raw, d0);
+  if (d0.length >= 9 || country) {
+    const norm = clampPhoneDigits(normalizePhoneDigits(raw));
+    if (norm.length >= 7) {
+      const parts = splitPhoneDigits(raw);
       if (parts) {
         setPhoneParts(parts[0], parts[1], parts[2]);
-        phoneEls[parts[2].length >= 4 ? 2 : (parts[1].length >= 4 ? 2 : Math.min(idx + 1, 2))].focus();
+        (parts[2].length >= 4 ? phoneEls[2] : phoneEls[Math.min(idx + 1, 2)]).focus();
         return;
       }
-      el.value = d.slice(0, el.maxLength);
-    } else {
-      el.value = d;
+    }
+    if (country) {
+      // "+82 010" 처럼 일부만 들어온 경우 — 국가번호만 벗겨 이 칸에 두고 다음 칸으로
+      phoneEls[idx].value = norm.slice(0, 4);
+      syncPhoneHidden();
+      advanceAfterPart(idx);
+      return;
+    }
+  }
+  if (d0.length > 4) {
+    // 앞 칸을 넘치는 숫자는 다음 칸으로 흘려보냄 (예: phone2 에 "1234-5678" 자동완성)
+    let rest = d0;
+    for (let i = idx; i < 3 && rest; i++) {
+      const cur = i === idx ? "" : phoneDigits(phoneEls[i].value);
+      const room = 4 - cur.length;
+      if (room <= 0) continue;
+      phoneEls[i].value = cur + rest.slice(0, room);
+      rest = rest.slice(room);
     }
     syncPhoneHidden();
-    if (idx === 0) {
-      const v = el.value;
-      if (v.length >= 4 || (v.length === 3 && MOBILE_PREFIX.test(v))) phoneEls[1].focus();
-    } else if (idx === 1 && el.value.length >= 4) {
-      phoneEls[2].focus();
-    }
-  });
+    (phoneEls[2].value.length >= 4 ? phoneEls[2] : phoneEls[Math.min(idx + 1, 2)]).focus();
+    return;
+  }
+  phoneEls[idx].value = d0;
+  syncPhoneHidden();
+  advanceAfterPart(idx);
+}
+/* blur · change · 제출(submit) 때 3칸을 합쳐 국가번호·자리수를 정리하고 다시 나눈다 */
+function normalizePhoneFields() {
+  const all = phoneEls.map((el) => phoneDigits(el.value)).join("");
+  if (!all) { syncPhoneHidden(); return; }
+  const cur = assemblePhone();
+  const nd = clampPhoneDigits(normalizePhoneDigits(all));
+  if (/^\d{2,4}-\d{3,4}-\d{4}$/.test(cur) && nd === all) {
+    // 이미 정상 형태(예: 064-784-8272 · 010-1234-5678)는 그대로 둔다 — 편집 중 커서 이동 방지
+    phoneEls.forEach((el) => { el.value = phoneDigits(el.value).slice(0, 4); });
+    syncPhoneHidden();
+    return;
+  }
+  if (nd.length >= 9) {
+    const parts = splitPhoneDigits(nd);
+    if (parts) { setPhoneParts(parts[0], parts[1], parts[2]); return; }
+  }
+  phoneEls.forEach((el) => { el.value = phoneDigits(el.value).slice(0, 4); });
+  syncPhoneHidden();
+}
+phoneEls.forEach((el, idx) => {
+  el.addEventListener("input", () => { handlePhoneInsertion(idx, el.value); });
+  el.addEventListener("change", normalizePhoneFields);
+  el.addEventListener("blur", normalizePhoneFields);
   el.addEventListener("keydown", (e) => {
     if (e.key === "Backspace" && el.value === "" && idx > 0) {
       e.preventDefault();
@@ -987,20 +1082,7 @@ phoneEls.forEach((el, idx) => {
     const txt = cd ? cd.getData("text") : "";
     if (!txt) return;
     e.preventDefault();
-    const d = phoneDigits(txt);
-    if (!d) return;
-    if (d.length >= 8) {
-      const parts = splitPhoneDigits(d);
-      if (parts) { setPhoneParts(parts[0], parts[1], parts[2]); phoneEls[2].focus(); return; }
-    }
-    let rest = d;
-    for (let i = idx; i < 3 && rest; i++) {
-      const room = phoneEls[i].maxLength - phoneEls[i].value.length;
-      if (room <= 0) continue;
-      phoneEls[i].value += rest.slice(0, room);
-      rest = rest.slice(room);
-    }
-    syncPhoneHidden();
+    handlePhoneInsertion(idx, txt);
   });
 });
 syncPhoneHidden();
@@ -1024,6 +1106,7 @@ function selectedPlan() {
   return el ? el.value : "";
 }
 function collect() {
+  normalizePhoneFields();
   const storeName = $("storeName").value.trim();
   const name = $("ceoName").value.trim();
   const phone = assemblePhone();
@@ -1060,6 +1143,30 @@ function validate() {
 const pmModal = $("profileModal");
 const pmErrEl = $("pmErr");
 let pendingPhone = "";
+let pendingSubmitId = "";        // v1.9.1 — 같은 건 재전송 시 서버 중복 계약 방지용 ID
+let pendingSubmitFingerprint = "";
+function newClientSubmitId() {
+  const rnd = () => Math.random().toString(36).slice(2, 10);
+  return ("c" + Date.now().toString(36) + "-" + rnd() + rnd()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 48);
+}
+function contractFormFingerprint() {
+  const v = collect();
+  const sig = canvas.toDataURL("image/png");
+  return [v.storeName, v.name, v.phone, v.plan, v.email, CONFIG.PAYMENT_METHOD, sig.length, sig.slice(-80)].join("|");
+}
+/* 모달을 열 때 1회 발급 — 같은 서명·내용으로 다시 열거나 재전송하면 같은 ID 유지, 내용이 바뀌면 새 ID */
+function ensureClientSubmitId() {
+  const fp = contractFormFingerprint();
+  if (!pendingSubmitId || pendingSubmitFingerprint !== fp) {
+    pendingSubmitId = newClientSubmitId();
+    pendingSubmitFingerprint = fp;
+  }
+  return pendingSubmitId;
+}
+function clearClientSubmitId() {
+  pendingSubmitId = "";
+  pendingSubmitFingerprint = "";
+}
 const AMENITY_DEFS = [
   { key: "baby_chair", label: "아기 의자", show: ["hall_dining"] },
   { key: "wifi", label: "와이파이", show: ["hall_dining", "takeout_delivery", "lodging_other"] },
@@ -1087,6 +1194,18 @@ function pmServiceType() { return pmChecked("pmServiceType"); }
 function pmMenuType() { return pmChecked("pmMenuType"); }
 function pmLang() { return pmChecked("pmLang"); }
 function pmPhoneDigits(str) { return String(str || "").replace(/\D/g, ""); }
+const pmDirectPhoneEl = $("pmDirectPhone");
+/* v1.9.1 — 직주문 번호(intl +82·공백·하이픈 자동완성) 정리. commit=true(blur·change·제출)면 항상 010-1234-5678 형태로 맞춘다 */
+function normalizeDirectPhone(commit) {
+  const raw = pmDirectPhoneEl.value;
+  if (!raw || !raw.trim()) return "";
+  const d = phoneDigits(raw);
+  const country = hasCountry82_(raw, d);
+  if (!commit && !country) return raw.trim();   // 타이핑 중에는 건드리지 않는다(커서 이동 방지)
+  const out = formatPhoneNumber(raw);
+  if (out) pmDirectPhoneEl.value = out;
+  return out || raw.trim();
+}
 function applyPmServiceType() {
   const st = pmServiceType();
   AMENITY_DEFS.forEach((d) => {
@@ -1122,7 +1241,9 @@ pmModal.addEventListener("change", (e) => {
   }
 });
 $("pmHours").addEventListener("input", pmClearErr);
-$("pmDirectPhone").addEventListener("input", pmClearErr);
+$("pmDirectPhone").addEventListener("input", () => { pmClearErr(); normalizeDirectPhone(false); });
+$("pmDirectPhone").addEventListener("change", () => { normalizeDirectPhone(true); });
+$("pmDirectPhone").addEventListener("blur", () => { normalizeDirectPhone(true); });
 applyPmServiceType();
 applyPmMenuType();
 
@@ -1142,9 +1263,10 @@ function pmBuildProfile() {
     const c = row.querySelector("input:checked");
     amenities[d.key] = c ? c.value === "true" : false;
   });
-  const typedPhone = pmPhoneDigits($("pmDirectPhone").value);
+  const typedRaw = normalizeDirectPhone(true);
+  const typedPhone = pmPhoneDigits(typedRaw);
   let directPhone = "";
-  if (typedPhone) directPhone = $("pmDirectPhone").value.trim();
+  if (typedPhone) directPhone = typedRaw;
   else if (pendingPhone && pmPhoneDigits(pendingPhone).indexOf("050") !== 0) directPhone = pendingPhone;
   const prof = {
     schema: "jp-store-profile/v1",
@@ -1180,7 +1302,7 @@ function pmValidate() {
     $("pmHours").classList.add("is-bad");
     return { msg: "4. 영업시간·휴무일을 한 줄만 적어 주세요. (예: 매일 10:30-21:30 / 휴무 없음)", el: $("pmHours") };
   }
-  const rawPhone = $("pmDirectPhone").value.trim();
+  const rawPhone = normalizeDirectPhone(true);
   if (rawPhone) {
     const d = pmPhoneDigits(rawPhone);
     if (d.indexOf("050") === 0) {
@@ -1197,6 +1319,7 @@ function pmValidate() {
 function openProfileModal() {
   const v = collect();
   pendingPhone = v.phone;
+  ensureClientSubmitId();   // v1.9.1 — 같은 건 재전송이면 같은 ID 유지
   const d = pmPhoneDigits(v.phone);
   const tip = $("pmPhoneTip"), inp = $("pmDirectPhone");
   if (d.indexOf("050") === 0) {
@@ -1220,6 +1343,7 @@ function resetProfileModal() {
   pmModal.querySelectorAll('input[type="radio"]').forEach((i) => { i.checked = false; });
   $("pmHours").value = "";
   $("pmDirectPhone").value = "";
+  clearClientSubmitId();
   applyPmServiceType();
   applyPmMenuType();
   pmClearErr();
@@ -1276,6 +1400,7 @@ async function submitContract(storeProfile) {
   );
   const payload = {
     action: "contract_submit",
+    client_submit_id: ensureClientSubmitId(),   // v1.9.1 — 재전송 시 서버 중복 계약 방지
     store_name: v.storeName,
     name: v.name,
     phone: v.phone,
@@ -1302,32 +1427,58 @@ async function submitContract(storeProfile) {
   btn.disabled = true;
   btn.classList.add("busy");
   prevBtn.disabled = true;
-  btn.innerHTML = "서명 확인·계약서 만드는 중…";
-  let timer = setTimeout(() => { btn.innerHTML = "계약서 PDF 만드는 중…"; }, 2500);
+  // v1.9.1 — 점(.) 이 450ms 마다 1→2→3개로 이어지며 단계별 문구 전환 (점 영역은 고정 폭이라 버튼이 흔들리지 않음)
+  const busyLabels = ["서명 확인·계약서 만드는 중", "계약서 PDF 만드는 중", "잠시만 기다려 주세요"];
+  const busyState = { n: 1, phase: 0 };
+  const startedAt = Date.now();
+  const renderBusy = () => {
+    btn.innerHTML = busyLabels[busyState.phase] + '<span class="pm-dots" aria-hidden="true">' + ".".repeat(busyState.n) + "</span>";
+  };
+  renderBusy();
+  const busyTimer = setInterval(() => {
+    const elapsed = Date.now() - startedAt;
+    busyState.phase = elapsed >= 8000 ? 2 : (elapsed >= 2500 ? 1 : 0);
+    busyState.n = busyState.n >= 3 ? 1 : busyState.n + 1;
+    renderBusy();
+  }, 450);
+  let to = null;
 
   try {
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const to = ctrl ? setTimeout(() => ctrl.abort(), 60000) : null;
+    to = ctrl ? setTimeout(() => ctrl.abort(), 60000) : null;
     const res = await fetch(APPS_SCRIPT_URL, {
       method: "POST",
+      redirect: "follow",
+      cache: "no-store",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload),
       signal: ctrl ? ctrl.signal : undefined
     });
-    if (to) clearTimeout(to);
     const text = await res.text();
     let j = null;
     try { j = JSON.parse(text); } catch (err) {}
     if (!res.ok || !j || j.ok !== true) {
-      throw new Error((j && (j.message || j.error)) || "서버 응답을 확인하지 못했습니다");
+      const srvErr = new Error((j && (j.message || j.error)) || "서버 응답을 확인하지 못했습니다");
+      srvErr.isServerResponse = true;
+      throw srvErr;
     }
     closeProfileModal();
     showDone(j, v, payload);
   } catch (err) {
-    const m = (err && err.name === "AbortError") ? "응답이 늦어지고 있어요. 잠시 후 다시 눌러 주세요." : ((err && err.message) || "전송하지 못했습니다");
-    pmShowErr("전송이 잠시 막혔습니다: " + m + " — 입력하신 내용은 그대로 남아 있습니다. 잠시 후 [최종 계약 완료]를 다시 눌러 주세요. 계속 안 되면 " + CONTACT_NOTICE + "로 연락 주세요.");
+    const rawMsg = String((err && err.message) || "");
+    const isNetwork = !(err && err.isServerResponse) && (
+      (err && err.name === "AbortError") ||
+      /load failed|failed to fetch|networkerror|network request failed|aborted/i.test(rawMsg)
+    );
+    if (isNetwork) {
+      pmShowErr("전송 결과를 바로 확인하지 못했습니다(네트워크·브라우저 일시 지연). 입력하신 내용은 그대로 남아 있으며, [최종 계약 완료]를 다시 눌러도 중복 계약 없이 같은 건으로 안전하게 확인합니다. 계속 안 되면 제주픽 AI(010-4888-1564 · help@jejupick.ai.kr)로 연락 주세요.");
+    } else {
+      const m = rawMsg || "전송하지 못했습니다";
+      pmShowErr("전송이 잠시 막혔습니다: " + m + " — 입력하신 내용은 그대로 남아 있습니다. 잠시 후 [최종 계약 완료]를 다시 눌러 주세요. 계속 안 되면 제주픽 AI(010-4888-1564 · help@jejupick.ai.kr)로 연락 주세요.");
+    }
   } finally {
-    clearTimeout(timer);
+    clearTimeout(to);
+    clearInterval(busyTimer);
     submitting = false;
     btn.disabled = false;
     btn.classList.remove("busy");
@@ -1342,6 +1493,7 @@ function showDone(j, v, payload) {
   state.pdfBase64 = typeof j.pdf_base64 === "string" ? j.pdf_base64 : "";
   state.pdfName = j.pdf_filename || ("제주픽AI_이용계약서_" + (j.contract_id || "계약서") + ".pdf");
   state.saved = false;
+  clearClientSubmitId();   // v1.9.1 — 접수 완료된 건은 다음 새 계약에서 새 ID 발급
 
   $("doneId").textContent = j.contract_id || "-";
   $("doneAt").textContent = (j.signed_at_kst || payload.signed_at_kst) + " (KST)";
@@ -1381,6 +1533,18 @@ function showDone(j, v, payload) {
     pdfBtn.innerHTML = '<span aria-hidden="true">📥</span> 내 계약서 PDF 저장';
   }
 
+  // v1.9.1 — 아이폰·아이패드에서는 저장 방법을 버튼 바로 아래에 안내한다
+  const pdfHint = $("pdfHint");
+  if (IS_IOS && !IS_KAKAOTALK && state.pdfBase64) {
+    pdfHint.textContent = canSharePdfFile()
+      ? "아이폰·아이패드에서는 [내 계약서 PDF 저장]을 누르면 공유 창이 열립니다. 공유 창에서 '파일에 저장'을 눌러 주시면 휴대폰에 저장됩니다."
+      : "아이폰·아이패드에서 [내 계약서 PDF 저장]을 누르면 미리보기가 열립니다. 미리보기 하단 공유(↑) → '파일에 저장'을 눌러 저장해 주세요.";
+    pdfHint.hidden = false;
+  } else {
+    pdfHint.hidden = true;
+    pdfHint.textContent = "";
+  }
+
   form.hidden = true;
   $("alreadyPanel").hidden = true;
   $("donePanel").hidden = false;
@@ -1388,35 +1552,80 @@ function showDone(j, v, payload) {
   try { window.scrollTo(0, 0); } catch (e2) {}
 }
 
+function pdfBlobFromState() {
+  const bin = atob(state.pdfBase64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: "application/pdf" });
+}
+/* v1.9.1 — iOS Safari 는 <a download> 로 PDF 저장이 잘 안 된다(미리보기만 열림).
+   Web Share API(files)로 공유 시트의 '파일에 저장'을 바로 띄울 수 있는지 확인한다. */
+function canSharePdfFile() {
+  try {
+    if (!IS_IOS || IS_KAKAOTALK) return false;
+    if (typeof navigator === "undefined" || typeof navigator.share !== "function" || typeof File !== "function") return false;
+    if (typeof navigator.canShare !== "function") return false;
+    const file = new File([pdfBlobFromState()], state.pdfName || "jejupick_contract.pdf", { type: "application/pdf" });
+    return !!navigator.canShare({ files: [file] });
+  } catch (e) { return false; }
+}
+function savePdfFallbackDownload(blob, toastMsg) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = state.pdfName;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} a.remove(); }, 5000);
+  if (!state.saved) {
+    state.saved = true;
+    const btn = $("pdfBtn");
+    btn.classList.add("saved");
+    btn.innerHTML = '<span aria-hidden="true">↻</span> PDF 저장 다시 시도';
+  }
+  if (toastMsg) toast(toastMsg, 5200);
+}
+
 function savePdf() {
   if (!state.pdfBase64) return;
   try {
-    const bin = atob(state.pdfBase64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const blob = new Blob([bytes], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = state.pdfName;
-    a.rel = "noopener";
-    a.style.display = "none";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} a.remove(); }, 5000);
-    if (!state.saved) {
-      state.saved = true;
-      const btn = $("pdfBtn");
-      btn.classList.add("saved");
-      btn.innerHTML = IS_KAKAOTALK
-        ? '<span aria-hidden="true">↻</span> PDF 저장 다시 시도'
-        : '<span aria-hidden="true">✓</span> 계약서 PDF 저장을 눌렀어요 · 다시 저장';
+    const blob = pdfBlobFromState();
+    // v1.9.1 — iOS Safari(iPhone·iPad · 카톡 밖)는 공유 시트의 '파일에 저장'으로 진짜 저장되게 한다
+    if (IS_IOS && !IS_KAKAOTALK && typeof navigator.share === "function") {
+      const file = new File([blob], state.pdfName, { type: "application/pdf" });
+      const canShare = typeof navigator.canShare === "function" && !!navigator.canShare({ files: [file] });
+      if (canShare) {
+        toast("공유 창에서 '파일에 저장'을 눌러 주시면 휴대폰에 저장됩니다.", 5200);
+        navigator.share({ files: [file], title: state.pdfName }).then(() => {
+          if (!state.saved) {
+            state.saved = true;
+            const btn = $("pdfBtn");
+            btn.classList.add("saved");
+            btn.innerHTML = '<span aria-hidden="true">✓</span> 공유 창을 열었어요 · 다시 열기';
+          }
+        }).catch((shareErr) => {
+          if (shareErr && shareErr.name === "AbortError") {
+            // 사용자가 공유 창을 닫음 — 조용히 무시(안내 토스트도 치운다)
+            try { clearTimeout(toastTimer); $("toast").hidden = true; } catch (e) {}
+            return;
+          }
+          savePdfFallbackDownload(blob, "미리보기가 열리면 하단 공유(↑) → '파일에 저장'을 눌러 저장해 주세요.");
+        });
+        return;
+      }
+      savePdfFallbackDownload(blob, "미리보기가 열리면 하단 공유(↑) → '파일에 저장'을 눌러 저장해 주세요.");
+      return;
     }
-    if (IS_KAKAOTALK) {
-      toast("카톡에서는 PDF가 안 받아질 수 있어요. 계약서는 안전하게 저장됐으니 안심하세요!", 4200);
-    } else {
-      toast("계약서 PDF를 다운로드 폴더에 저장했어요");
-    }
+    savePdfFallbackDownload(blob, IS_KAKAOTALK
+      ? "카톡에서는 PDF가 안 받아질 수 있어요. 계약서는 안전하게 저장됐으니 안심하세요!"
+      : "계약서 PDF를 다운로드 폴더에 저장했어요");
+    const btn = $("pdfBtn");
+    btn.classList.add("saved");
+    btn.innerHTML = IS_KAKAOTALK
+      ? '<span aria-hidden="true">↻</span> PDF 저장 다시 시도'
+      : '<span aria-hidden="true">✓</span> 계약서 PDF 저장을 눌렀어요 · 다시 저장';
   } catch (err) {
     toast("카톡에서 PDF가 바로 안 받아질 수 있습니다. 계약서는 이미 안전하게 저장되었으니 안심하시고, 사본이 필요하시면 제주픽 AI(" + CONFIG.CONTACT_PHONE + " · " + CONFIG.CONTACT_EMAIL + ")로 연락 주시면 바로 보내드리겠습니다.", 5200);
   }
@@ -1470,7 +1679,7 @@ $("newContractBtn").addEventListener("click", () => {
   if (rec) showAlready(rec);
 })();
 
-window.__JP_CONTRACT_DEBUG = { sha256Hex: sha256Hex, CONFIG: CONFIG, IS_KAKAOTALK: IS_KAKAOTALK, SIGNED_KEY: SIGNED_KEY };
+window.__JP_CONTRACT_DEBUG = { sha256Hex: sha256Hex, CONFIG: CONFIG, IS_KAKAOTALK: IS_KAKAOTALK, IS_IOS: IS_IOS, SIGNED_KEY: SIGNED_KEY };
 </script>
 </body>
 </html>
