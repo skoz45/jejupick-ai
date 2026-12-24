@@ -277,7 +277,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <div class="submit-wrap">
       <button type="button" class="submit-btn" id="submitBtn">🚀 한 번에 보내기 (0개)</button>
-      <p class="submit-help">한 장씩 차례로 안전하게 올라갑니다.<br>올리는 동안에는 이 화면을 닫지 마세요.</p>
+      <p class="submit-help">3장씩 동시에 빠르게 올라갑니다.<br>올리는 동안에는 이 화면을 닫지 마세요.</p>
     </div>
     <div class="inline-msg" id="inlineMsg" role="alert" hidden></div>
   </section>
@@ -325,10 +325,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0p9ncoXPJkhRDrpkyPLBiqG6Sd-VpzPvtE1aRJeHgBLlJ_hc3M7Vf/exec",
     ACTIONS: {
       init: "drop_upload_init",   // 1회: 폴더 1개 생성 → { ok, folderId, folderName, folderUrl }
-      file: "drop_upload_file",   // 파일 1개씩 순차 → { ok, fileId, name }
+      file: "drop_upload_file",   // 파일 1개 요청 (동시 CONCURRENCY개까지 병렬) → { ok, fileId, name }
       done: "drop_upload_done"    // 마무리 1회: 시트 1행 + 알림 1통 → { ok, folderUrl }
     },
-    CHUNK_SIZE: 1,                 // 한 번에 보내는 파일 수 (1 = 한 장씩 순차)
+    CONCURRENCY: 3,                // 동시에 보내는 파일 수 (3장씩 병렬 전송 → 대량 업로드 약 3배 빠름)
     // 백엔드 v1.9.3: 파일당 최대 20MB (base64 28,000,000자) · 허용 MIME image/*, video/*, application/pdf
     SIZE_WARN_BYTES: 20 * 1024 * 1024, // 20MB 초과: 경고만 하고 막지 않음 (업로드는 막지 않음)
     ALLOW_PDF: true,               // application/pdf 허용 (데스크톱 선택창·끌어다 놓기)
@@ -862,80 +862,131 @@ button{font:inherit;color:inherit;cursor:pointer}
       });
   }
 
-  /* ── 파일 순차 전송 (1개씩, 실패해도 계속) ────────────── */
+  /* ── 파일 병렬 전송 (동시 CONCURRENCY개, 실패해도 계속) ──── */
   function sendFiles(list) {
-    var total = session.totalFiles;
-    var chain = Promise.resolve();
-    list.forEach(function (entry) {
-      chain = chain.then(function () {
-        var doneCount = session.uploaded.size;
-        setProgress("upload", doneCount, total,
-          "지금: " + entry.index + " / " + total + "번째 · " + entry.name + " (" + fmtSize(entry.size) + ")");
-        return readAsBase64(entry.file).then(function (b64) {
-          var payload = {
-            action: CONFIG.ACTIONS.file,
-            folderId: session.folderId,
-            batchId: session.batchId,
-            storeName: session.storeName,
-            fileIndex: entry.index,
-            fileTotal: total,
-            file: {
-              name: outName(entry.index, entry.name),
-              originalName: entry.name,
-              mimeType: entry.mime || "application/octet-stream",
-              size: entry.size,
-              base64: b64
-            }
-          };
-          return postJson(payload, CONFIG.FILE_TIMEOUT_MS);
-        }).then(function () {
-          session.uploaded.set(entry.id, true);
-          session.failed.delete(entry.id);
-        }, function (err) {
-          session.failed.set(entry.id, errText(err));
-        }).then(function () {
-          setProgress("upload", session.uploaded.size, total, "");
-          // 모바일 UI가 진행 상황을 그릴 틈을 아주 잠깐 줍니다
-          return sleep(30);
-        });
+    var mySession = session;
+    var total = mySession.totalFiles;
+    var queue = list.slice();
+    var nextIdx = 0;
+    var active = new Map();      // id -> 지금 전송 중인 entry
+    var workerCount = Math.min(CONFIG.CONCURRENCY, queue.length);
+    if (workerCount < 1) return Promise.resolve();
+
+    // 완료(성공+실패) 개수 — 진행 막대·문구는 이 값만 본다
+    function processedCount() {
+      return mySession.uploaded.size + mySession.failed.size;
+    }
+    function activeText() {
+      if (!active.size) return "";
+      var arr = [];
+      active.forEach(function (e) { arr.push(e); });
+      arr.sort(function (a, b) { return a.index - b.index; });
+      var head = arr.slice(0, 2).map(function (e) {
+        return e.index + "번·" + e.name + " (" + fmtSize(e.size) + ")";
+      }).join(" · ");
+      if (arr.length > 2) head += " 외 " + (arr.length - 2) + "개";
+      return "동시 전송 중 " + arr.length + "개 · " + head;
+    }
+    function paintProgress() {
+      if (session !== mySession) return; // 세션이 바뀐 뒤 늦게 온 갱신은 버림
+      setProgress("upload", processedCount(), total, activeText());
+    }
+
+    function sendOne(entry) {
+      active.set(entry.id, entry);
+      // 재시도 중인 파일은 다시 '대기'로 — 실패 목록에서 빼고 진행률에 넣는다
+      if (mySession.failed.has(entry.id)) {
+        mySession.failed.delete(entry.id);
+        mySession.uploaded.delete(entry.id);
+      }
+      paintProgress();
+      return readAsBase64(entry.file).then(function (b64) {
+        var payload = {
+          action: CONFIG.ACTIONS.file,
+          folderId: mySession.folderId,
+          batchId: mySession.batchId,
+          storeName: mySession.storeName,
+          fileIndex: entry.index,
+          fileTotal: total,
+          file: {
+            name: outName(entry.index, entry.name),
+            originalName: entry.name,
+            mimeType: entry.mime || "application/octet-stream",
+            size: entry.size,
+            base64: b64
+          }
+        };
+        return postJson(payload, CONFIG.FILE_TIMEOUT_MS);
+      }).then(function () {
+        mySession.uploaded.set(entry.id, true);
+        mySession.failed.delete(entry.id);
+      }, function (err) {
+        mySession.failed.set(entry.id, errText(err));
+      }).then(function () {
+        active.delete(entry.id);
+        paintProgress();
+        // 모바일 UI가 진행 상황을 그릴 틈을 아주 잠깐 줍니다
+        return sleep(20);
       });
+    }
+
+    function worker() {
+      if (nextIdx >= queue.length) return Promise.resolve();
+      var entry = queue[nextIdx++];
+      return sendOne(entry).then(worker);
+    }
+
+    var workers = [];
+    for (var w = 0; w < workerCount; w++) workers.push(worker());
+    // 워커 풀이 전부 끝날 때까지 기다린다 (모든 파일의 성공·실패가 확정된 뒤에만 resolve)
+    return Promise.all(workers).then(function () {
+      active.clear();
+      paintProgress();
     });
-    return chain;
   }
 
-  function buildDonePayload() {
+  function buildDonePayload(s) {
+    var sess = s || session;
     var uploadedBytes = 0;
-    session.snapshot.forEach(function (e) { if (session.uploaded.has(e.id)) uploadedBytes += e.size; });
+    sess.snapshot.forEach(function (e) { if (sess.uploaded.has(e.id)) uploadedBytes += e.size; });
     return {
       action: CONFIG.ACTIONS.done,
-      folderId: session.folderId,
-      batchId: session.batchId,
-      storeName: session.storeName,
-      note: session.note,
-      uploadedCount: session.uploaded.size,
-      failedCount: session.failed.size,
+      folderId: sess.folderId,
+      batchId: sess.batchId,
+      storeName: sess.storeName,
+      note: sess.note,
+      uploadedCount: sess.uploaded.size,
+      failedCount: sess.failed.size,
       totalBytes: uploadedBytes,
-      submittedAtKst: session.submittedAtKst,
+      submittedAtKst: sess.submittedAtKst,
       page: location.href
     };
   }
 
+  var finishSeq = 0;
   function finishSession() {
-    setProgress("finish", session.uploaded.size, session.totalFiles, "");
-    var payload = buildDonePayload();
-    return postJson(payload, CONFIG.DONE_TIMEOUT_MS)
-      .catch(function () {
-        return sleep(1200).then(function () {
-          return postJson(buildDonePayload(), CONFIG.DONE_TIMEOUT_MS);
+    var mySession = session;
+    var seq = ++finishSeq;
+    setProgress("finish", mySession.uploaded.size + mySession.failed.size, mySession.totalFiles, "");
+
+    function postDone(isRetry) {
+      return postJson(buildDonePayload(mySession), CONFIG.DONE_TIMEOUT_MS)
+        .catch(function (err) {
+          if (isRetry) throw err;
+          return sleep(1200).then(function () { return postDone(true); });
         });
-      })
+    }
+
+    return postDone(false)
       .then(function (res) {
-        if (res && res.folderUrl) session.folderUrl = res.folderUrl;
+        if (seq !== finishSeq || session !== mySession) return; // 더 새로운 마무리가 시작됨 — 중복 처리 금지
+        if (res && res.folderUrl) mySession.folderUrl = res.folderUrl;
         uploading = false;
         releaseWakeLock();
-        if (session.failed.size > 0) showResult("partial");
+        if (mySession.failed.size > 0) showResult("partial");
         else showResult("success");
       }, function (err) {
+        if (seq !== finishSeq || session !== mySession) return;
         uploading = false;
         releaseWakeLock();
         showResult("done_failed", { message: errText(err) });
