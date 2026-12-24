@@ -644,6 +644,101 @@ input,select,textarea{font:inherit;color:inherit}
   animation:toastin .18s ease;line-height:1.45;pointer-events:none;
 }
 @keyframes toastin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- v18 · ✅ 체크리스트 (신규 매장 온보딩 1~10단계) ---------- */
+.cl-new{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 14px 13px;box-shadow:var(--shadow-s);margin-bottom:13px}
+.cl-new-title{font-size:15px;font-weight:800;letter-spacing:-.025em;margin-bottom:11px}
+.cl-field{margin-bottom:11px}
+.cl-select{width:100%;min-height:50px;padding:12px 36px 12px 13px;font-size:16px;font-weight:700;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:12px;outline:none;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238B98A8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center}
+.cl-input{width:100%;min-height:50px;padding:12px 13px;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:12px;outline:none;transition:.15s}
+.cl-select:focus,.cl-input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,47,.13);background-color:#fff}
+.cl-hint{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:6px}
+.cl-hint.warn{background:#FDF3E3;border:1px solid #F2DFC2;color:#8A5A12;border-radius:10px;padding:8px 10px}
+.cl-new-actions{display:flex;gap:8px;margin-top:14px}
+.cl-new-actions .btn{flex:1;min-height:50px}
+.cl-new-actions .btn.ghost{flex:0 0 auto;min-width:76px}
+.cl-list{display:flex;flex-direction:column;gap:11px}
+.cl-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow-s);overflow:hidden}
+.cl-card.is-done{border-color:#BFD6CF}
+.cl-card-head{width:100%;text-align:left;display:block;padding:14px 15px 13px}
+.cl-card-head:active{background:var(--cream)}
+.cl-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.cl-store{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.cl-caret{flex:none;font-size:12px;color:var(--faint);font-weight:700;padding-top:3px;white-space:nowrap}
+.cl-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.cl-prog-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.cl-prog{flex:1;height:8px;border-radius:999px;background:var(--cream2);overflow:hidden}
+.cl-prog i{display:block;height:100%;border-radius:999px;background:var(--orange);transition:width .2s}
+.cl-card.is-done .cl-prog i{background:var(--emerald)}
+.cl-prog-txt{flex:none;font-size:12px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cl-card-body{padding:0 11px 12px;border-top:1px solid var(--line2)}
+.cl-items{display:flex;flex-direction:column;gap:6px;padding-top:10px}
+.cl-item{background:var(--cream);border:1px solid var(--line2);border-radius:14px;padding:4px;display:flex;flex-direction:column;gap:4px}
+.cl-item.is-done{background:#F1F8F5;border-color:#CFE3DB}
+.cl-tap{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;padding:8px 8px;min-height:56px;border-radius:11px}
+.cl-tap:active{background:rgba(11,27,51,.05)}
+.cl-box{flex:none;width:30px;height:30px;border-radius:10px;border:2px solid rgba(11,27,51,.24);background:#fff;display:grid;place-items:center;font-size:16px;font-weight:900;color:#fff;line-height:1;margin-top:1px}
+.cl-box span{opacity:0;transform:scale(.6);transition:.15s}
+.cl-item.is-done .cl-box{background:var(--emerald);border-color:var(--emerald)}
+.cl-item.is-done .cl-box span{opacity:1;transform:scale(1)}
+.cl-txt{flex:1;min-width:0}
+.cl-label{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.022em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.cl-item.is-done .cl-label{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1.3px}
+.cl-sub{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.cl-when{display:block;font-size:10.5px;color:var(--emerald);font-weight:700;margin-top:3px}
+.cl-link{align-self:flex-start;margin:0 6px 5px 48px;display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:10px;border:1px solid #BFD6CF;background:#F4FAF8;color:var(--emerald);font-size:12.5px;font-weight:800;text-decoration:none;gap:4px}
+.cl-link:active{transform:translateY(1px)}
+.cl-note-box{display:flex;gap:6px;margin-top:10px}
+.cl-note-box .cl-input{flex:1;min-height:46px;font-size:15px}
+.cl-note-save{flex:none;min-height:46px;padding:0 13px;border-radius:12px;background:var(--cream2);color:var(--ink2);font-size:12.5px;font-weight:800}
+.cl-monthly{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.cl-monthly-title{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.cl-monthly-title span{font-weight:600;color:var(--faint);margin-left:4px}
+.cl-monthly .cl-item{background:#FBF7F0}
+.cl-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.cl-del{min-height:42px;padding:0 12px;border-radius:11px;background:#FDECE5;color:var(--red);font-size:12.5px;font-weight:800}
+.cl-empty{text-align:center;padding:40px 16px;color:var(--faint)}
+.cl-empty .big{font-size:15px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+
+/* ---------- v18 · ☀️ 오늘 할 일 ---------- */
+.dy-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dy-btn{min-height:44px;padding:0 13px;border-radius:12px;background:var(--white);border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink2);box-shadow:var(--shadow-s);flex:none}
+.dy-btn:active{background:var(--cream2)}
+.dy-date{flex:1;min-width:140px;min-height:44px;padding:0 11px;border-radius:12px;border:1px solid var(--line);background:var(--white);font-size:14px;font-weight:700;color:var(--ink)}
+.dy-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:11px 13px;box-shadow:var(--shadow-s);margin-bottom:13px}
+.dy-sum-txt{font-size:13px;font-weight:700;color:var(--muted);margin-right:auto;line-height:1.5}
+.dy-sum-txt b{font-weight:800;color:var(--ink)}
+.dy-sum-txt .rem{color:var(--orange-deep)}
+.dy-filters{display:flex;gap:6px;flex:none}
+.dy-filter{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--cream);font-size:12px;font-weight:800;color:var(--muted)}
+.dy-filter[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dy-sec{margin-bottom:17px}
+.dy-sec-title{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;margin:0 2px 7px}
+.dy-sec-title .n{font-weight:700;color:var(--faint);font-size:12px}
+.dy-rows{display:flex;flex-direction:column;gap:7px}
+.dy-row{display:flex;align-items:flex-start;gap:10px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:7px 11px 7px 6px;box-shadow:var(--shadow-s)}
+.dy-row.is-done{background:rgba(255,255,255,.55);box-shadow:none;border-color:var(--line2)}
+.dy-check{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:12px}
+.dy-check[disabled]{opacity:.45}
+.dy-box{width:28px;height:28px;border-radius:9px;border:2px solid rgba(11,27,51,.22);background:#fff;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;line-height:1}
+.dy-box span{opacity:0;transform:scale(.6);transition:.15s}
+.dy-row.is-done .dy-box{background:var(--emerald);border-color:var(--emerald)}
+.dy-row.is-done .dy-box span{opacity:1;transform:scale(1)}
+.dy-main{flex:1;min-width:0;padding-top:5px}
+.dy-title{font-size:14px;font-weight:800;letter-spacing:-.022em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.dy-row.is-done .dy-title{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1.3px}
+.dy-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
+.dy-sub b{color:var(--ink2);font-weight:800}
+.dy-pill{flex:none;align-self:center;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--cream2);color:var(--ink2);white-space:nowrap}
+.dy-undo{flex:none;align-self:center;min-height:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--cream);font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.dy-empty{font-size:13px;color:var(--faint);line-height:1.6;padding:6px 3px}
+.cdp-daily-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;margin-top:10px;width:100%;border-radius:12px;border:1px solid #F2DFC2;background:#FDF3E3;color:#8A5A12;font-size:13px;font-weight:800;letter-spacing:-.02em}
+.cdp-daily-btn:active{background:#F8E8CE}
+@media (min-width:760px){
+  .cl-list{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+}
 </style>
 </head>
 <body>
@@ -654,7 +749,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="icon-180.png" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v13</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v18</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -694,7 +789,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v17</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v18</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -720,6 +815,8 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="contract" aria-selected="false">📑 계약서</button>
       <button class="tab" role="tab" data-tab="clients" aria-selected="false">업체<span class="n" id="tabClientsN"></span></button>
       <button class="tab" role="tab" data-tab="calendar" aria-selected="false">달력</button>
+      <button class="tab" role="tab" data-tab="checklist" aria-selected="false">✅ 체크리스트<span class="n" id="tabChecklistN"></span></button>
+      <button class="tab" role="tab" data-tab="daily" aria-selected="false">☀️ 오늘 할 일<span class="n" id="tabDailyN"></span></button>
     </nav>
   </header>
 
@@ -801,6 +898,78 @@ input,select,textarea{font:inherit;color:inherit}
         </div>
       </div>
       <div class="cal-day-panel" id="calDayPanel" aria-live="polite"></div>
+    </section>
+
+    <!-- ✅ 체크리스트 탭 (v18 · 신규 매장 온보딩 1~10단계) -->
+    <section id="checklistPanel" hidden aria-label="신규 매장 온보딩 체크리스트">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">✅ 체크리스트</h2>
+          <p class="sec-sub" id="clSummary">신규 매장 온보딩 1~10단계 · 매장별로 하나씩 차곡차곡 쌓입니다</p>
+        </div>
+        <button class="btn sm-plus" id="clNewBtn" type="button">＋ 새 매장 체크리스트</button>
+      </div>
+
+      <div class="cl-new" id="clNewCard" hidden>
+        <div class="cl-new-title">새 매장 체크리스트 만들기</div>
+        <div class="cl-field">
+          <label class="field-label" for="clStoreSel">매장명</label>
+          <select class="cl-select" id="clStoreSel" aria-label="매장명 선택"></select>
+          <input class="cl-input" id="clStoreCustom" type="text" maxlength="60" placeholder="매장명 직접 입력" hidden aria-label="매장명 직접 입력" style="margin-top:8px">
+          <p class="cl-hint" id="clStoreHint"></p>
+        </div>
+        <div class="cl-field">
+          <label class="field-label" for="clPlanSel">요금제</label>
+          <select class="cl-select" id="clPlanSel" aria-label="요금제 선택">
+            <option value="스타터">스타터 (49,000원)</option>
+            <option value="스탠다드">스탠다드 (99,000원)</option>
+          </select>
+        </div>
+        <div class="cl-field">
+          <label class="field-label" for="clPartnerSel">담당 짝꿍</label>
+          <select class="cl-select" id="clPartnerSel" aria-label="담당 짝꿍 선택"></select>
+          <div id="clPartnerCustomWrap" hidden style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <input class="cl-input" id="clPartnerNameInput" type="text" maxlength="30" placeholder="담당 짝꿍 이름 직접 입력" aria-label="담당 짝꿍 이름 직접 입력">
+            <input class="cl-input" id="clPartnerCodeInput" type="text" maxlength="12" placeholder="추천코드 (선택 · 예: p17)" aria-label="추천코드 직접 입력">
+          </div>
+          <p class="cl-hint" id="clPartnerNotice" hidden></p>
+        </div>
+        <div class="cl-field">
+          <label class="field-label" for="clDateInput">계약일</label>
+          <input class="cl-input" id="clDateInput" type="date" aria-label="계약일">
+        </div>
+        <p class="err" id="clNewErr" role="alert"></p>
+        <div class="cl-new-actions">
+          <button class="btn primary" id="clCreateBtn" type="button">생성하기</button>
+          <button class="btn ghost" id="clCancelNewBtn" type="button">닫기</button>
+        </div>
+      </div>
+
+      <div class="cl-list" id="clList"></div>
+    </section>
+
+    <!-- ☀️ 오늘 할 일 탭 (v18 · 날짜별 자동 집계) -->
+    <section id="dailyPanel" hidden aria-label="오늘 할 일">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">☀️ 오늘 할 일</h2>
+          <p class="sec-sub">선택한 날짜의 달력 작업 · 구독 매장 · 진행 중인 온보딩을 자동으로 모았습니다.</p>
+        </div>
+      </div>
+      <div class="dy-nav">
+        <button class="dy-btn" id="dyPrev" type="button">‹ 어제</button>
+        <button class="dy-btn" id="dyToday" type="button">오늘</button>
+        <button class="dy-btn" id="dyNext" type="button">내일 ›</button>
+        <input class="dy-date" id="dyDate" type="date" aria-label="날짜 선택">
+      </div>
+      <div class="dy-summary">
+        <span class="dy-sum-txt" id="dySummary"></span>
+        <span class="dy-filters">
+          <button class="dy-filter" type="button" data-dyfilter="all" aria-pressed="true">전체</button>
+          <button class="dy-filter" type="button" data-dyfilter="open" aria-pressed="false">남은 일만</button>
+        </span>
+      </div>
+      <div id="dyList"></div>
     </section>
 
     <!-- 전달함 탭 (원터치 복사) -->
@@ -1066,7 +1235,7 @@ input,select,textarea{font:inherit;color:inherit}
     </div>
     <div class="f-row">
       <label class="f-label" for="cfPhone">전화번호</label>
-      <input class="f-input" id="cfPhone" type="tel" inputmode="tel" placeholder="0507-0000-0000" maxlength="60">
+      <input class="f-input" id="cfPhone" type="tel" inputmode="tel" placeholder="064-000-0000" maxlength="60">
     </div>
     <div class="f-row">
       <label class="f-label" for="cfAddress">주소</label>
@@ -1139,6 +1308,7 @@ const CFG = {
   scriptsPath: "board/scripts.json",
   clipboardPath: "board/clipboard.json",
   contractsCfgPath: "board/contracts_config.json",
+  checklistsPath: "board/checklists.json",   // v18 — ✅ 체크리스트 (신규 매장 온보딩 1~10단계)
   // v17 — 📤 전달함 파일 업로드: Apps Script 웹 앱(v1.9.3)이 만든 Google Drive resumable 세션으로 직접 올린다.
   //      (contract/index.html · partner/index.html 과 같은 공개 웹앱 주소 · 비밀값 아님)
   appsUrl: "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0p9ncoXPJkhRDrpkyPLBiqG6Sd-VpzPvtE1aRJeHgBLlJ_hc3M7Vf/exec",
@@ -1177,7 +1347,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v17";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v18";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -1201,6 +1371,19 @@ const state = {
   contractsCfg: null,
   contractsCfgSha: null,
   contractsCfgErr: "",
+  // v18 — ✅ 체크리스트 · ☀️ 오늘 할 일
+  checklists: [],
+  checklistSha: null,
+  checklistErr: "",
+  openChecklists: new Set(),
+  clForm: { open: false, store: "", customStore: "", plan: "스타터", partner: "", partnerName: "", partnerCode: "", date: "" },
+  contractsDir: [],      // Apps Script contracts_list (계약서 매장 목록 · READ_KEY 필요)
+  partnersDir: [],       // Apps Script partners_list (v1.9.4 · 승인된 짝꿍 code/name/status/approved_at 만)
+  dirLoadedAt: 0,
+  dirErrContracts: "",
+  dirErrPartners: "",
+  dailyDate: null,
+  dailyFilter: "all",
   openClips: new Set(),
   clipSheetOpen: false,
   uploadFiles: [],
@@ -1338,6 +1521,9 @@ async function ghGet(path) {
   } else if (path === CFG.clipboardPath) {
     if (!data || !Array.isArray(data.items)) throw new AppError("json", "items 배열이 없어요.");
     normalizeClipsInPlace(data.items);
+  } else if (path === CFG.checklistsPath) {
+    if (!data || !Array.isArray(data.checklists)) throw new AppError("json", "checklists 배열이 없어요.");
+    normalizeChecklistsInPlace(data.checklists);
   }
   return { data, sha: j.sha };
 }
@@ -1588,6 +1774,105 @@ function mutateClient(kind, payload, label) {
   });
   return clientChain;
 }
+/* ---------------- v18: ✅ 체크리스트(checklists.json) 데이터 조작 · 저장 큐 ---------------- */
+function normalizeChecklistsInPlace(list) {
+  (Array.isArray(list) ? list : []).forEach((c, i) => {
+    if (!c || typeof c !== "object") return;
+    if (!c.id) c.id = "cl_" + Date.now().toString(36) + "_" + i;
+    if (typeof c.store !== "string") c.store = String(c.store == null ? "" : c.store);
+    if (typeof c.plan !== "string") c.plan = String(c.plan == null ? "" : c.plan);
+    if (typeof c.partner_code !== "string") c.partner_code = String(c.partner_code == null ? "" : c.partner_code);
+    if (typeof c.partner_name !== "string") c.partner_name = String(c.partner_name == null ? "" : c.partner_name);
+    if (typeof c.contract_id !== "string") c.contract_id = String(c.contract_id == null ? "" : c.contract_id);
+    if (typeof c.contract_date !== "string") c.contract_date = String(c.contract_date == null ? "" : c.contract_date);
+    if (typeof c.note !== "string") c.note = String(c.note == null ? "" : c.note);
+    if (!Array.isArray(c.items)) c.items = [];
+    c.items.forEach(it => { if (it && typeof it === "object") { if (typeof it.checked !== "boolean") it.checked = !!it.checked; if (it.checked_at === undefined) it.checked_at = null; } });
+    if (Array.isArray(c.monthly_notes)) c.monthly_notes.forEach(it => { if (it && typeof it === "object") { if (typeof it.checked !== "boolean") it.checked = !!it.checked; if (it.checked_at === undefined) it.checked_at = null; } });
+  });
+  return list;
+}
+function opChecklistAdd(data, p) { if (!Array.isArray(data.checklists)) data.checklists = []; data.checklists.push(p.checklist); return true; }
+function opChecklistToggle(data, p) {
+  const c = (data.checklists || []).find(x => x.id === p.id); if (!c) return false;
+  const arr = p.list === "monthly" ? (Array.isArray(c.monthly_notes) ? c.monthly_notes : []) : (Array.isArray(c.items) ? c.items : []);
+  const it = arr.find(x => x.id === p.itemId); if (!it) return false;
+  it.checked = !!p.checked;
+  it.checked_at = p.checked ? nowISO() : null;
+  c.updated_at = nowISO();
+  c.updated_by = "보드";
+  return true;
+}
+function opChecklistUpdate(data, p) {
+  const c = (data.checklists || []).find(x => x.id === p.id); if (!c) return false;
+  Object.assign(c, p.patch || {}, { updated_at: nowISO(), updated_by: "보드" });
+  return true;
+}
+function opChecklistDelete(data, p) {
+  const arr = data.checklists || []; const i = arr.findIndex(x => x.id === p.id); if (i < 0) return false;
+  arr.splice(i, 1); return true;
+}
+const CHECKLIST_OPS = { add: opChecklistAdd, toggle: opChecklistToggle, update: opChecklistUpdate, delete: opChecklistDelete };
+function emptyChecklists() {
+  return { version: 1, title: "제주픽 AI 신규 매장 온보딩 체크리스트", updated_at: nowISO(), updated_by: "보드", checklists: [] };
+}
+let checklistChain = Promise.resolve();
+/** 결과: { ok:true } | { ok:false, demo:true } | { ok:false, error:"..." } — tasks.json·clients.json 과 같은 방식 */
+function mutateChecklist(kind, payload, label) {
+  if (state.mode === "demo") {
+    const local = { checklists: JSON.parse(JSON.stringify(state.checklists)) };
+    if (CHECKLIST_OPS[kind](local, payload)) {
+      state.checklists = normalizeChecklistsInPlace(local.checklists);
+      render();
+    }
+    toast("샘플 미리보기입니다. 토큰을 연결하면 저장됩니다.");
+    return Promise.resolve({ ok: false, demo: true });
+  }
+  if (state.mode !== "ready") return Promise.resolve({ ok: false, demo: true });
+  // 1) 낙관적 로컬 반영
+  const local = { checklists: JSON.parse(JSON.stringify(state.checklists)) };
+  if (CHECKLIST_OPS[kind](local, payload)) {
+    state.checklists = normalizeChecklistsInPlace(local.checklists);
+    render();
+  }
+  // 2) 원격 반영(최신본 위에 같은 조작을 다시 적용 → 동시 수정 안전)
+  checklistChain = checklistChain.then(async () => {
+    state.saving++; syncLine();
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let remote;
+        try { remote = await ghGet(CFG.checklistsPath); }
+        catch (e) {
+          if (e.code === "notfound") remote = { data: emptyChecklists(), sha: null };
+          else throw e;
+        }
+        if (!CHECKLIST_OPS[kind](remote.data, payload)) { await refresh({ silent: true }); return { ok: true }; }
+        remote.data.updated_at = nowISO();
+        remote.data.updated_by = "보드";
+        try {
+          const newSha = await ghPut(CFG.checklistsPath, remote.data, remote.sha, "board: " + (label || kind));
+          if (newSha) state.checklistSha = newSha;
+        } catch (e) {
+          if (e.code === "conflict" && attempt < 2) {
+            await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+            continue;
+          }
+          throw e;
+        }
+        await refresh({ silent: true });
+        return { ok: true };
+      }
+      throw new AppError("conflict", "동시에 수정돼 저장하지 못했어요. 다시 시도해 주세요.");
+    } catch (e) {
+      await refresh({ silent: true }).catch(() => {});
+      return { ok: false, error: e.message || "저장에 실패했어요." };
+    } finally {
+      state.saving--; syncLine();
+    }
+  });
+  return checklistChain;
+}
+
 /* ---------------- 전달함 저장 큐 (tasks.json · clients.json 과 같은 방식) ---------------- */
 let clipChain = Promise.resolve();
 function emptyClipboard() {
@@ -1686,7 +1971,15 @@ async function loadContractsCfgSafe() {
     return { data: null, sha: null, err: (e && e.message) || "보관함 설정을 불러오지 못했어요." };
   }
 }
-function applyRemoteData(tRes, cRes, sRes, clRes, cfRes) {
+/* v18 — 체크리스트(checklists.json)도 같은 비공개 파일. 없거나 못 읽어도 보드 나머지는 그대로 뜬다. */
+async function loadChecklistsSafe() {
+  try { return await ghGet(CFG.checklistsPath); }
+  catch (e) {
+    if (e && e.code === "notfound") return { data: null, sha: null, err: "" };
+    return { data: null, sha: null, err: (e && e.message) || "체크리스트를 불러오지 못했어요." };
+  }
+}
+function applyRemoteData(tRes, cRes, sRes, clRes, cfRes, chkRes) {
   state.tasks = tRes.data.tasks;
   state.sha = tRes.sha;
   state.remoteUpdatedAt = tRes.data.updated_at || null;
@@ -1713,27 +2006,34 @@ function applyRemoteData(tRes, cRes, sRes, clRes, cfRes) {
     state.contractsCfgSha = cfRes.sha || null;
     state.contractsCfgErr = cfRes.err || "";
   }
+  if (chkRes) {
+    state.checklists = chkRes.data && Array.isArray(chkRes.data.checklists) ? normalizeChecklistsInPlace(chkRes.data.checklists) : [];
+    state.checklistSha = chkRes.sha || null;
+    state.checklistErr = chkRes.err || "";
+  }
 }
 async function refresh(opts) {
   const o = opts || {};
-  const [tRes, cRes, sRes, clRes, cfRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe(), loadContractsCfgSafe()]);
-  applyRemoteData(tRes, cRes, sRes, clRes, cfRes);
+  const [tRes, cRes, sRes, clRes, cfRes, chkRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe(), loadContractsCfgSafe(), loadChecklistsSafe()]);
+  applyRemoteData(tRes, cRes, sRes, clRes, cfRes, chkRes);
   state.lastSync = Date.now();
   render();
   if (!o.silent && !o.skipContractSync) syncContractsToCalendar({ manual: false });
+  if (state.mode === "ready") loadDirectory({ force: false });
 }
 async function poll() {
   if (state.mode !== "ready" || state.saving > 0 || state.sheetOpen || state.clientSheetOpen || state.clipSheetOpen) return;
   if (document.visibilityState !== "visible") return;
   try {
-    const [tRes, cRes, sRes, clRes, cfRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe(), loadContractsCfgSafe()]);
+    const [tRes, cRes, sRes, clRes, cfRes, chkRes] = await Promise.all([ghGet(CFG.tasksPath), loadClientsSafe(), loadScriptsSafe(), loadClipboardSafe(), loadContractsCfgSafe(), loadChecklistsSafe()]);
     const taskChanged = tRes.sha !== state.sha;
     const clientChanged = !!(cRes && cRes.sha !== state.clientSha);
     const scriptChanged = !!(sRes && sRes.sha && sRes.sha !== state.scriptsSha);
     const clipChanged = !!(clRes && clRes.sha && clRes.sha !== state.clipSha);
     const cfgChanged = !!(cfRes && cfRes.sha && cfRes.sha !== state.contractsCfgSha);
-    if (taskChanged || clientChanged || scriptChanged || clipChanged || cfgChanged) {
-      applyRemoteData(tRes, cRes, sRes, clRes, cfRes);
+    const chkChanged = !!(chkRes && chkRes.sha && chkRes.sha !== state.checklistSha);
+    if (taskChanged || clientChanged || scriptChanged || clipChanged || cfgChanged || chkChanged) {
+      applyRemoteData(tRes, cRes, sRes, clRes, cfRes, chkRes);
       state.lastSync = Date.now();
       render();
       toast("수수 쪽에서 목록이 업데이트됐어요");
@@ -1819,12 +2119,16 @@ function render() {
   $("tabDoneN").textContent = doneN ? doneN : "";
   $("tabClientsN").textContent = state.clients.length ? state.clients.length : "";
   $("tabClipN").textContent = state.clips.length ? state.clips.length : "";
+  const activeClN = (state.checklists || []).filter(cl => { const tot = clTotalCount(cl); return tot === 0 || clDoneCount(cl) < tot; }).length;
+  $("tabChecklistN").textContent = activeClN ? activeClN : "";
+  const dToday = dailyDataFor(kstToday());
+  $("tabDailyN").textContent = dToday.counts.remaining ? dToday.counts.remaining : "";
 
   document.querySelectorAll("#tabs .tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === state.tab ? "true" : "false"));
 
   // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대·전달함 탭
   const isQuick = state.tab === "sales" || state.tab === "store" || state.tab === "partner";
-  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract" && !isQuick;
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract" && state.tab !== "checklist" && state.tab !== "daily" && !isQuick;
   $("statsPanel").hidden = !showTasks;
   $("filtersPanel").hidden = !showTasks;
   $("list").hidden = !showTasks;
@@ -1834,6 +2138,8 @@ function render() {
   $("contractPanel").hidden = state.tab !== "contract";
   $("clientsPanel").hidden = state.tab !== "clients";
   $("calendarPanel").hidden = state.tab !== "calendar";
+  $("checklistPanel").hidden = state.tab !== "checklist";
+  $("dailyPanel").hidden = state.tab !== "daily";
   $("addBtn").hidden = !showTasks;
 
   // 매장·담당 셀렉트 (데이터에 있는 값 유지)
@@ -1850,6 +2156,8 @@ function render() {
   if (state.tab === "clients") renderClients();
   if (state.tab === "calendar") renderCalendar();
   if (state.tab === "contract") renderContracts();
+  if (state.tab === "checklist") renderChecklists();
+  if (state.tab === "daily") renderDaily();
 
   // foot
   if (state.mode === "demo") {
@@ -3399,6 +3707,7 @@ function renderContracts() {
       const val = String(rkEl.value || "").trim();
       try { if (val) localStorage.setItem(CFG.readKeyKey, val); else localStorage.removeItem(CFG.readKeyKey); } catch (e) {}
       syncContractsToCalendar({ manual: true });
+      loadDirectory({ force: true });
     });
   }
   const sst = $("vaultSyncState");
@@ -3459,6 +3768,7 @@ async function syncContractsToCalendar(opts) {
       return;
     }
     const items = Array.isArray(data.items) ? data.items : [];
+    state.contractsDir = items; state.dirErrContracts = "";
     const existingIds = new Set();
     const existingNames = new Set();
     (state.clients || []).forEach(c => {
@@ -3654,6 +3964,7 @@ function renderDayPanel() {
   if (info.holiday) head += '<span class="cdp-hol">' + esc(info.holiday) + "</span>";
   if (!info.closedAll) head += "<span>· 작업 예정 <b>" + info.list.length + "곳</b></span>";
   head += "</div>";
+  head += '<button type="button" class="cdp-daily-btn" data-daily-jump="' + esc(ds) + '">☀️ 이 날 할 일 보기</button>';
   let body = "";
   if (info.closedAll) {
     body += '<p class="cdp-empty">' + (info.holiday ? esc(info.holiday) + " 공휴일이라" : "일요일이라") + " 작업 예정이 없어요.</p>";
@@ -3751,6 +4062,7 @@ function showBoard() {
   $("board").hidden = false;
   $("demoBanner").hidden = state.mode !== "demo";
   render();
+  if (state.mode === "ready") loadDirectory({ force: false });
 }
 
 /* ---------------- 시트 ---------------- */
@@ -3840,6 +4152,507 @@ async function deleteTask(id, title) {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════
+   v18 · ✅ 체크리스트 (신규 매장 온보딩 1~10단계)
+   ═══════════════════════════════════════════════════════════════════════ */
+function storeNameKey(s) { return String(s == null ? "" : s).trim().replace(/\s+/g, "").toLowerCase(); }
+function normPlanValue(plan) {
+  const s = String(plan || "");
+  if (s.indexOf("스탠다드") >= 0) return "스탠다드";
+  if (s.indexOf("스타터") >= 0) return "스타터";
+  return "";
+}
+function partnerNum(code) {
+  const m = String(code || "").match(/\d+/);
+  return m ? parseInt(m[0], 10) : 9007199254740991;
+}
+/** 승인된 짝꿍만 · p 뒤 숫자 자연 오름차순 (p1 → p2 → p10 → p17 → p18) */
+function partnerDirectoryList() {
+  const seen = new Set();
+  return (state.partnersDir || [])
+    .filter(p => p && p.code && String(p.status || "").toLowerCase() === "approved")
+    .filter(p => { const k = String(p.code).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => (partnerNum(a.code) - partnerNum(b.code)) || String(a.code).localeCompare(String(b.code)));
+}
+/** 계약서(contracts_list) + 업체 장부(clients.json) 합집합 — 매장명 메타(요금제·계약일·계약ID) 맵 */
+function storeDirectoryMap() {
+  const map = new Map();
+  const touch = (name) => {
+    const key = storeNameKey(name);
+    if (!key) return null;
+    if (!map.has(key)) map.set(key, { name: String(name).trim(), plan: "", date: "", contract_id: "" });
+    return map.get(key);
+  };
+  (state.clients || []).forEach(c => {
+    const e = touch(c && c.name); if (!e) return;
+    const p = normPlanValue(c.plan); if (p && !e.plan) e.plan = p;
+    const d = String(c.started_at || "").slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !e.date) e.date = d;
+    const m = String(c.notes || "").match(/JP-C-[A-Z0-9-]+/i); if (m && !e.contract_id) e.contract_id = m[0].toUpperCase();
+  });
+  (state.contractsDir || []).forEach(it => {
+    const raw = String((it && it.name) || "").trim();
+    const nm = raw.split("/")[0].trim() || raw;
+    const e = touch(nm); if (!e) return;
+    const p = normPlanValue(it.plan); if (p) e.plan = p;
+    const d = String(it.signed_at || "").slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) e.date = d;
+    const cid = String(it.contract_id || "").trim(); if (cid) e.contract_id = cid;
+  });
+  return map;
+}
+/** 매장명 가나다순(한글 localeCompare) */
+function storeDirectoryList() {
+  return Array.from(storeDirectoryMap().values()).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+}
+
+/* ---------------- Apps Script 목록(계약서 · 짝꿍) — READ_KEY 필요 ---------------- */
+function appsReadKey() { try { return String(localStorage.getItem(CFG.readKeyKey) || "").trim(); } catch (e) { return ""; } }
+function appsBaseUrl() {
+  const cfg = state.contractsCfg || {};
+  const u = String(cfg.apps_script_url || "").trim();
+  return /^https:\/\/script\.google\.com\/macros\/s\//.test(u) ? u : "";
+}
+async function appsGet(action, readKey) {
+  const base = appsBaseUrl();
+  if (!base || !readKey) return { ok: false, error: "no_key" };
+  const sep = base.indexOf("?") >= 0 ? "&" : "?";
+  let resp;
+  try { resp = await fetch(base + sep + "action=" + encodeURIComponent(action) + "&key=" + encodeURIComponent(readKey), { cache: "no-store" }); }
+  catch (e) { return { ok: false, error: "network" }; }
+  try { return await resp.json(); } catch (e) { return { ok: false, error: "bad_response" }; }
+}
+let _dirBusy = false;
+async function loadDirectory(opts) {
+  const o = opts || {};
+  if (state.mode !== "ready") return;
+  if (_dirBusy) return;
+  if (!o.force && state.dirLoadedAt && Date.now() - state.dirLoadedAt < 60000) return;
+  const readKey = appsReadKey();
+  if (!readKey || !appsBaseUrl()) {
+    state.dirErrContracts = "no_key"; state.dirErrPartners = "no_key";
+    state.contractsDir = []; state.partnersDir = [];
+    state.dirLoadedAt = Date.now();
+    if (state.tab === "checklist") renderChecklists();
+    return;
+  }
+  _dirBusy = true;
+  try {
+    const [cRes, pRes] = await Promise.all([appsGet("contracts_list", readKey), appsGet("partners_list", readKey)]);
+    if (cRes && cRes.ok && Array.isArray(cRes.items)) { state.contractsDir = cRes.items; state.dirErrContracts = ""; }
+    else { state.contractsDir = []; state.dirErrContracts = String((cRes && cRes.error) || "error"); }
+    if (pRes && pRes.ok && Array.isArray(pRes.items)) {
+      state.partnersDir = pRes.items.map(x => ({ code: String((x && x.code) || ""), name: String((x && x.name) || ""), status: String((x && x.status) || ""), approved_at: String((x && x.approved_at) || "") }));
+      state.dirErrPartners = "";
+    } else { state.partnersDir = []; state.dirErrPartners = String((pRes && pRes.error) || "error"); }
+    state.dirLoadedAt = Date.now();
+  } finally {
+    _dirBusy = false;
+    if (state.tab === "checklist") renderChecklists();
+  }
+}
+
+/* ---------------- 표준 1~10단계 체크 항목 ---------------- */
+function buildChecklistItems(store) {
+  const dropUrl = "https://jejupick.ai.kr/drop/?store=" + encodeURIComponent(String(store || ""));
+  const defs = [
+    [1, "계약서 링크 발송", "카톡·문자로 계약서 링크를 보내 드립니다.", "https://jejupick.ai.kr/contract/", "계약서 열기"],
+    [2, "대용량 업로드 링크(/drop/) 발송", "가게 정면 사진 2장+ · 실내 사진 2장+ · 메뉴판(손글씨/네이버 캡처 OK) · 기존 사진·영상 전부", dropUrl, "업로드 링크 열기"],
+    [3, "입금 요청 · 계좌번호 발송", "요금제·가게명·금액 입력 후 보드 매장 관리 탭 1번 카드(입금 계좌 안내) 복사·발송", "", ""],
+    [4, "입금 확인 안내 발송", "입금 감사 + 간편 접수 링크(/#upload) + 바탕화면 앱 설치 안내", "https://jejupick.ai.kr/#upload", "접수 링크 열기"],
+    [5, "/partner/ 관리자 [입금 확인] 클릭 + 짝꿍 연결 확인", "초기 몇 회만 짝꿍 연결 여부를 확인합니다.", "https://jejupick.ai.kr/partner/", "/partner/ 열기"],
+    [6, "최초 콘텐츠 제작 및 업로드", "쇼츠·릴스 한 번에 올리기", "", ""],
+    [7, "업로드 완료 문자 발송", "게시 링크 전달", "", ""],
+    [8, "5개 국어 QR 메뉴판 진행 여부 확인", "해당 요금제면 생성·인쇄용 파일/링크 전달", "", ""],
+    [9, "네이버·구글 확인 + 관리자 초대 요청 문자 발송", "관리자 초대 방법 및 요청 문자 발송", "", ""],
+    [10, "달력 분산 확인", "보드 달력에 회차 정확히 들어갔는지 체크", "", ""]
+  ];
+  return defs.map(d => ({ id: "s" + d[0], step: d[0], label: d[1], sub: d[2], link_url: d[3], link_label: d[4], checked: false, checked_at: null }));
+}
+function buildMonthlyNotes() {
+  return [
+    { id: "m1", label: "월간 1장 성과 리포트 발송", checked: false, checked_at: null },
+    { id: "m2", label: "다음 달 예고 발송", checked: false, checked_at: null },
+    { id: "m3", label: "결제일 D-3 결제 안내 발송", checked: false, checked_at: null }
+  ];
+}
+function clDoneCount(cl) { return (cl.items || []).filter(it => it && it.checked).length; }
+function clTotalCount(cl) { return (cl.items || []).length; }
+function checklistNextItem(cl) { return (cl.items || []).find(it => it && !it.checked) || null; }
+function checklistLastChecked(cl) { const arr = (cl.items || []).filter(it => it && it.checked); return arr.length ? arr[arr.length - 1] : null; }
+function fmtWhen(iso) {
+  const t = Date.parse(iso); if (isNaN(t)) return String(iso || "").slice(0, 16);
+  const d = new Date(t + KST_MS); const p = n => String(n).padStart(2, "0");
+  return (d.getUTCMonth() + 1) + "/" + d.getUTCDate() + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+}
+
+/* ---------------- ✅ 체크리스트 화면 ---------------- */
+function defaultClForm() {
+  return { open: false, store: "", customStore: "", plan: "스타터", partner: "", partnerName: "", partnerCode: "", date: "" };
+}
+function openClForm() {
+  if (state.mode !== "ready" && state.mode !== "demo") return;
+  state.clForm = defaultClForm();
+  state.clForm.open = true;
+  state.clForm.date = kstToday();
+  state.openChecklists = state.openChecklists || new Set();
+  renderChecklists();
+  loadDirectory({ force: false });
+  setTimeout(() => { try { $("clStoreSel").focus({ preventScroll: true }); } catch (e) {} }, 120);
+}
+function renderClForm() {
+  const card = $("clNewCard");
+  if (!card) return;
+  const f = state.clForm || defaultClForm();
+  card.hidden = !f.open;
+  $("clNewBtn").hidden = !!f.open;
+  if (!f.open) return;
+  const stores = storeDirectoryList();
+  const sel = $("clStoreSel");
+  let html = '<option value="">— 매장을 선택하세요 —</option>' + stores.map(s => '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>').join("") + '<option value="__custom__">✏️ 직접 입력...</option>';
+  sel.innerHTML = html;
+  sel.value = (f.store && (f.store === "__custom__" || stores.some(s => s.name === f.store))) ? f.store : "";
+  $("clStoreCustom").hidden = f.store !== "__custom__";
+  $("clStoreCustom").value = f.customStore || "";
+  $("clPlanSel").value = f.plan === "스탠다드" ? "스탠다드" : "스타터";
+  const plist = partnerDirectoryList();
+  const psel = $("clPartnerSel");
+  psel.innerHTML = '<option value="">직접 영업 (없음)</option>' + plist.map(p => '<option value="' + esc(p.code) + '">' + esc(p.code + " " + p.name) + '</option>').join("") + '<option value="__custom__">✏️ 직접 입력...</option>';
+  psel.value = (f.partner && (f.partner === "__custom__" || plist.some(p => p.code === f.partner))) ? f.partner : "";
+  $("clPartnerCustomWrap").hidden = f.partner !== "__custom__";
+  $("clPartnerNameInput").value = f.partnerName || "";
+  $("clPartnerCodeInput").value = f.partnerCode || "";
+  const pn = $("clPartnerNotice");
+  let notice = "", warn = false;
+  if (state.dirErrPartners === "unknown_action") { notice = "짝꿍 목록 API(v1.9.4)가 아직 배포 전이에요 — Apps Script v1.9.4를 재배포하면 승인된 짝꿍이 자동으로 채워져요. 지금은 ✏️ 직접 입력으로 만들 수 있어요."; warn = true; }
+  else if (state.dirErrPartners === "no_key") { notice = "📑 계약서 탭에서 READ_KEY를 한 번 넣어 주면 계약서·짝꿍 목록을 자동으로 불러와요. 지금은 ✏️ 직접 입력으로도 만들 수 있어요."; }
+  else if (state.dirErrPartners === "unauthorized") { notice = "READ_KEY가 일치하지 않아 짝꿍 목록을 불러오지 못했어요. ✏️ 직접 입력으로 만들 수 있어요."; }
+  else if (state.dirErrPartners && state.dirErrPartners !== "network") { notice = "짝꿍 목록을 불러오지 못했어요(" + state.dirErrPartners + "). ✏️ 직접 입력으로 만들 수 있어요."; }
+  pn.hidden = !notice; pn.textContent = notice; pn.className = "cl-hint" + (warn ? " warn" : "");
+  const sh = $("clStoreHint");
+  let shText = "", shWarn = false;
+  if (state.mode !== "demo") {
+    if (state.dirErrContracts === "no_key") { shText = "📑 계약서 탭에서 READ_KEY를 넣으면 계약서 매장이 자동으로 나와요. 지금은 업체 장부 + ✏️ 직접 입력으로 만들 수 있어요."; }
+    else if (state.dirErrContracts === "unauthorized") { shText = "READ_KEY가 일치하지 않아 계약서 매장을 불러오지 못했어요. (업체 장부 + 직접 입력으로 만들 수 있어요)"; }
+    else if (state.dirErrContracts && state.dirErrContracts !== "network") { shText = "계약서 매장을 불러오지 못했어요(" + state.dirErrContracts + "). 업체 장부 + 직접 입력으로 만들 수 있어요."; }
+    else if (stores.length) { shText = "계약서·업체 장부에서 " + stores.length + "곳을 불러왔어요 (가나다순)."; }
+  } else if (stores.length) { shText = "샘플 매장 " + stores.length + "곳이에요."; }
+  sh.hidden = !shText; sh.textContent = shText; sh.className = "cl-hint" + (shWarn ? " warn" : "");
+  $("clDateInput").value = f.date || kstToday();
+  $("clNewErr").textContent = "";
+}
+function clItemHTML(cl, it, listKey) {
+  const when = it.checked && it.checked_at ? '<span class="cl-when">✓ ' + esc(fmtWhen(it.checked_at)) + '</span>' : "";
+  const step = it.step ? it.step + ". " : "";
+  const link = it.link_url ? '<a class="cl-link" href="' + esc(it.link_url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.link_label || "열기") + ' ↗</a>' : "";
+  return '<div class="cl-item' + (it.checked ? " is-done" : "") + '" data-cl-item="' + esc(it.id) + '" data-cl-list="' + listKey + '">' +
+    '<button type="button" class="cl-tap" data-cl-tap="1" aria-pressed="' + (it.checked ? "true" : "false") + '" aria-label="' + esc(step + (it.label || "") + (it.checked ? " · 체크 해제" : " · 체크")) + '">' +
+      '<span class="cl-box" aria-hidden="true"><span>✓</span></span>' +
+      '<span class="cl-txt"><span class="cl-label">' + esc(step + (it.label || "")) + '</span>' + (it.sub ? '<span class="cl-sub">' + esc(it.sub) + '</span>' : "") + when + '</span>' +
+    '</button>' + link + '</div>';
+}
+function checklistCardHTML(cl) {
+  const total = clTotalCount(cl), done = clDoneCount(cl);
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const open = state.openChecklists.has(cl.id);
+  const allDone = total > 0 && done === total;
+  const meta = [];
+  if (cl.plan) meta.push('<span class="pill plan">' + esc(cl.plan) + '</span>');
+  const ptxt = cl.partner_code ? (cl.partner_code + (cl.partner_name ? " " + cl.partner_name : "")) : (cl.partner_name || "직접 영업");
+  meta.push('<span class="pill store">🤝 ' + esc(ptxt) + '</span>');
+  if (cl.contract_date) meta.push('<span class="pill since">📅 ' + esc(String(cl.contract_date).slice(0, 10)) + '</span>');
+  if (cl.contract_id) meta.push('<span class="pill owner">' + esc(cl.contract_id) + '</span>');
+  let body = "";
+  if (open) {
+    body += '<div class="cl-card-body">';
+    body += '<div class="cl-items">' + (cl.items || []).map(it => clItemHTML(cl, it, "items")).join("") + '</div>';
+    if (Array.isArray(cl.monthly_notes) && cl.monthly_notes.length) {
+      body += '<div class="cl-monthly"><div class="cl-monthly-title">🔁 매월 반복 리마인드 <span>매달 체크</span></div><div class="cl-items">' + cl.monthly_notes.map(it => clItemHTML(cl, it, "monthly")).join("") + '</div></div>';
+    }
+    body += '<div class="cl-note-box"><input class="cl-input cl-note-input" type="text" maxlength="200" placeholder="메모 (예: 사장님 카톡 확인 시간)" value="' + esc(cl.note || "") + '" aria-label="체크리스트 메모"><button type="button" class="cl-note-save" data-cl-save-note="' + esc(cl.id) + '">메모 저장</button></div>';
+    body += '<div class="cl-foot"><button type="button" class="cl-del" data-cl-del="' + esc(cl.id) + '">🗑 체크리스트 삭제</button></div>';
+    body += '</div>';
+  }
+  return '<article class="cl-card' + (allDone ? " is-done" : "") + '" data-cl-id="' + esc(cl.id) + '">' +
+    '<button type="button" class="cl-card-head" data-cl-head="' + esc(cl.id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+      '<div class="cl-top"><span class="cl-store">' + esc(cl.store || "(매장명 없음)") + '</span><span class="cl-caret">' + (open ? "접기 ▲" : "펼치기 ▼") + '</span></div>' +
+      '<div class="cl-meta">' + meta.join("") + '</div>' +
+      '<div class="cl-prog-row"><span class="cl-prog"><i style="width:' + pct + '%"></i></span><span class="cl-prog-txt">' + done + '/' + total + '</span></div>' +
+    '</button>' + body + '</article>';
+}
+function renderChecklists() {
+  if (!$("clList")) return;
+  const list = (state.checklists || []).slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+  const active = list.filter(c => { const tot = clTotalCount(c); return tot === 0 || clDoneCount(c) < tot; }).length;
+  $("clSummary").textContent = list.length ? ("전체 " + list.length + "곳 · 진행 중 " + active + "곳 · 완료 " + (list.length - active) + "곳") : "신규 매장 온보딩 1~10단계 · 매장별로 하나씩 차곡차곡 쌓입니다";
+  renderClForm();
+  const el = $("clList");
+  if (!list.length) {
+    el.innerHTML = '<div class="cl-empty"><div class="big">아직 체크리스트가 없어요</div><p>＋ 새 매장 체크리스트로 첫 매장을 만들어 보세요.</p></div>';
+    return;
+  }
+  el.innerHTML = list.map(checklistCardHTML).join("");
+}
+function toggleChecklistOpen(id) {
+  if (state.openChecklists.has(id)) state.openChecklists.delete(id); else state.openChecklists.add(id);
+  renderChecklists();
+}
+function handleChecklistTap(clId, itemId, listKey) {
+  const cl = (state.checklists || []).find(x => x.id === clId); if (!cl) return;
+  const arr = listKey === "monthly" ? (cl.monthly_notes || []) : (cl.items || []);
+  const it = arr.find(x => x.id === itemId); if (!it) return;
+  const key = "cl:" + clId + ":" + listKey + ":" + itemId;
+  if (state.busyIds.has(key)) return;
+  const label = (it.step ? it.step + ". " : "") + (it.label || "");
+  if (!it.checked) {
+    state.busyIds.add(key);
+    mutateChecklist("toggle", { id: clId, itemId, list: listKey, checked: true }, "✓ " + cl.store + " · " + (it.label || itemId))
+      .then(r => reportSave(r, "", "체크하지 못했어요")).finally(() => state.busyIds.delete(key));
+    return;
+  }
+  openConfirm({
+    title: "체크를 해제할까요?",
+    msg: cl.store + "\n" + label,
+    okText: "해제",
+    danger: true,
+    onOk: () => {
+      if (state.busyIds.has(key)) return;
+      state.busyIds.add(key);
+      mutateChecklist("toggle", { id: clId, itemId, list: listKey, checked: false }, "↩ " + cl.store + " · " + (it.label || itemId))
+        .then(r => reportSave(r, "체크를 해제했어요", "해제하지 못했어요")).finally(() => state.busyIds.delete(key));
+    }
+  });
+}
+function saveChecklistNote(btn) {
+  const card = btn.closest(".cl-card"); if (!card) return;
+  const id = card.dataset.clId;
+  const cl = (state.checklists || []).find(x => x.id === id); if (!cl) return;
+  const inp = card.querySelector(".cl-note-input");
+  const note = inp ? String(inp.value || "").trim() : "";
+  openConfirm({
+    title: "메모를 저장할까요?",
+    msg: cl.store + (note ? "\n" + note : "\n(메모 비움)"),
+    okText: "저장",
+    onOk: () => {
+      mutateChecklist("update", { id, patch: { note } }, "메모 · " + cl.store)
+        .then(r => reportSave(r, "메모를 저장했어요", "메모를 저장하지 못했어요"));
+    }
+  });
+}
+function askDeleteChecklist(id) {
+  const cl = (state.checklists || []).find(x => x.id === id); if (!cl) return;
+  openConfirm({
+    title: "체크리스트를 삭제할까요?",
+    msg: cl.store + " 체크리스트를 삭제합니다.\n되돌릴 수 없습니다.",
+    okText: "삭제",
+    danger: true,
+    onOk: () => {
+      mutateChecklist("delete", { id }, "삭제 · " + cl.store)
+        .then(r => reportSave(r, "삭제했어요", "삭제하지 못했어요"));
+    }
+  });
+}
+function onChecklistListClick(e) {
+  if (e.target.closest(".cl-link")) return;
+  const del = e.target.closest("[data-cl-del]"); if (del) { askDeleteChecklist(del.dataset.clDel); return; }
+  const saveNote = e.target.closest("[data-cl-save-note]"); if (saveNote) { saveChecklistNote(saveNote); return; }
+  const tapItem = e.target.closest("[data-cl-tap]");
+  if (tapItem) {
+    const itemEl = tapItem.closest(".cl-item"), card = tapItem.closest(".cl-card");
+    if (!itemEl || !card) return;
+    handleChecklistTap(card.dataset.clId, itemEl.dataset.clItem, itemEl.dataset.clList === "monthly" ? "monthly" : "items");
+    return;
+  }
+  const head = e.target.closest("[data-cl-head]"); if (head) { toggleChecklistOpen(head.dataset.clHead); return; }
+}
+async function createChecklistFromForm() {
+  const f = state.clForm || defaultClForm();
+  const err = $("clNewErr");
+  const store = (f.store === "__custom__" ? String(f.customStore || "").trim() : String(f.store || "").trim());
+  if (!store) { err.textContent = "매장명을 선택하거나 직접 입력해 주세요."; return; }
+  if (f.partner === "__custom__" && !String(f.partnerName || "").trim()) { err.textContent = "담당 짝꿍 이름을 입력해 주세요. (직접 영업이면 '직접 영업 (없음)' 선택)"; return; }
+  err.textContent = "";
+  const plan = f.plan === "스탠다드" ? "스탠다드" : "스타터";
+  let pcode = "", pname = "";
+  if (f.partner === "__custom__") { pcode = String(f.partnerCode || "").trim(); pname = String(f.partnerName || "").trim(); }
+  else if (f.partner) { const p = partnerDirectoryList().find(x => x.code === f.partner); pcode = f.partner; pname = p ? p.name : ""; }
+  const meta = storeDirectoryMap().get(storeNameKey(store));
+  const contractId = (meta && meta.contract_id) ? meta.contract_id : "";
+  const dateStr = String(f.date || "").trim() || kstToday();
+  const now = nowISO();
+  const checklist = {
+    id: "cl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
+    store,
+    contract_id: contractId,
+    plan,
+    partner_code: pcode,
+    partner_name: pname,
+    contract_date: dateStr,
+    note: "",
+    items: buildChecklistItems(store),
+    monthly_notes: buildMonthlyNotes(),
+    created_at: now,
+    updated_at: now,
+    updated_by: "보드"
+  };
+  state.openChecklists = state.openChecklists || new Set();
+  state.openChecklists.add(checklist.id);
+  const btn = $("clCreateBtn"); btn.disabled = true;
+  try {
+    const r = await mutateChecklist("add", { checklist }, "새 매장 체크리스트 · " + store);
+    if (r && (r.ok || r.demo)) {
+      state.clForm.open = false;
+      render();
+      if (r.ok) toast("체크리스트를 만들었어요 · " + store);
+    } else {
+      reportSave(r, "", "체크리스트를 만들지 못했어요");
+    }
+  } finally { btn.disabled = false; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v18 · ☀️ 오늘 할 일 (선택한 날짜 자동 집계 · 3섹션)
+   ═══════════════════════════════════════════════════════════════════════ */
+function shiftDateStr(ds, delta) {
+  const t = Date.parse(String(ds || "") + "T00:00:00Z");
+  if (isNaN(t)) return kstToday();
+  return new Date(t + delta * 86400000).toISOString().slice(0, 10);
+}
+function dailyDataFor(ds) {
+  const date = ds || kstToday();
+  const tasksDue = (state.tasks || []).filter(t => t && t.due && String(t.due).slice(0, 10) === date);
+  const sched = scheduleForDate(date);
+  const clientsDue = (sched.list || []).map(c => ({ c, done: (Array.isArray(c.done_dates) ? c.done_dates : []).includes(date) }));
+  const onboarding = (state.checklists || []).filter(cl => { const tot = clTotalCount(cl); return tot === 0 || clDoneCount(cl) < tot; });
+  const done = tasksDue.filter(t => t.done).length + clientsDue.filter(x => x.done).length;
+  const total = tasksDue.length + clientsDue.length + onboarding.length;
+  return { date, tasksDue, clientsDue, onboarding, sched, counts: { total, done, remaining: total - done } };
+}
+function jumpToDaily(ds) {
+  const date = ds || kstToday();
+  state.dailyDate = date;
+  state.dailyFilter = "all";
+  state.selectedDate = date;
+  const p = String(date).split("-");
+  if (p.length === 3) { state.calYear = +p[0]; state.calMonth = +p[1]; }
+  state.tab = "daily";
+  render();
+}
+function renderDaily() {
+  if (!$("dyList")) return;
+  if (!state.dailyDate) state.dailyDate = kstToday();
+  const ds = state.dailyDate;
+  const inp = $("dyDate");
+  if (inp && inp.value !== ds) inp.value = ds;
+  const today = kstToday();
+  const p = ds.split("-"); const w = dowOf(ds);
+  const dateLabel = (+p[1]) + "월 " + (+p[2]) + "일 (" + DAY_NAMES[w] + ")";
+  const D = dailyDataFor(ds);
+  const onlyOpen = state.dailyFilter === "open";
+  $("dySummary").innerHTML = '<b>' + esc(dateLabel) + '</b> · 전체 <b>' + D.counts.total + '</b>건 · 완료 <b>' + D.counts.done + '</b>건 · <span class="rem">남음 <b>' + D.counts.remaining + '</b>건</span>';
+  document.querySelectorAll("#dailyPanel .dy-filter").forEach(b => b.setAttribute("aria-pressed", b.dataset.dyfilter === state.dailyFilter ? "true" : "false"));
+
+  // ① 오늘 예정 달력 작업 (tasks.json)
+  const tRows = D.tasksDue.filter(t => !onlyOpen || !t.done);
+  let s1 = "";
+  if (!tRows.length) s1 = '<p class="dy-empty">' + (D.tasksDue.length && onlyOpen ? "남은 달력 작업이 없어요." : "이 날 예정된 달력 작업이 없어요.") + '</p>';
+  else s1 = '<div class="dy-rows">' + tRows.map(t => {
+    const dd = dueInfo(t.due);
+    return '<div class="dy-row' + (t.done ? " is-done" : "") + '" data-dy-kind="task" data-dy-id="' + esc(t.id) + '" data-dy-date="' + esc(ds) + '">' +
+      '<button type="button" class="dy-check" data-dy-tap="1" aria-pressed="' + (t.done ? "true" : "false") + '" aria-label="' + esc((t.done ? "완료 해제 · " : "완료 · ") + t.title) + '"><span class="dy-box" aria-hidden="true"><span>✓</span></span></button>' +
+      '<div class="dy-main"><div class="dy-title">' + esc(t.title) + '</div><div class="dy-sub">' + esc([t.store, t.owner, t.category].filter(Boolean).join(" · ")) + '</div></div>' +
+      '<span class="dy-pill">' + esc(t.done ? "완료" : (dd ? dd.text : "작업")) + '</span></div>';
+  }).join("") + '</div>';
+  let html = '<section class="dy-sec" data-dy-sec="tasks"><h3 class="dy-sec-title">① 오늘 예정 달력 작업 <span class="n">' + D.tasksDue.length + '건</span></h3>' + s1 + '</section>';
+
+  // ② 오늘 예정 구독 매장 제작/업로드 (clients.json)
+  const cRows = D.clientsDue.filter(x => !onlyOpen || !x.done);
+  let s2 = "";
+  if (D.sched.closedAll) s2 = '<p class="dy-empty">' + (D.sched.holiday ? esc(D.sched.holiday) + " 공휴일" : "일요일") + "이라 작업 예정이 없어요.</p>";
+  else if (!cRows.length) s2 = '<p class="dy-empty">' + (D.clientsDue.length && onlyOpen ? "남은 구독 매장이 없어요." : "이 날 예정된 구독 매장이 없어요.") + '</p>';
+  else s2 = '<div class="dy-rows">' + cRows.map(({ c, done }) => {
+    const stateTxt = ds < today ? (done ? "완료 기록" : "지난 날짜") : (done ? "완료" : "제작·업로드 예정");
+    return '<div class="dy-row' + (done ? " is-done" : "") + '" data-dy-kind="client" data-dy-id="' + esc(c.id) + '" data-dy-date="' + esc(ds) + '">' +
+      '<button type="button" class="dy-check" data-dy-tap="1" aria-pressed="' + (done ? "true" : "false") + '" aria-label="' + esc((done ? "완료 해제 · " : "제작·업로드 완료 · ") + c.name) + '"><span class="dy-box" aria-hidden="true"><span>✓</span></span></button>' +
+      '<div class="dy-main"><div class="dy-title">' + esc(c.name) + '</div><div class="dy-sub">' + esc([c.plan, dayLabel(c.schedule_days)].filter(Boolean).join(" · ")) + ' · ' + esc(stateTxt) + '</div></div>' +
+      '<span class="dy-pill">' + esc(done ? "완료" : (ds === today ? "오늘" : (ds > today ? "예정" : "미완료"))) + '</span></div>';
+  }).join("") + '</div>';
+  html += '<section class="dy-sec" data-dy-sec="clients"><h3 class="dy-sec-title">② 오늘 예정 구독 매장 제작/업로드 <span class="n">' + D.clientsDue.length + '건</span></h3>' + s2 + '</section>';
+
+  // ③ 진행 중 신규 매장 온보딩 미완료 (checklists.json)
+  let s3 = "";
+  if (!D.onboarding.length) s3 = '<p class="dy-empty">진행 중인 신규 매장 온보딩이 없어요.</p>';
+  else s3 = '<div class="dy-rows">' + D.onboarding.map(cl => {
+    const total = clTotalCount(cl), done = clDoneCount(cl);
+    const next = checklistNextItem(cl);
+    const last = checklistLastChecked(cl);
+    const label = next ? ((next.step ? next.step + ". " : "") + (next.label || "")) : (total === 0 ? "체크리스트가 비어 있어요" : "전 항목 완료");
+    const subHtml = (next ? "다음: <b>" + esc(label) + "</b> · " : (total === 0 ? "" : "전 항목 완료 · ")) + esc(done + "/" + total);
+    const undo = last ? '<button type="button" class="dy-undo" data-dy-undo="' + esc(cl.id) + '" data-dy-item="' + esc(last.id) + '">↩ 되돌리기</button>' : "";
+    return '<div class="dy-row' + (next ? "" : " is-done") + '" data-dy-kind="checklist" data-dy-id="' + esc(cl.id) + '" data-dy-item="' + esc(next ? next.id : "") + '" data-dy-date="' + esc(ds) + '">' +
+      '<button type="button" class="dy-check" data-dy-tap="1" ' + (next ? "" : "disabled ") + 'aria-pressed="' + (next ? "false" : "true") + '" aria-label="' + esc((next ? "다음 단계 체크 · " : "") + cl.store) + '"><span class="dy-box" aria-hidden="true"><span>✓</span></span></button>' +
+      '<div class="dy-main"><div class="dy-title">' + esc(cl.store) + '</div><div class="dy-sub">' + subHtml + '</div></div>' +
+      '<span class="dy-pill">' + esc(done + "/" + total) + '</span>' + undo + '</div>';
+  }).join("") + '</div>';
+  html += '<section class="dy-sec" data-dy-sec="onboarding"><h3 class="dy-sec-title">③ 진행 중 신규 매장 온보딩 미완료 <span class="n">' + D.onboarding.length + '건</span></h3>' + s3 + '</section>';
+  $("dyList").innerHTML = html;
+}
+function handleDailyTask(row, id) {
+  const t = (state.tasks || []).find(x => x.id === id); if (!t) return;
+  const done = row.classList.contains("is-done");
+  if (!done) { toggleTask(t.id, true, t.title); return; }
+  openConfirm({ title: "체크를 해제할까요?", msg: t.title, okText: "해제", danger: true, onOk: () => toggleTask(t.id, false, t.title) });
+}
+function handleDailyClient(row, id, ds) {
+  const c = (state.clients || []).find(x => x.id === id); if (!c) return;
+  const today = kstToday();
+  if (ds < today) { toast("지난 날짜는 바꿀 수 없어요"); return; }
+  const done = row.classList.contains("is-done");
+  const cur = Array.isArray(c.done_dates) ? c.done_dates : [];
+  if (!done) {
+    const kept = cur.filter(d => d >= today);
+    if (!kept.includes(ds)) kept.push(ds);
+    kept.sort();
+    mutateClient("update", { id: c.id, patch: { done_dates: kept } }, "달력 작업 완료 " + c.name + " " + ds)
+      .then(r => reportSave(r, c.name + " · " + ds + " 완료!", "완료 처리하지 못했어요"));
+    return;
+  }
+  openConfirm({ title: "체크를 해제할까요?", msg: c.name + " · " + ds + " 완료를 취소합니다.", okText: "해제", danger: true, onOk: () => {
+    const next = cur.filter(d => d !== ds);
+    mutateClient("update", { id: c.id, patch: { done_dates: next } }, "달력 작업 완료 취소 " + c.name + " " + ds)
+      .then(r => reportSave(r, "완료를 해제했어요", "해제하지 못했어요"));
+  }});
+}
+function handleDailyChecklist(row, clId, itemId) {
+  const cl = (state.checklists || []).find(x => x.id === clId); if (!cl || !itemId) return;
+  const it = (cl.items || []).find(x => x.id === itemId); if (!it || it.checked) return;
+  const key = "cl:" + clId + ":items:" + itemId;
+  if (state.busyIds.has(key)) return;
+  state.busyIds.add(key);
+  mutateChecklist("toggle", { id: clId, itemId, list: "items", checked: true }, "✓ " + cl.store + " · " + (it.label || itemId))
+    .then(r => reportSave(r, cl.store + " · " + (it.step ? it.step + ". " : "") + (it.label || "") + " 체크!", "체크하지 못했어요"))
+    .finally(() => state.busyIds.delete(key));
+}
+function handleDailyChecklistUndo(clId, itemId) {
+  const cl = (state.checklists || []).find(x => x.id === clId); if (!cl) return;
+  const it = (cl.items || []).find(x => x.id === itemId); if (!it) return;
+  openConfirm({ title: "체크를 해제할까요?", msg: cl.store + "\n" + (it.step ? it.step + ". " : "") + (it.label || ""), okText: "해제", danger: true, onOk: () => {
+    const key = "cl:" + clId + ":items:" + itemId;
+    if (state.busyIds.has(key)) return;
+    state.busyIds.add(key);
+    mutateChecklist("toggle", { id: clId, itemId, list: "items", checked: false }, "↩ " + cl.store + " · " + (it.label || itemId))
+      .then(r => reportSave(r, "체크를 해제했어요", "해제하지 못했어요")).finally(() => state.busyIds.delete(key));
+  }});
+}
+function onDailyListClick(e) {
+  const undoBtn = e.target.closest("[data-dy-undo]");
+  if (undoBtn) { const row = undoBtn.closest(".dy-row"); if (row) handleDailyChecklistUndo(row.dataset.dyId, undoBtn.dataset.dyItem); return; }
+  const tap = e.target.closest("[data-dy-tap]"); if (!tap) return;
+  const row = tap.closest(".dy-row"); if (!row) return;
+  const kind = row.dataset.dyKind, id = row.dataset.dyId, ds = row.dataset.dyDate;
+  if (kind === "task") handleDailyTask(row, id);
+  else if (kind === "client") handleDailyClient(row, id, ds);
+  else if (kind === "checklist") handleDailyChecklist(row, id, row.dataset.dyItem);
+}
+
 /* ---------------- 이벤트 ---------------- */
 function bindEvents() {
   // 잠금 화면
@@ -3871,6 +4684,11 @@ function bindEvents() {
     state.tasks = DEMO_TASKS();
     state.clients = DEMO_CLIENTS();
     state.clips = DEMO_CLIPS();
+    state.checklists = DEMO_CHECKLISTS();
+    state.openChecklists = new Set();
+    state.clForm = defaultClForm();
+    state.contractsDir = []; state.partnersDir = []; state.dirErrContracts = ""; state.dirErrPartners = ""; state.dirLoadedAt = Date.now();
+    state.dailyDate = kstToday(); state.dailyFilter = "all";
     state.clientSha = null;
     state.clipErr = "";
     state.contractsCfg = null; state.contractsCfgSha = null; state.contractsCfgErr = "";
@@ -3904,6 +4722,9 @@ function bindEvents() {
         state.clips = []; state.clipSha = null; state.clipErr = ""; state.openClips.clear();
         state.uploadFiles = []; state.uploadProgress = ""; state.uploading = false;
         state.contractsCfg = null; state.contractsCfgSha = null; state.contractsCfgErr = "";
+        state.checklists = []; state.checklistSha = null; state.checklistErr = ""; state.openChecklists.clear();
+        state.clForm = defaultClForm(); state.contractsDir = []; state.partnersDir = []; state.dirLoadedAt = 0;
+        state.dirErrContracts = ""; state.dirErrPartners = ""; state.dailyDate = null; state.dailyFilter = "all";
         $("clipMemo").value = ""; setUploadStatus(""); syncUploadUI();
         showLock("");
       }
@@ -3922,6 +4743,47 @@ function bindEvents() {
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest(".tab"); if (!b) return;
     state.tab = b.dataset.tab; render();
+    if (state.tab === "checklist") loadDirectory({ force: false });
+  });
+
+  // ✅ 체크리스트 탭 (v18)
+  $("clNewBtn").addEventListener("click", () => openClForm());
+  $("clCancelNewBtn").addEventListener("click", () => { state.clForm.open = false; renderChecklists(); });
+  $("clStoreSel").addEventListener("change", (e) => {
+    const v = e.target.value;
+    state.clForm.store = v;
+    if (v && v !== "__custom__") {
+      const meta = storeDirectoryMap().get(storeNameKey(v));
+      if (meta) {
+        if (meta.plan) state.clForm.plan = meta.plan;
+        if (meta.date) state.clForm.date = meta.date;
+      }
+    } else if (v === "__custom__") {
+      state.clForm.plan = state.clForm.plan || "스타터";
+    }
+    renderClForm();
+  });
+  $("clStoreCustom").addEventListener("input", (e) => { state.clForm.customStore = e.target.value; });
+  $("clPlanSel").addEventListener("change", (e) => { state.clForm.plan = e.target.value === "스탠다드" ? "스탠다드" : "스타터"; });
+  $("clPartnerSel").addEventListener("change", (e) => {
+    state.clForm.partner = e.target.value;
+    renderClForm();
+  });
+  $("clPartnerNameInput").addEventListener("input", (e) => { state.clForm.partnerName = e.target.value; });
+  $("clPartnerCodeInput").addEventListener("input", (e) => { state.clForm.partnerCode = e.target.value; });
+  $("clDateInput").addEventListener("change", (e) => { state.clForm.date = e.target.value; });
+  $("clCreateBtn").addEventListener("click", createChecklistFromForm);
+  $("clList").addEventListener("click", onChecklistListClick);
+
+  // ☀️ 오늘 할 일 탭 (v18)
+  $("dyPrev").addEventListener("click", () => { state.dailyDate = shiftDateStr(state.dailyDate || kstToday(), -1); render(); });
+  $("dyToday").addEventListener("click", () => { state.dailyDate = kstToday(); render(); });
+  $("dyNext").addEventListener("click", () => { state.dailyDate = shiftDateStr(state.dailyDate || kstToday(), 1); render(); });
+  $("dyDate").addEventListener("change", (e) => { state.dailyDate = e.target.value || kstToday(); render(); });
+  $("dailyPanel").addEventListener("click", (e) => {
+    const fb = e.target.closest(".dy-filter");
+    if (fb) { state.dailyFilter = fb.dataset.dyfilter === "open" ? "open" : "all"; render(); return; }
+    onDailyListClick(e);
   });
   $("storeSel").addEventListener("change", (e) => { state.store = e.target.value; render(); });
   $("ownerSel").addEventListener("change", (e) => { state.owner = e.target.value; render(); });
@@ -4140,6 +5002,8 @@ function bindEvents() {
     renderCalendar();
   });
   $("calDayPanel").addEventListener("click", (e) => {
+    const jump = e.target.closest("[data-daily-jump]");
+    if (jump) { jumpToDaily(jump.dataset.dailyJump); return; }
     const item = e.target.closest(".cdp-item"); if (!item) return;
     openClientDetail(item.dataset.clientId);
   });
@@ -4179,9 +5043,9 @@ function DEMO_CLIENTS() {
     created_at: nowISO(), updated_at: nowISO()
   });
   return [
-    c("dc1", "[샘플] 바다뷰 식당", "스탠다드", "활성", [1, 3, 5], [], "0507-0000-0001", "제주시 샘플로 1", "2026-12-01", "샘플 업체입니다. 토큰을 연결하면 실제 업체 목록으로 바뀝니다."),
-    c("dc2", "[샘플] 골목국수", "스타터", "활성", [2, 4], [3], "0507-0000-0002", "제주시 샘플로 2", "2026-12-05", "샘플 업체 · 수요일 휴무"),
-    c("dc3", "[샘플] 한라민박", "체험", "일시정지", [5], [], "0507-0000-0003", "서귀포시 샘플로 3", "2026-12-10", "샘플 업체 · 일시정지 상태")
+    c("dc1", "[샘플] 바다뷰 식당", "스탠다드", "활성", [1, 3, 5], [], "064-000-0001", "제주시 샘플로 1", "2026-12-01", "샘플 업체입니다. 토큰을 연결하면 실제 업체 목록으로 바뀝니다."),
+    c("dc2", "[샘플] 골목국수", "스타터", "활성", [2, 4], [3], "064-000-0002", "제주시 샘플로 2", "2026-12-05", "샘플 업체 · 수요일 휴무"),
+    c("dc3", "[샘플] 한라민박", "체험", "일시정지", [5], [], "064-000-0003", "서귀포시 샘플로 3", "2026-12-10", "샘플 업체 · 일시정지 상태")
   ];
 }
 function DEMO_CLIPS() {
@@ -4194,6 +5058,23 @@ function DEMO_CLIPS() {
     n("dn1", "[샘플] 노트북에서 돌릴 명령 3줄", "cd C:\\work\\sample\ngit pull\nrun_preview.bat", 12),
     n("dn2", "[샘플] 전달함 사용법", "1) 폰 보드에서 ＋ 새 메모/코드 추가 → 붙여넣기 → 저장\n2) 노트북 크롬에서 보드를 새로고침(F5)\n3) 📋 복사 누르면 클립보드에 담김 → 카톡·터미널에 Ctrl+V\n\n샘플이라 실제로는 저장되지 않습니다. 토큰을 연결하면 진짜로 저장돼요.", 90)
   ];
+}
+function DEMO_CHECKLISTS() {
+  const items = buildChecklistItems("[샘플] 바다뷰 식당");
+  [0, 1, 2].forEach(i => { items[i].checked = true; items[i].checked_at = nowISO(); });
+  return [{
+    id: "dcl1",
+    store: "[샘플] 바다뷰 식당",
+    contract_id: "JP-C-20261201-000000-SAMP",
+    plan: "스탠다드",
+    partner_code: "p17",
+    partner_name: "홍경래",
+    contract_date: kstToday(),
+    note: "샘플 체크리스트입니다. 토큰을 연결하면 실제 목록으로 바뀝니다.",
+    items,
+    monthly_notes: buildMonthlyNotes(),
+    created_at: nowISO(), updated_at: nowISO(), updated_by: "보드"
+  }];
 }
 
 /* ---------------- 구버전 캐시 자동 회피 ----------------
