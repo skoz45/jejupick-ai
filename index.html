@@ -3703,6 +3703,59 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0
   /* 기존 사장님 확인 상태 초기화(저장된 10분 잠금이 있으면 복원) */
   restoreLockFromStorage();
   syncOwnerControls();
+
+  /* ───────── #upload 바로점프 (사장님 사진 올리기 전용 링크) ─────────
+     카톡·홈 화면 아이콘으로 https://jejupick.ai.kr/#upload (또는 ?tab=owner · ?mode=owner)로
+     들어오면 「기존 사장님 사진 올리기」 탭을 켜고 접수 카드 상단으로 즉시 이동합니다.
+     일반 방문(/)과 #apply 링크로 내려오는 흐름은 건드리지 않습니다. */
+  function isUploadJump() {
+    if (String(location.hash || "").toLowerCase() === "#upload") return true;
+    try {
+      var q = new URLSearchParams(location.search || "");
+      var v = String(q.get("tab") || q.get("mode") || "").toLowerCase();
+      return v === "owner" || v === "upload";
+    } catch (e) { return false; }
+  }
+
+  function jumpToUploadNow() {
+    if (!isUploadJump()) return;
+    setApplyMode("owner");
+    syncOwnerControls();
+    var target = form || document.getElementById("applyForm") || document.getElementById("apply");
+    if (!target) return;
+    var nav = document.getElementById("nav");
+    var navH = nav ? Math.round(nav.getBoundingClientRect().height) : 0;
+    var y = Math.round(target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - navH - 10);
+    if (y < 0) y = 0;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";   /* html{scroll-behavior:smooth}를 잠시 꺼서 즉시 이동 */
+    try { window.scrollTo(0, y); }
+    catch (e) { try { target.scrollIntoView(true); } catch (e2) {} }
+    root.style.scrollBehavior = prev;
+  }
+
+  var uploadJumpUserTouched = false;
+  function markUploadJumpTouched() { uploadJumpUserTouched = true; }
+  if (isUploadJump()) {
+    jumpToUploadNow();
+    ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, markUploadJumpTouched, { passive: true, once: true });
+    });
+    /* 이미지 로딩으로 높이가 살짝 밀리면 한 번 더 맞춥니다 (사용자가 만지기 전에만) */
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", function () {
+        if (!uploadJumpUserTouched && isUploadJump()) jumpToUploadNow();
+      });
+    }
+    window.addEventListener("pageshow", function (e) {
+      if (e && e.persisted && !uploadJumpUserTouched && isUploadJump()) jumpToUploadNow();
+    });
+  }
+  window.addEventListener("hashchange", function () {
+    uploadJumpUserTouched = false;
+    if (isUploadJump()) jumpToUploadNow();
+  });
 })();
 </script>
 <script>
