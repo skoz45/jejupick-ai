@@ -1,0 +1,13 @@
+{
+  "name": "JejuPick AI (로고 테스트)",
+  "short_name": "JejuPick AI",
+  "start_url": "/logo-test/",
+  "scope": "/logo-test/",
+  "display": "standalone",
+  "background_color": "#0B111E",
+  "theme_color": "#0B111E",
+  "icons": [
+    { "src": "/logo-test/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/logo-test/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
