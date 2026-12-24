@@ -7,10 +7,10 @@
   "scope": "/board/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FBF6EF",
-  "theme_color": "#FBF6EF",
+  "background_color": "#3A1624",
+  "theme_color": "#3A1624",
   "icons": [
-    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "icon-180.png?v=20261225", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png?v=20261225", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
