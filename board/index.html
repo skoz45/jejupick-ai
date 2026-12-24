@@ -526,6 +526,15 @@ input,select,textarea{font:inherit;color:inherit}
 .clip-get.clip-zip:active{transform:translateY(1px)}
 .clip-card.has-file .clip-actions{margin-top:8px}
 .clip-file-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px;overflow-wrap:anywhere}
+/* v17 · 전달함 카드 — 구글 드라이브에 올라간 파일 (📁 열기 링크 · 여러 개 묶음 목록) */
+.clip-get{text-decoration:none}
+.clip-get.clip-open:hover{filter:brightness(1.06)}
+.clip-drive-list{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.clip-drive-item{display:flex;align-items:center;gap:6px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.4;overflow-wrap:anywhere;text-decoration:none}
+.clip-drive-item .cdi-ico{flex:none}
+.clip-drive-item .cdi-nm{flex:1;min-width:0;word-break:break-all}
+.clip-drive-item em{flex:none;font-style:normal;font-size:11px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clip-drive-item:active{background:#EEF5F2}
 @media (min-width:760px){
   .clip-file{display:flex;align-items:center;gap:14px}
   .clip-file-info{flex:1}
@@ -685,7 +694,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v16</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v17</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -803,15 +812,15 @@ input,select,textarea{font:inherit;color:inherit}
         </div>
         <button class="btn sm-plus" id="addClipBtn" type="button">＋ 새 메모/코드 추가</button>
       </div>
-      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. 노트북에서 파일을 끌어다 놓고 <b>📤 보드로 파일 보내기</b>를 누르면 수수·똘이 공용 <b>inbox/</b>에 저장되고, 전달함 맨 위에 <b>카드 1개</b>가 생깁니다. <b>📋 복사</b>는 클립보드에, <b>📥 파일 바로 받기</b>·<b>📥 N개 ZIP으로 한 번에 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
+      <p class="clip-tip" id="clipTip">내용은 <b>비공개 저장소</b>에만 저장되고, 공개 홈페이지에는 남지 않습니다. 노트북에서 파일을 끌어다 놓고 <b>📤 보드로 파일 보내기</b>를 누르면 <b>비공개 구글 드라이브 <code>제주픽AI_전달함</code></b>에 저장되고, 전달함 맨 위에 <b>카드 1개</b>가 생깁니다. <b>📋 복사</b>는 클립보드에, 카드의 <b>📁 드라이브에서 열기</b>는 구글 드라이브로, 예전 카드의 <b>📥 파일 바로 받기</b>는 노트북 다운로드 폴더에 바로 저장합니다.</p>
 
-      <!-- 보드로 파일 보내기 (v13 · 여러 파일은 묶음 카드 1개 + ZIP 일괄 다운로드 · 수수·똘이 공용 inbox) -->
+      <!-- 보드로 파일 보내기 (v17 · 기존 업로드 칸 그대로 → 구글 드라이브 제주픽AI_전달함 resumable 업로드 · 큰 파일 OK) -->
       <div class="clip-upload" id="clipUpload" aria-label="보드로 파일 보내기">
         <div class="clip-drop" id="clipDrop" role="button" tabindex="0" aria-label="파일을 여기로 끌어다 놓거나 눌러서 여러 파일 선택">
           <span class="clip-drop-ico" aria-hidden="true">📤</span>
           <div class="clip-drop-main">
             <div class="clip-drop-title">여러 파일을 한꺼번에! 끌어다 놓거나 <b>파일 선택</b></div>
-            <div class="clip-drop-sub">사진 여러 장·PDF·문서 한꺼번에 OK · 한 파일 <b>25MB 이하</b> · 비공개 저장소 <code>inbox/</code>로 저장</div>
+            <div class="clip-drop-sub">사진 여러 장·PDF·문서 한꺼번에 OK · 한 파일 <b>최대 2GB</b> · 비공개 구글 드라이브 <code>제주픽AI_전달함</code>에 저장</div>
           </div>
           <button type="button" class="clip-pick" id="clipPickBtn" tabindex="-1">파일 선택</button>
           <input type="file" id="clipFileInput" multiple hidden aria-label="보낼 파일 선택(여러 개 가능)">
@@ -831,7 +840,7 @@ input,select,textarea{font:inherit;color:inherit}
         <input class="clip-memo" id="clipMemo" type="text" maxlength="120" placeholder="한 줄 메모 (선택) · 예) 계약서 수정본 확인해 주세요" aria-label="파일과 함께 남길 한 줄 메모(선택)" enterkeyhint="done">
         <button type="button" class="clip-send" id="clipSendBtn" disabled><span aria-hidden="true">📤</span> 보드로 파일 보내기</button>
         <p class="clip-status" id="clipUploadStatus" role="status" aria-live="polite" hidden></p>
-        <p class="clip-upload-note">버튼 하나로 <b>수수·똘이 공용</b> <code>inbox/</code>에 저장됩니다. 1개는 <code>inbox/{YYYYMMDD_HHMMSS}_{파일명}</code>, 여러 개는 <code>inbox/{YYYYMMDD_HHMMSS}/{번호}_파일명</code> 폴더에 차례대로 들어가고, 전달함 맨 위에는 <b>카드가 딱 1개</b> 생깁니다. 여러 개는 카드의 <b>📥 N개 ZIP으로 한 번에 받기</b>로 한꺼번에 내려받을 수 있어요.</p>
+        <p class="clip-upload-note">버튼 하나로 <b>비공개 구글 드라이브</b> <code>제주픽AI_전달함</code>에 저장됩니다. 1개는 <code>제주픽AI_전달함/{YYYYMMDD_HHMMSS}_{파일명}</code>, 여러 개는 <code>제주픽AI_전달함/{YYYYMMDD_HHMMSS}/{번호}_파일명</code> 폴더에 차례대로 들어가고, 전달함 맨 위에는 <b>카드가 딱 1개</b> 생깁니다. 파일을 8MB씩 나눠 구글 드라이브로 바로 올려서 <b>500MB 같은 큰 파일도</b> 끊기지 않아요.</p>
       </div>
 
       <div class="clip-list" id="clipList"></div>
@@ -1130,6 +1139,9 @@ const CFG = {
   scriptsPath: "board/scripts.json",
   clipboardPath: "board/clipboard.json",
   contractsCfgPath: "board/contracts_config.json",
+  // v17 — 📤 전달함 파일 업로드: Apps Script 웹 앱(v1.9.3)이 만든 Google Drive resumable 세션으로 직접 올린다.
+  //      (contract/index.html · partner/index.html 과 같은 공개 웹앱 주소 · 비밀값 아님)
+  appsUrl: "https://script.google.com/macros/s/AKfycbxbgRa7UHV6NOp0p9ncoXPJkhRDrpkyPLBiqG6Sd-VpzPvtE1aRJeHgBLlJ_hc3M7Vf/exec",
   tokenKey: "jpboard.token.v1",
   readKeyKey: "jpboard.readkey.v1"
 };
@@ -1165,7 +1177,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v16";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v17";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -2435,9 +2447,118 @@ async function downloadClipZip(id, btn) {
   }
 }
 
-/* ---------------- 전달함: 보드로 파일 보내기 (v13 · 여러 파일은 묶음 카드 1개 + ZIP · 수수·똘이 공용 inbox) ---------------- */
-const UPLOAD_MAX = 25 * 1024 * 1024;   // GitHub Contents API 안정 권장 한계(파일 하나당)
+/* ---------------- 전달함: 보드로 파일 보내기 (v17 · 기존 버튼 그대로 → Google Drive resumable 업로드) ----------------
+   · 예전 v11~v13: GitHub Contents API(inbox/) 로 올림 → 25MB(GitHub) 한도.
+   · v17: Apps Script v1.9.3(delivery_upload_init)이 만든 Drive resumable 세션 주소로
+          브라우저가 8MB 조각을 직접 PUT → Apps Script 50MB 한도·6MB 제한을 우회(한 파일 최대 2GB).
+   · 올라간 파일은 비공개 드라이브 '제주픽AI_전달함' 폴더에 저장되고, 전달함 맨 위 카드에 📁 열기 링크가 붙는다. */
+const UPLOAD_MAX = 2 * 1024 * 1024 * 1024;      // v17 — 한 파일 최대 2GB (Drive resumable)
+const UPLOAD_CHUNK = 8 * 1024 * 1024;            // 8MB 조각(256KB 배수)으로 직접 PUT
+const UPLOAD_LEGACY_MAX = 25 * 1024 * 1024;      // (구 v13 GitHub 업로드 한도 — 기록용)
 const UPLOAD_DIR = "inbox";
+/** Apps Script 웹 앱(전달함 업로드)에 JSON POST — CORS preflight 를 피하려고 text/plain 으로 보낸다. */
+async function appsScriptPost(payload) {
+  let r;
+  try {
+    r = await fetch(CFG.appsUrl, {
+      method: "POST",
+      redirect: "follow",
+      cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { throw new AppError("net", "구글 드라이브 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요."); }
+  const text = await r.text();
+  let j = null;
+  try { j = JSON.parse(text); } catch (e2) {}
+  if (!j) throw new AppError("http", "구글 서버 응답을 읽지 못했어요 (HTTP " + r.status + ").");
+  return j;
+}
+/** Apps Script 응답(ok:false) → AppError (v1.9.3 재배포 전이면 안내문구를 앞세운다) */
+function deliveryError(j, fallback) {
+  const err = String((j && j.error) || "");
+  let msg = String((j && j.message) || fallback || "드라이브 업로드에 실패했어요.");
+  if (err === "unknown_action") msg = "Apps Script가 아직 v1.9.3으로 재배포되지 않았어요. 📜 Apps Script v1.9.3 전체본 카드를 붙여넣고 [배포 → 배포 관리 → 새 버전] 해 주세요.";
+  return new AppError(err || "drive", msg);
+}
+/** 드라이브 resumable 세션에 조각 하나 PUT */
+function drivePutChunk(url, blob, start, end, total, onLoaded) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url, true);
+    xhr.setRequestHeader("Content-Range", "bytes " + start + "-" + end + "/" + total);
+    xhr.upload.onprogress = (ev) => { if (ev.lengthComputable && onLoaded) onLoaded(ev.loaded); };
+    xhr.onload = () => resolve({ status: xhr.status, text: xhr.responseText || "", range: xhr.getResponseHeader("Range") || "" });
+    xhr.onerror = () => reject(new AppError("net", "구글 드라이브로 올리는 중 연결이 끊겼어요. 다시 시도해 주세요."));
+    xhr.onabort = () => reject(new AppError("abort", "업로드가 취소됐어요."));
+    xhr.send(blob);
+  });
+}
+/** 중간에 끊겼을 때 세션이 실제로 받은 위치 조회 (PUT Content-Range: bytes *\/total) */
+function driveSessionStatus(url, total) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", url, true);
+    xhr.setRequestHeader("Content-Range", "bytes */" + total);
+    xhr.onload = () => {
+      if (xhr.status === 308) {
+        const m = /bytes=(\d+)-(\d+)/.exec(xhr.getResponseHeader("Range") || "");
+        resolve({ received: m ? Number(m[2]) + 1 : 0, done: false });
+      } else if (xhr.status === 200 || xhr.status === 201) {
+        let j = null;
+        try { j = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+        resolve({ received: total, done: true, file: j });
+      } else {
+        reject(new AppError("http", "드라이브 상태 확인 실패 (" + xhr.status + ")"));
+      }
+    };
+    xhr.onerror = () => reject(new AppError("net", "드라이브 상태 확인 연결이 끊겼어요."));
+    xhr.send();
+  });
+}
+/** 파일을 8MB 조각으로 드라이브 업로드 세션에 직접 올린다. 완료 시 Drive 파일 JSON({ id, name, ... }) 반환 */
+async function driveUploadFile(uploadUrl, file, onProgress) {
+  const total = file.size;
+  const chunk = UPLOAD_CHUNK;
+  let offset = 0;
+  let failures = 0;
+  while (offset < total) {
+    const end = Math.min(offset + chunk, total) - 1;
+    let res;
+    try {
+      res = await drivePutChunk(uploadUrl, file.slice(offset, end + 1), offset, end, total, (loaded) => {
+        if (onProgress) onProgress(Math.min(total, offset + loaded), total);
+      });
+      if (res.status >= 500) throw new AppError("http5", "드라이브 서버 오류 (" + res.status + ")");
+    } catch (e) {
+      failures++;
+      if (failures > 4) throw e;
+      let st = null;
+      try { st = await driveSessionStatus(uploadUrl, total); } catch (e2) { throw e; }
+      if (st.done && st.file && st.file.id) { if (onProgress) onProgress(total, total); return st.file; }
+      offset = Math.min(total, Math.max(offset, Number(st.received) || 0));
+      continue;
+    }
+    if (res.status === 200 || res.status === 201) {
+      let j = null;
+      try { j = JSON.parse(res.text || "{}"); } catch (e3) {}
+      if (!j || !j.id) throw new AppError("format", "드라이브 응답을 읽지 못했어요.");
+      if (onProgress) onProgress(total, total);
+      return j;
+    }
+    if (res.status === 308) {
+      let next = end + 1;
+      const m = /bytes=(\d+)-(\d+)/.exec(res.range || "");
+      if (m) next = Number(m[2]) + 1;
+      offset = Math.max(offset, Math.min(total, next));
+      failures = 0;
+      continue;
+    }
+    if (res.status === 401 || res.status === 403) throw new AppError("drive", "드라이브 업로드 권한이 없어요 (HTTP " + res.status + ").");
+    throw new AppError("http", "드라이브 업로드 실패 (HTTP " + res.status + ")" + (res.text ? " · " + String(res.text).slice(0, 120) : ""));
+  }
+  throw new AppError("format", "드라이브 업로드가 끝나지 않았어요.");
+}
 function fmtBytes(n) {
   n = Number(n) || 0;
   if (n < 1024) return n + " B";
@@ -2545,21 +2666,21 @@ function syncUploadUI() {
   if (files.length) {
     $("clipPickedName").textContent = files.length + "개 파일 선택";
     const sizeEl = $("clipPickedSize");
-    sizeEl.textContent = "총 " + fmtBytes(uploadTotalBytes(files)) + (overs.length ? " · 25MB 초과 " + overs.length + "개" : " · 25MB 이하");
+    sizeEl.textContent = "총 " + fmtBytes(uploadTotalBytes(files)) + (overs.length ? " · 2GB 초과 " + overs.length + "개" : " · 한 파일 2GB까지 OK");
     sizeEl.classList.toggle("over", overs.length > 0);
     list.innerHTML = files.map((f, i) => {
       const over = f.size > UPLOAD_MAX;
       const nm = f.name || "이름 없는 파일";
       return '<li class="clip-file-item' + (over ? " over" : "") + '" data-file-idx="' + i + '">' +
         '<span class="clip-file-nm">' + esc(nm) + "</span>" +
-        '<span class="clip-file-sz">' + esc(fmtBytes(f.size) + (over ? " · 25MB 초과" : "")) + "</span>" +
+        '<span class="clip-file-sz">' + esc(fmtBytes(f.size) + (over ? " · 2GB 초과" : "")) + "</span>" +
         '<button type="button" class="clip-file-x" data-remove="' + i + '" aria-label="' + esc(nm + " 빼기") + '">✕</button>' +
         "</li>";
     }).join("");
     picked.hidden = false;
     warn.hidden = !overs.length;
     warn.textContent = overs.length
-      ? "25MB를 넘는 파일은 올릴 수 없어요: " + overs.map(f => (f.name || "이름 없는 파일") + " (" + fmtBytes(f.size) + ")").join(", ") + ". 해당 파일을 빼 주세요."
+      ? "2GB를 넘는 파일은 올릴 수 없어요: " + overs.map(f => (f.name || "이름 없는 파일") + " (" + fmtBytes(f.size) + ")").join(", ") + ". 해당 파일을 빼 주세요."
       : "";
   } else {
     picked.hidden = true;
@@ -2609,7 +2730,7 @@ async function uploadClipFile() {
   if (!files.length) { toast("먼저 올릴 파일을 고르거나 끌어다 놓아 주세요."); return; }
   const overs = files.filter(f => f.size > UPLOAD_MAX);
   if (overs.length) {
-    setUploadStatus("25MB를 넘는 파일은 올릴 수 없어요: " + overs.map(f => f.name || "이름 없는 파일").join(", ") + ". 해당 파일을 빼 주세요.", true);
+    setUploadStatus("2GB를 넘는 파일은 올릴 수 없어요: " + overs.map(f => f.name || "이름 없는 파일").join(", ") + ". 해당 파일을 빼 주세요.", true);
     syncUploadUI(); return;
   }
   const empties = files.filter(f => f.size === 0);
@@ -2619,38 +2740,68 @@ async function uploadClipFile() {
   }
   const memo = ($("clipMemo").value || "").trim();
   const total = files.length;
+  const multi = total > 1;
+  const stamp = kstStamp();
   state.uploading = true;
   state.uploadProgress = "1/" + total;
-  setUploadStatus("① 1/" + total + " 파일 올리는 중… · " + files[0].name);
+  setUploadStatus("① 1/" + total + " · " + (files[0].name || "파일") + " — 구글 드라이브 업로드 준비 중…");
   syncUploadUI();
   const done = [];
   let failErr = null, failName = "";
-  let stamp = kstStamp();
-  const multi = total > 1;
+  const sendBtn = $("clipSendBtn");
   for (let i = 0; i < total; i++) {
     const file = files[i];
+    const fname = file.name || ("파일 " + (i + 1));
+    const head = "① " + (i + 1) + "/" + total + " · " + fname;
     state.uploadProgress = (i + 1) + "/" + total;
-    setUploadStatus("① " + (i + 1) + "/" + total + " 파일 올리는 중… · " + file.name);
+    setUploadStatus(head + " — 구글 드라이브 업로드 준비 중…");
     syncUploadUI();
     try {
-      const b64 = await fileToBase64(file);
-      if (!b64) throw new AppError("read", "파일을 읽지 못했어요. 다시 골라 주세요.");
-      const safeName = sanitizeUploadName(file.name);
-      let path = "", ok = false;
-      for (let attempt = 0; attempt < 3 && !ok; attempt++) {
-        path = multi ? uploadPathInFolder(stamp, i + 1, safeName) : uploadPathSingle(stamp, safeName);
-        try {
-          await ghPutFile(path, b64, "board: 전달함 파일 업로드 (" + (i + 1) + "/" + total + ") · " + safeName);
-          ok = true;
-        } catch (e) {
-          // 같은 시각에 같은 경로가 이미 있으면 새 시각으로 다시 시도. 여러 파일이면 첫 파일일 때만(폴더가 안 섞이게)
-          if (e.code === "exists" && attempt < 2 && (!multi || i === 0)) { await sleep(1100); stamp = kstStamp(); continue; }
-          throw e;
-        }
+      const init = await appsScriptPost({
+        action: "delivery_upload_init",
+        token: state.token,
+        file_name: fname,
+        size: file.size,
+        mime_type: file.type || "application/octet-stream",
+        batch: stamp,
+        index: i + 1,
+        total: total
+      });
+      if (!init || init.ok !== true) throw deliveryError(init, "드라이브 업로드 준비에 실패했어요.");
+      if (!init.upload_url) throw new AppError("format", "드라이브 업로드 주소를 받지 못했어요.");
+      const onDriveProgress = (loaded, all) => {
+        const pct = all > 0 ? Math.min(100, Math.round(loaded / all * 100)) : 0;
+        state.uploadProgress = (i + 1) + "/" + total + " · " + pct + "%";
+        setUploadStatus(head + " — 구글 드라이브로 올리는 중 " + pct + "% (" + fmtBytes(loaded) + " / " + fmtBytes(all) + ")");
+        if (sendBtn) sendBtn.innerHTML = '<span aria-hidden="true">⏳</span> ' + esc((i + 1) + "/" + total + " · " + pct + "% 올리는 중…");
+      };
+      let driveFile;
+      try {
+        // 1차: Apps Script(v1.9.3)가 만든 resumable 세션(Origin=https://jejupick.ai.kr)으로 직접 PUT
+        driveFile = await driveUploadFile(init.upload_url, file, onDriveProgress);
+      } catch (e1) {
+        // 1차가 브라우저 CORS·네트워크로 막히면 2차: Apps Script 확인을 거쳐 받은 1시간 토큰으로
+        // 브라우저가 Drive resumable 세션을 직접 만든다(브라우저 Origin 이 그대로 등록됨).
+        if (!e1 || (e1.code !== "net" && e1.code !== "cors") || !init.folder_id) throw e1;
+        setUploadStatus(head + " — 구글 드라이브 직접 연결로 다시 시도 중…");
+        const tk = await appsScriptPost({ action: "delivery_upload_token", token: state.token });
+        if (!tk || tk.ok !== true || !tk.access_token) throw e1;
+        const directUrl = await driveClientInit(file, init, tk.access_token);
+        driveFile = await driveUploadFile(directUrl, file, onDriveProgress);
       }
-      done.push({ file, path });
+      // 마무리 확인(파일이 전달함 폴더 안에 있는지 · 비공개 고정). 실패해도 업로드 자체는 성공이므로 카드는 만든다.
+      if (driveFile && driveFile.id) {
+        try {
+          const fin = await appsScriptPost({ action: "delivery_upload_done", token: state.token, file_id: driveFile.id });
+          if (fin && fin.ok === true) {
+            if (fin.drive_url) driveFile.drive_url = fin.drive_url;
+            if (fin.file_name) driveFile.name = fin.file_name;
+          }
+        } catch (eFin) {}
+      }
+      done.push({ file, driveFile, init });
     } catch (e) {
-      failErr = e; failName = file.name || ("파일 " + (i + 1)); break;
+      failErr = e; failName = fname; break;
     }
   }
   let clipRes = null;
@@ -2660,56 +2811,75 @@ async function uploadClipFile() {
     const day = kstToday().replace(/-/g, "");
     let item, label;
     if (done.length === 1) {
-      // 1개(또는 여러 개 중 1개만 성공): 기존과 같은 단일 파일 카드 — file_path·file_name → 📥 파일 바로 받기
+      // 1개(또는 여러 개 중 1개만 성공): 드라이브 파일 1개 카드 — 📁 드라이브에서 열기
       const d = done[0];
+      const fid = d.driveFile.id;
+      const fileName = d.file.name || d.driveFile.name || "파일";
+      const driveUrl = /^https:\/\/drive\.google\.com\/.+/.test(String(d.driveFile.drive_url || ""))
+        ? String(d.driveFile.drive_url)
+        : ("https://drive.google.com/file/d/" + fid + "/view");
       const lines = [];
       if (memo) lines.push(memo, "");
-      lines.push("📤 대표님이 보드에서 올린 파일 (수수·똘이 공용)");
-      lines.push("파일: " + d.file.name);
-      lines.push("경로: " + d.path);
+      lines.push("📤 대표님이 보드에서 올린 파일 (수수·똘이 공용 · Google Drive)");
+      lines.push("파일: " + fileName);
+      lines.push("드라이브: " + driveUrl);
+      if (d.init && d.init.drive_path) lines.push("경로: " + d.init.drive_path);
       item = {
         id: "n_" + day + "_upload_" + Math.random().toString(36).slice(2, 7),
-        title: "📤 " + (memo || d.file.name || "파일"),
+        title: "📤 " + (memo || fileName),
         body: lines.join("\n"),
-        file_path: d.path,
-        file_name: d.file.name,
         from: "대표",
+        drive_file_id: fid,
+        drive_url: driveUrl,
+        file_name: fileName,
+        mime_type: d.file.type || "",
         size: d.file.size,
+        drive_path: (d.init && d.init.drive_path) || "",
         created_at: stampNow,
         updated_at: stampNow
       };
-      label = "전달함 파일 · " + sanitizeUploadName(d.file.name);
+      label = "전달함 파일(드라이브) · " + sanitizeUploadName(fileName);
     } else {
-      // 2개 이상: 파일 개수와 상관없이 카드 딱 1개 — files 배열 + folder_path → 📥 N개 ZIP으로 한 번에 받기
+      // 2개 이상: 드라이브 폴더(제주픽AI_전달함/{시각}/)에 모아 저장 + 카드 딱 1개 (파일별 열기 링크 목록)
       const n = done.length;
-      const folder = UPLOAD_DIR + "/" + stamp + "/";
-      const fileItems = done.map(d => ({ file_path: d.path, file_name: d.file.name, size: d.file.size }));
+      const fileItems = done.map(d => ({
+        drive_file_id: d.driveFile.id,
+        drive_url: /^https:\/\/drive\.google\.com\/.+/.test(String(d.driveFile.drive_url || ""))
+          ? String(d.driveFile.drive_url)
+          : ("https://drive.google.com/file/d/" + d.driveFile.id + "/view"),
+        file_name: d.file.name || d.driveFile.name || "파일",
+        size: d.file.size
+      }));
+      const folderId = (done[0].init && done[0].init.folder_id) || "";
+      const folderName = (done[0].init && done[0].init.folder_name) || "";
+      const folderUrl = folderId ? ("https://drive.google.com/drive/folders/" + folderId) : "";
       const totalSize = fileItems.reduce((s, f) => s + (Number(f.size) || 0), 0);
       const first = fileItems[0].file_name || "파일";
       const lines = [];
       if (memo) lines.push(memo, "");
-      lines.push("📤 대표님이 보드에서 올린 파일 " + n + "개 (수수·똘이 공용)");
-      lines.push("폴더: " + folder);
+      lines.push("📤 대표님이 보드에서 올린 파일 " + n + "개 (수수·똘이 공용 · Google Drive)");
+      if (folderName) lines.push("드라이브 폴더: " + folderName + (folderUrl ? " — " + folderUrl : ""));
       lines.push("파일 목록 (" + n + "개 · 총 " + fmtBytes(totalSize) + "):");
-      fileItems.forEach((f, k) => { lines.push((k + 1) + ". " + f.file_name + " (" + fmtBytes(f.size) + ") — " + f.file_path); });
+      fileItems.forEach((f, k) => { lines.push((k + 1) + ". " + f.file_name + " (" + fmtBytes(f.size) + ") — " + f.drive_url); });
       item = {
         id: "n_" + day + "_upload_" + Math.random().toString(36).slice(2, 7),
         title: "📤 " + (memo || (first + " 외 " + (n - 1) + "개")),
         body: lines.join("\n"),
         files: fileItems,
-        folder_path: folder,
+        folder_id: folderId,
+        folder_url: folderUrl,
+        folder_name: folderName,
         from: "대표",
         size: totalSize,
         created_at: stampNow,
         updated_at: stampNow
       };
-      label = "전달함 파일 " + n + "개 묶음 · " + sanitizeUploadName(first) + " 외";
+      label = "전달함 파일 " + n + "개 묶음(드라이브) · " + sanitizeUploadName(first) + " 외";
     }
     clipRes = await mutateClip("addTop", { item }, label);
   }
   // 업로드에 성공한 파일은 선택 목록에서 뺀다(실패·대기 파일은 남겨 재시도)
   if (done.length) state.uploadFiles = (state.uploadFiles || []).filter(f => !done.some(d => d.file === f));
-  const uploadedPaths = done.map(d => d.path);
   const clipOk = !!(clipRes && clipRes.ok);
   const clipErrMsg = (clipRes && !clipRes.ok) ? (clipRes.error || "저장에 실패했어요.") : "";
   state.uploading = false;
@@ -2717,29 +2887,80 @@ async function uploadClipFile() {
   if (!failErr && clipOk) {
     $("clipMemo").value = "";
     if (done.length === 1) {
-      setUploadStatus("✓ 보냈어요 · " + done[0].file.name + " → " + uploadedPaths[0]);
-      toast("보냈어요 · " + done[0].file.name, 3200);
+      const dp = (done[0].init && done[0].init.drive_path) || done[0].driveFile.name || done[0].file.name;
+      setUploadStatus("✓ 보냈어요 · " + done[0].file.name + " → 구글 드라이브 " + dp);
+      toast("보냈어요 · " + done[0].file.name + " (드라이브)", 3200);
     } else {
-      const folderOut = uploadedPaths[0].replace(/[^/]*$/, "");
-      setUploadStatus("✓ " + done.length + "개 파일 보냈어요 · " + folderOut + "에 저장 후 전달함 맨 위에 카드 1개를 추가했어요.");
+      const dp = (done[0].init && done[0].init.folder_name) || "제주픽AI_전달함";
+      setUploadStatus("✓ " + done.length + "개 파일 보냈어요 · 구글 드라이브 " + dp + " 에 저장 후 전달함 맨 위에 카드 1개를 추가했어요.");
       toast("보냈어요 · " + done.length + "개 파일 (카드 1개)", 3200);
     }
     syncUploadUI();
   } else if (failErr) {
     const head = done.length
-      ? (clipOk ? done.length + "개는 올라갔고 카드 1개도 추가했어요. " : done.length + "개는 inbox/에 올라갔지만 카드 추가에는 실패했어요 (" + clipErrMsg + "). ")
+      ? (clipOk ? done.length + "개는 올라갔고 카드 1개도 추가했어요. " : done.length + "개는 드라이브에 올라갔지만 카드 추가에는 실패했어요 (" + clipErrMsg + "). ")
       : "";
     const msg = head + "'" + failName + "' 파일에서 멈췄어요: " + ((failErr && failErr.message) || "파일을 보내지 못했어요.");
     setUploadStatus(msg, true);
     toast((failErr && failErr.message) || "파일을 보내지 못했어요.", 4200);
     syncUploadUI();
   } else {
-    const msg = "파일 " + done.length + "개는 inbox/에 올라갔지만 전달함 카드 추가에 실패했어요 (" + clipErrMsg + "). 잠시 뒤 전달함을 새로고침해 주세요.";
+    const msg = "파일 " + done.length + "개는 드라이브에 올라갔지만 전달함 카드 추가에 실패했어요 (" + clipErrMsg + "). 잠시 뒤 전달함을 새로고침해 주세요.";
     setUploadStatus(msg, true);
     toast("전달함 카드 추가에 실패했어요", 3800);
     syncUploadUI();
   }
 }
+
+/* 대체 경로(v17) — 브라우저가 직접 Drive resumable 세션을 만든다(Apps Script 가 GitHub 토큰 확인 뒤 준 1시간 토큰).
+   브라우저가 보내는 Origin 이 세션에 등록되므로 CORS 가 막히지 않는다. 응답 헤더 Location 이 세션 주소. */
+function driveClientInit(file, init, accessToken) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name,mimeType,size,webViewLink", true);
+    xhr.setRequestHeader("Authorization", "Bearer " + accessToken);
+    xhr.setRequestHeader("Content-Type", "application/json; charset=UTF-8");
+    xhr.setRequestHeader("X-Upload-Content-Type", file.type || "application/octet-stream");
+    xhr.setRequestHeader("X-Upload-Content-Length", String(file.size));
+    xhr.onload = () => {
+      if (xhr.status !== 200) { reject(new AppError("drive", "드라이브 업로드 세션을 만들지 못했어요 (HTTP " + xhr.status + ")")); return; }
+      const loc = xhr.getResponseHeader("Location") || xhr.getResponseHeader("location") || "";
+      if (!loc) { reject(new AppError("drive", "드라이브 업로드 주소를 받지 못했어요.")); return; }
+      resolve(loc);
+    };
+    xhr.onerror = () => reject(new AppError("net", "구글 드라이브에 연결하지 못했어요."));
+    xhr.onabort = () => reject(new AppError("abort", "업로드가 취소됐어요."));
+    xhr.send(JSON.stringify({ name: init.file_name, mimeType: file.type || "application/octet-stream", parents: [init.folder_id] }));
+  });
+}
+
+/* ---------------- v17: 전달함 카드의 구글 드라이브 파일 정보 ---------------- */
+/** drive_file_id 형식(드라이브 파일 ID: 영숫자·-·_ 15자 이상) */
+function clipDriveIdOk(x) { return /^[A-Za-z0-9_-]{15,}$/.test(String(x || "")); }
+/** 카드의 drive_url 이 있으면 쓰고(드라이브 주소만 허용) 없으면 ID로 만든다 */
+function clipDriveUrl(id, given) {
+  const s = String(given || "").trim();
+  if (/^https:\/\/drive\.google\.com\/[^\s"'<>]+$/.test(s)) return s;
+  return "https://drive.google.com/file/d/" + encodeURIComponent(String(id)) + "/view";
+}
+/** 카드에서 드라이브 파일만 추린다 → [{ drive_file_id, drive_url, file_name, size }] (단일 카드 · 묶음 카드 모두) */
+function clipDriveFilesOf(n) {
+  if (!n) return [];
+  const out = [];
+  if (clipDriveIdOk(n.drive_file_id)) {
+    out.push({ drive_file_id: String(n.drive_file_id), drive_url: clipDriveUrl(n.drive_file_id, n.drive_url), file_name: String(n.file_name || "파일"), size: Number(n.size) || 0 });
+  }
+  if (Array.isArray(n.files)) {
+    n.files.forEach(f => {
+      if (f && clipDriveIdOk(f.drive_file_id)) {
+        out.push({ drive_file_id: String(f.drive_file_id), drive_url: clipDriveUrl(f.drive_file_id, f.drive_url), file_name: String(f.file_name || "파일"), size: Number(f.size) || 0 });
+      }
+    });
+  }
+  const seen = new Set();
+  return out.filter(f => { if (seen.has(f.drive_file_id)) return false; seen.add(f.drive_file_id); return true; });
+}
+function clipDriveIds(n) { return clipDriveFilesOf(n).map(f => f.drive_file_id); }
 
 function renderClipboard() {
   const box = $("clipList");
@@ -2762,6 +2983,84 @@ function renderClipboard() {
     const safeTitle = esc(title || "제목 없음");
     const fromBadge = n.from === "대표" ? '<span class="clip-from">📤 대표 보냄</span>' : "";
     const mfiles = clipFilesOf(n);
+    // v17 — 구글 드라이브에 올라간 파일 카드 (📁 드라이브에서 열기 · 여러 개는 파일별 링크 목록)
+    const dFiles = clipDriveFilesOf(n);
+    if (dFiles.length >= 2) {
+      const body = String(n.body || "");
+      const totalBytes = dFiles.reduce((s, f) => s + (Number(f.size) || 0), 0);
+      const summary = dFiles[0].file_name + " 외 " + (dFiles.length - 1) + "개 · 총 " + fmtBytes(totalBytes);
+      const folderUrl = /^https:\/\/drive\.google\.com\//.test(String(n.folder_url || "")) ? String(n.folder_url) : "";
+      return '<article class="clip-card has-file has-zip' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
+        '<div class="clip-head">' +
+          '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+          fromBadge +
+          '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
+        "</div>" +
+        '<div class="clip-file zip">' +
+          '<div class="clip-file-info">' +
+            '<span class="clip-file-ico" aria-hidden="true">🗂️</span>' +
+            '<div class="clip-file-meta">' +
+              '<div class="clip-file-name">' + esc(dFiles.length + "개 파일 묶음") + "</div>" +
+              '<div class="clip-file-path">' + esc(String(n.folder_name || "Google Drive · 제주픽AI_전달함")) + "</div>" +
+              '<div class="clip-file-sub">' + esc(summary) + "</div>" +
+            "</div>" +
+          "</div>" +
+          (folderUrl ? '<a class="clip-get clip-open clip-zip" href="' + esc(folderUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="구글 드라이브 폴더 열기">' +
+            '<span aria-hidden="true">📁</span> 드라이브 폴더 열기</a>' : "") +
+        "</div>" +
+        '<div class="clip-drive-list">' + dFiles.map(f =>
+          '<a class="clip-drive-item" href="' + esc(f.drive_url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="cdi-ico" aria-hidden="true">📄</span><span class="cdi-nm">' + esc(f.file_name) + "</span>" +
+            (f.size ? "<em>" + esc(fmtBytes(f.size)) + "</em>" : "") + "</a>").join("") + "</div>" +
+        (body ?
+          '<div class="clip-body"><pre class="clip-text">' + esc(body) + "</pre></div>" +
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "파일") + " 삭제") + '">삭제</button>' +
+            '<button type="button" class="clip-copy" data-copy="' + esc(id) + '" aria-label="' + esc((title || "파일") + " 클립보드에 복사") + '">' +
+              '<span aria-hidden="true">📋</span> 복사</button>' +
+          "</div>"
+          :
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "파일") + " 삭제") + '">삭제</button>' +
+          "</div>") +
+      "</article>";
+    }
+    if (dFiles.length === 1) {
+      const df = dFiles[0];
+      const body = String(n.body || "");
+      return '<article class="clip-card has-file' + (open ? " open" : "") + '" data-clip="' + esc(id) + '">' +
+        '<div class="clip-head">' +
+          '<h3 class="clip-title' + (title ? "" : " none") + '">' + safeTitle + "</h3>" +
+          fromBadge +
+          '<span class="clip-when">' + esc(clipWhen(n.created_at)) + "</span>" +
+        "</div>" +
+        '<div class="clip-file drive">' +
+          '<div class="clip-file-info">' +
+            '<span class="clip-file-ico" aria-hidden="true">📄</span>' +
+            '<div class="clip-file-meta">' +
+              '<div class="clip-file-name">' + esc(df.file_name) + "</div>" +
+              '<div class="clip-file-path">' + esc(String(n.drive_path || "Google Drive · 제주픽AI_전달함")) + "</div>" +
+              '<div class="clip-file-sub">' + esc((df.size ? fmtBytes(df.size) + " · " : "") + "Google Drive") + "</div>" +
+            "</div>" +
+          "</div>" +
+          '<a class="clip-get clip-open" href="' + esc(df.drive_url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(df.file_name + " 구글 드라이브에서 열기") + '">' +
+            '<span aria-hidden="true">📁</span> 드라이브에서 열기</a>' +
+        "</div>" +
+        (body ?
+          '<div class="clip-body"><pre class="clip-text">' + esc(body) + "</pre></div>" +
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-more" aria-expanded="' + (open ? "true" : "false") + '">' + (open ? "접기" : "펼쳐보기") + "</button>" +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "파일") + " 삭제") + '">삭제</button>' +
+            '<button type="button" class="clip-copy" data-copy="' + esc(id) + '" aria-label="' + esc((title || "파일") + " 클립보드에 복사") + '">' +
+              '<span aria-hidden="true">📋</span> 복사</button>' +
+          "</div>"
+          :
+          '<div class="clip-actions">' +
+            '<button type="button" class="clip-del" data-del="' + esc(id) + '" aria-label="' + esc((title || "파일") + " 삭제") + '">삭제</button>' +
+          "</div>") +
+      "</article>";
+    }
     if (mfiles.length >= 2) {
       const body = String(n.body || "");
       const folder = String(n.folder_path || String(mfiles[0].file_path || "").replace(/[^/]*$/, ""));
@@ -3024,20 +3323,37 @@ async function deleteClipWithFiles(id) {
       return; // 파일이 못 지워졌으면 카드도 그대로 둔다 → 다시 누르면 함께 정리(이미 지운 파일은 404로 통과)
     }
   }
+  // v17 — 구글 드라이브 파일도 휴지통으로(전달함 폴더 안의 파일만). 실패해도 카드는 지운다.
+  const driveIds = clipDriveIds(n);
+  let driveTrashed = 0, driveFailed = 0;
+  for (let j = 0; j < driveIds.length; j++) {
+    try {
+      const dr = await appsScriptPost({ action: "delivery_file_trash", token: state.token, file_id: driveIds[j] });
+      if (dr && dr.ok === true) driveTrashed++; else driveFailed++;
+    } catch (e2) { driveFailed++; }
+  }
   const r = await mutateClip("delete", { id: n.id }, "전달함 삭제 · " + label.slice(0, 34));
-  reportSave(r, paths.length ? "삭제했어요 · inbox 파일 " + paths.length + "개도 함께 정리했어요" : "삭제했어요", "삭제하지 못했어요(목록을 되돌렸습니다)");
+  let doneMsg = "삭제했어요";
+  if (paths.length) doneMsg += " · inbox 파일 " + paths.length + "개도 함께 정리했어요";
+  if (driveTrashed) doneMsg += " · 드라이브 파일 " + driveTrashed + "개 휴지통으로";
+  reportSave(r, doneMsg, "삭제하지 못했어요(목록을 되돌렸습니다)");
+  if (driveFailed) toast("카드는 지웠어요. 구글 드라이브 파일 " + driveFailed + "개는 드라이브 폴더에서 직접 정리해 주세요.", 4200);
 }
 function askDeleteClip(id) {
   const n = (state.clips || []).find(x => String(x.id) === String(id));
   if (!n) return;
   const label = (n.title || String(n.body || "").slice(0, 24) || "메모").trim();
   const inboxPaths = clipInboxPaths(n);
+  const driveIds = clipDriveIds(n);
   const extra = inboxPaths.length
     ? "\n\n연결된 inbox/ 파일 " + inboxPaths.length + "개도 저장소에서 함께 삭제됩니다.\n" + inboxPaths.slice(0, 4).join("\n") + (inboxPaths.length > 4 ? "\n… 외 " + (inboxPaths.length - 4) + "개" : "")
     : "";
+  const extraDrive = driveIds.length
+    ? "\n\n연결된 구글 드라이브 파일 " + driveIds.length + "개도 휴지통으로 함께 옮깁니다(드라이브 휴지통에서 30일 안에 되돌릴 수 있어요)."
+    : "";
   openConfirm({
-    title: inboxPaths.length ? "이 카드와 inbox 파일을 삭제할까요?" : "이 메모를 삭제할까요?",
-    msg: label + "\n삭제하면 되돌릴 수 없습니다." + extra,
+    title: (inboxPaths.length || driveIds.length) ? "이 카드와 파일을 삭제할까요?" : "이 메모를 삭제할까요?",
+    msg: label + "\n삭제하면 되돌릴 수 없습니다." + extra + extraDrive,
     okText: "삭제",
     danger: true,
     onOk: () => deleteClipWithFiles(n.id)
