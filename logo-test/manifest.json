@@ -4,10 +4,10 @@
   "start_url": "/logo-test/",
   "scope": "/logo-test/",
   "display": "standalone",
-  "background_color": "#8199D0",
-  "theme_color": "#8199D0",
+  "background_color": "#0B111E",
+  "theme_color": "#0B111E",
   "icons": [
-    { "src": "/logo-test/icon-180.png?v=2", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "/logo-test/icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/logo-test/icon-180.png?v=3", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/logo-test/icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
