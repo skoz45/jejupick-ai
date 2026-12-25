@@ -595,9 +595,63 @@ input,select,textarea{font:inherit;color:inherit}
 .vault-guide code{background:var(--cream2);padding:1px 5px;border-radius:5px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 .vault-guide-note{font-size:11.5px;color:var(--faint);line-height:1.55}
 
-/* 탭은 13개: 폰에서는 5칸 그리드(3줄)로 줄바꿈·스크롤 없이 모두 보이게 한다 */
+/* ---------- v19 · 📞 연락 (원터치 문자·카톡 복사·연락처 .vcf) ---------- */
+.ct-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:5px;box-shadow:var(--shadow-s);margin-bottom:10px}
+.ct-seg-btn{min-height:46px;border-radius:12px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ct-seg-btn[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:var(--shadow-s)}
+.ct-search{width:100%;min-height:48px;padding:11px 13px;font-size:16px;background:var(--white);border:1px solid var(--line);border-radius:12px;outline:none;box-shadow:var(--shadow-s);transition:.15s}
+.ct-search:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,47,.13)}
+.ct-notice{margin-top:9px;font-size:12px;font-weight:700;line-height:1.55;color:var(--emerald);background:var(--emerald-soft);border:1px solid #CFE3DB;border-radius:10px;padding:9px 11px;word-break:keep-all}
+.ct-notice.warn{color:#8A5A12;background:#FDF3E3;border-color:#F2DFC2}
+.ct-count{font-size:11.5px;font-weight:700;color:var(--faint);margin:9px 2px 6px}
+.ct-list{display:flex;flex-direction:column;gap:6px;max-height:262px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px;margin:0 -2px}
+.ct-row{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:13px;padding:9px 11px;box-shadow:var(--shadow-s);min-height:54px;transition:.12s}
+.ct-row:active{background:var(--cream)}
+.ct-row[aria-pressed="true"]{border-color:var(--orange);background:#FFF6EF;box-shadow:0 0 0 2px rgba(255,122,47,.16)}
+.ct-row-main{flex:1;min-width:0}
+.ct-row-name{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.025em;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.ct-row-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+.ct-row-phone{flex:none;font-size:12.5px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.ct-row-phone.none{color:var(--faint);font-weight:600;font-size:11.5px}
+.ct-empty{font-size:13px;color:var(--faint);line-height:1.6;text-align:center;padding:18px 12px;background:var(--white);border:1px dashed var(--line);border-radius:var(--r-m)}
+.ct-compose{margin-top:13px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 14px 13px;box-shadow:var(--shadow-m)}
+.ct-recip-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ct-recip-k{font-size:12px;font-weight:800;color:var(--ink2);letter-spacing:-.01em}
+.ct-recip-meta{font-size:11px;font-weight:700;color:var(--orange-deep);background:var(--orange-soft);border-radius:999px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66%}
+.ct-recip-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.ct-inline{display:block}
+.ct-inline > span{display:block;font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.02em;margin-bottom:4px}
+.ct-input,.ct-select,.ct-body{width:100%;padding:12px 13px;font-size:16px;background:var(--cream);border:1px solid var(--line);border-radius:12px;outline:none;transition:.15s}
+.ct-input,.ct-select{min-height:48px}
+.ct-input:focus,.ct-select:focus,.ct-body:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(255,122,47,.13)}
+.ct-select{appearance:none;-webkit-appearance:none;font-weight:700;font-size:15px;padding-right:34px;
+  background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238B98A8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;text-overflow:ellipsis}
+.ct-field{margin-top:12px}
+.ct-msgdesc{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.ct-body{min-height:200px;resize:vertical;line-height:1.62;font-size:14px}
+.ct-btns{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+.ct-btn{min-height:52px;padding:0 12px;border-radius:13px;font-size:14px;font-weight:800;letter-spacing:-.02em;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-align:center;text-decoration:none;line-height:1.3;transition:.15s;word-break:keep-all}
+.ct-btn:active{transform:translateY(1px)}
+.ct-btn.sms{background:var(--ink);color:#fff;box-shadow:var(--shadow-s)}
+.ct-btn.sms.is-disabled{opacity:.45}
+.ct-btn.copy{background:var(--emerald);color:#fff;box-shadow:var(--shadow-s)}
+.ct-btn.copy.copied{background:var(--ink)}
+.ct-btn.vcf{background:var(--cream2);color:var(--ink2);border:1px solid var(--line)}
+.ct-btn.vcf:active{background:#EADFD0}
+.ct-btn:disabled{opacity:.45;pointer-events:none}
+.ct-sms-note{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.55}
+@media (min-width:560px){
+  .ct-recip-grid{grid-template-columns:1fr 1fr}
+  .ct-btns{grid-template-columns:1fr 1fr 1fr}
+}
+@media (min-width:760px){
+  .ct-list{max-height:300px}
+}
+
+/* 탭은 16개: 폰에서는 4칸 그리드(4줄)로 줄바꿈·스크롤 없이 모두 보이게 한다 */
 @media (max-width:759px){
-  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 9px 9px;overflow:visible}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 9px 9px;overflow:visible}
   .tab{padding:0 1px;font-size:10.5px;min-width:0;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;letter-spacing:-.04em}
   .tab .n{font-size:9px;margin-left:1px}
 }
@@ -749,7 +803,7 @@ input,select,textarea{font:inherit;color:inherit}
 <section class="lock" id="lock" hidden>
   <div class="lock-card">
     <div class="brandmark"><img src="icon-180.png?v=20261225" alt="제주픽 AI"></div>
-    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v18</span></p>
+    <p class="eyebrow">JejuPick AI · Private Board <span class="ver">v19</span></p>
     <h1>통합 작업 보드</h1>
     <p class="lede">매장 정비부터 영업·개발까지, 오늘 할 일을 한 곳에. 은규 님과 수수, 또리가 같은 목록을 봅니다.</p>
 
@@ -789,7 +843,7 @@ input,select,textarea{font:inherit;color:inherit}
         <img src="icon-180.png?v=20261225" alt="">
         <div style="min-width:0">
           <h1>제주픽 AI 작업 보드</h1>
-          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v18</span></p>
+          <p><span class="dot" id="syncDot"></span><span id="syncLine">불러오는 중…</span><span class="ver" id="verChip">v19</span></p>
         </div>
       </div>
       <div class="top-actions">
@@ -811,6 +865,7 @@ input,select,textarea{font:inherit;color:inherit}
       <button class="tab" role="tab" data-tab="store" aria-selected="false">매장 관리</button>
       <button class="tab" role="tab" data-tab="partner" aria-selected="false">짝꿍</button>
       <button class="tab" role="tab" data-tab="scripts" aria-selected="false">💬 응대</button>
+      <button class="tab" role="tab" data-tab="contact" aria-selected="false">📞 연락</button>
       <button class="tab" role="tab" data-tab="clip" aria-selected="false">📋 전달함<span class="n" id="tabClipN"></span></button>
       <button class="tab" role="tab" data-tab="contract" aria-selected="false">📑 계약서</button>
       <button class="tab" role="tab" data-tab="clients" aria-selected="false">업체<span class="n" id="tabClientsN"></span></button>
@@ -865,6 +920,63 @@ input,select,textarea{font:inherit;color:inherit}
       </div>
       <p class="msg-intro" id="msgIntro"><b>📋 복사하기</b>를 누르면 멘트 전체가 클립보드에 담깁니다. 보내기 전에 시작일·금액만 매장에 맞는지 확인해 주세요.</p>
       <div class="msg-list" id="msgList"></div>
+    </section>
+
+    <!-- 📞 연락 탭 (v19 · 원터치 문자·카톡 복사·연락처 .vcf) -->
+    <section id="contactPanel" hidden aria-label="원터치 연락">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">📞 연락</h2>
+          <p class="sec-sub">명단에서 사장님·짝꿍을 고르고, 저장된 멘트를 골라 문자·카톡·연락처 저장까지 한 번에.</p>
+        </div>
+      </div>
+
+      <div class="ct-seg" role="group" aria-label="연락 대상">
+        <button type="button" class="ct-seg-btn" data-ct-seg="owner" aria-pressed="true">🏪 사장님</button>
+        <button type="button" class="ct-seg-btn" data-ct-seg="partner" aria-pressed="false">🤝 짝꿍</button>
+      </div>
+
+      <input class="ct-search" id="ctSearch" type="search" inputmode="search" autocomplete="off"
+             placeholder="이름·상호·전화 뒷자리로 찾기 (예: 수마포 · 5678 · p18)" aria-label="연락 대상 검색">
+
+      <p class="ct-notice" id="ctNotice" role="status" hidden></p>
+      <p class="ct-count" id="ctCount"></p>
+      <div class="ct-list" id="ctList" aria-label="연락 대상 명단"></div>
+
+      <div class="ct-compose">
+        <div class="ct-recip-head">
+          <span class="ct-recip-k">받는 사람</span>
+          <span class="ct-recip-meta" id="ctSelMeta">직접 입력</span>
+        </div>
+        <div class="ct-recip-grid">
+          <label class="ct-inline">
+            <span>이름 / 상호</span>
+            <input class="ct-input" id="ctNameInput" type="text" maxlength="60" autocomplete="off" placeholder="명단에서 고르거나 직접 입력">
+          </label>
+          <label class="ct-inline">
+            <span>전화번호</span>
+            <input class="ct-input" id="ctPhoneInput" type="tel" inputmode="tel" maxlength="24" autocomplete="off" placeholder="010-1234-5678">
+          </label>
+        </div>
+
+        <div class="ct-field">
+          <label class="field-label" for="ctMsgSel">메시지 종류 <span class="f-hint" id="ctMsgCount"></span></label>
+          <select class="ct-select" id="ctMsgSel" aria-label="메시지 종류"></select>
+          <p class="ct-msgdesc" id="ctMsgDesc"></p>
+        </div>
+
+        <div class="ct-field">
+          <label class="field-label" for="ctBody">보낼 문구 <span class="f-hint">저장된 원문 그대로 · 자유롭게 고칠 수 있어요</span></label>
+          <textarea class="ct-body" id="ctBody" spellcheck="false" placeholder="보낼 문구가 여기에 표시됩니다. 직접 입력해도 됩니다."></textarea>
+        </div>
+
+        <div class="ct-btns">
+          <a class="ct-btn sms" id="ctSmsBtn" href="#" role="button">💬 문자로 보내기</a>
+          <button type="button" class="ct-btn copy" id="ctCopyBtn">📋 카톡용 복사</button>
+          <button type="button" class="ct-btn vcf" id="ctVcfBtn">📇 연락처 저장(.vcf)</button>
+        </div>
+        <p class="ct-sms-note">문자 버튼은 번호와 문구를 채워 기본 문자 앱을 엽니다. 긴 한글 문구는 통신사 문자 앱에서 자동으로 LMS로 전환됩니다.</p>
+      </div>
     </section>
 
     <!-- 업체 탭 -->
@@ -1347,7 +1459,7 @@ const HOLIDAYS = {
   "2027-10-09": "한글날", "2027-10-11": "한글날 대체공휴일",
   "2027-12-25": "성탄절", "2027-12-27": "성탄절 대체공휴일"
 };
-const APP_VERSION = "v18";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
+const APP_VERSION = "v19";       // 상단·하단에 표시: 폰에 최신 화면이 떴는지 한눈에 확인
 const VER_FILE = "version.txt";  // 배포본의 최신 버전(한 줄). 화면 버전과 다르면 새로 받아온다.
 
 const state = {
@@ -1382,6 +1494,16 @@ const state = {
   dirLoadedAt: 0,
   dirErrContracts: "",
   dirErrPartners: "",
+  // v19 — 📞 연락 (사장님/짝꿍 명단 + 저장된 멘트 + 문자·카톡 복사·연락처 .vcf)
+  contactSeg: "owner",      // owner | partner
+  contactQuery: "",
+  contactKey: "",
+  contactSel: null,
+  contactName: "",
+  contactPhone: "",
+  contactMsg: "",
+  contactEdited: false,
+  contactText: "",
   dailyDate: null,
   dailyFilter: "all",
   openClips: new Set(),
@@ -2128,12 +2250,13 @@ function render() {
 
   // 탭별 화면 전환: 할 일 탭 vs 업체·달력·응대·전달함 탭
   const isQuick = state.tab === "sales" || state.tab === "store" || state.tab === "partner";
-  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract" && state.tab !== "checklist" && state.tab !== "daily" && !isQuick;
+  const showTasks = state.tab !== "clients" && state.tab !== "calendar" && state.tab !== "scripts" && state.tab !== "clip" && state.tab !== "contract" && state.tab !== "checklist" && state.tab !== "daily" && state.tab !== "contact" && !isQuick;
   $("statsPanel").hidden = !showTasks;
   $("filtersPanel").hidden = !showTasks;
   $("list").hidden = !showTasks;
   $("quickPanel").hidden = !isQuick;
   $("scriptsPanel").hidden = state.tab !== "scripts";
+  $("contactPanel").hidden = state.tab !== "contact";
   $("clipPanel").hidden = state.tab !== "clip";
   $("contractPanel").hidden = state.tab !== "contract";
   $("clientsPanel").hidden = state.tab !== "clients";
@@ -2152,6 +2275,7 @@ function render() {
   if (showTasks) renderTasks(); else $("countLine").innerHTML = "";
   if (isQuick) renderQuick();
   if (state.tab === "scripts") renderScripts();
+  if (state.tab === "contact") renderContact();
   if (state.tab === "clip") renderClipboard();
   if (state.tab === "clients") renderClients();
   if (state.tab === "calendar") renderCalendar();
@@ -4211,12 +4335,13 @@ function appsBaseUrl() {
   const u = String(cfg.apps_script_url || "").trim();
   return /^https:\/\/script\.google\.com\/macros\/s\//.test(u) ? u : "";
 }
-async function appsGet(action, readKey) {
+async function appsGet(action, readKey, extraQuery) {
   const base = appsBaseUrl();
   if (!base || !readKey) return { ok: false, error: "no_key" };
   const sep = base.indexOf("?") >= 0 ? "&" : "?";
+  const extra = extraQuery ? "&" + String(extraQuery).replace(/^&/, "") : "";
   let resp;
-  try { resp = await fetch(base + sep + "action=" + encodeURIComponent(action) + "&key=" + encodeURIComponent(readKey), { cache: "no-store" }); }
+  try { resp = await fetch(base + sep + "action=" + encodeURIComponent(action) + "&key=" + encodeURIComponent(readKey) + extra, { cache: "no-store" }); }
   catch (e) { return { ok: false, error: "network" }; }
   try { return await resp.json(); } catch (e) { return { ok: false, error: "bad_response" }; }
 }
@@ -4232,21 +4357,24 @@ async function loadDirectory(opts) {
     state.contractsDir = []; state.partnersDir = [];
     state.dirLoadedAt = Date.now();
     if (state.tab === "checklist") renderChecklists();
+    if (state.tab === "contact") renderContact();
     return;
   }
   _dirBusy = true;
   try {
-    const [cRes, pRes] = await Promise.all([appsGet("contracts_list", readKey), appsGet("partners_list", readKey)]);
+    // v19 — 짝꿍 전화번호까지(include_phone=1) 한 번에 불러온다. (v1.9.4 서버는 이 파라미터를 무시하고 4필드만 돌려줌 → phone "")
+    const [cRes, pRes] = await Promise.all([appsGet("contracts_list", readKey), appsGet("partners_list", readKey, "include_phone=1")]);
     if (cRes && cRes.ok && Array.isArray(cRes.items)) { state.contractsDir = cRes.items; state.dirErrContracts = ""; }
     else { state.contractsDir = []; state.dirErrContracts = String((cRes && cRes.error) || "error"); }
     if (pRes && pRes.ok && Array.isArray(pRes.items)) {
-      state.partnersDir = pRes.items.map(x => ({ code: String((x && x.code) || ""), name: String((x && x.name) || ""), status: String((x && x.status) || ""), approved_at: String((x && x.approved_at) || "") }));
+      state.partnersDir = pRes.items.map(x => ({ code: String((x && x.code) || ""), name: String((x && x.name) || ""), status: String((x && x.status) || ""), approved_at: String((x && x.approved_at) || ""), phone: String((x && x.phone) || "") }));
       state.dirErrPartners = "";
     } else { state.partnersDir = []; state.dirErrPartners = String((pRes && pRes.error) || "error"); }
     state.dirLoadedAt = Date.now();
   } finally {
     _dirBusy = false;
     if (state.tab === "checklist") renderChecklists();
+    if (state.tab === "contact") renderContact();
   }
 }
 
@@ -4653,6 +4781,492 @@ function onDailyListClick(e) {
   else if (kind === "checklist") handleDailyChecklist(row, id, row.dataset.dyItem);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════
+   v19 · 📞 연락 (원터치 문자·카톡 복사·연락처 .vcf)
+   - 사장님: Apps Script contracts_list (name · phone · plan · signed_at)
+   - 짝꿍:   Apps Script partners_list&include_phone=1 (code · name · status · phone)
+   - 메시지: 비공개 board/scripts.json 의 실제 멘트 카드를 원문 그대로 불러오고
+     {상호}·{이름}·{요금제}·{코드}·{드롭링크} 와 [가게명]·[스타터 / 스탠다드]·/drop/ 링크만 자동 치환한다.
+     (원문은 건드리지 않고 textarea 에서 자유롭게 고칠 수 있다.)
+   ═══════════════════════════════════════════════════════════════════════ */
+function partnerStatusLabel_(s) {
+  const v = String(s || "").trim().toLowerCase();
+  if (v === "approved") return "승인";
+  if (v === "pending") return "승인대기";
+  if (v === "suspended") return "정지";
+  return String(s || "").trim();
+}
+function ctDigits(phone) { return String(phone == null ? "" : phone).replace(/[^0-9]/g, ""); }
+function contactDropLink(name) { return "https://jejupick.ai.kr/drop/?store=" + encodeURIComponent(String(name == null ? "" : name).trim()); }
+function ownerContacts() {
+  if (state.mode === "demo") return DEMO_CONTACTS().owner;
+  const map = new Map();
+  (state.contractsDir || []).forEach(it => {
+    if (!it) return;
+    const name = String(it.name || "").trim();
+    if (!name) return;
+    const phone = String(it.phone || "").trim();
+    const pd = ctDigits(phone);
+    const key = "o:" + storeNameKey(name) + (pd ? ":" + pd : "");
+    const plan = normPlanValue(it.plan) || String(it.plan || "").trim();
+    const signed = String(it.signed_at || "").trim();
+    const prev = map.get(key);
+    if (!prev) {
+      map.set(key, { key, kind: "owner", name, phone, plan, signed_at: signed, code: "", status: "", approved_at: "" });
+    } else {
+      if (phone && !prev.phone) prev.phone = phone;
+      if (plan) prev.plan = plan;
+      if (signed && signed >= (prev.signed_at || "")) prev.signed_at = signed;
+    }
+  });
+  return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, "ko"));
+}
+function partnerContacts() {
+  if (state.mode === "demo") return DEMO_CONTACTS().partner;
+  const seen = new Set();
+  const out = [];
+  (state.partnersDir || []).forEach(p => {
+    if (!p) return;
+    const code = String(p.code || "").trim();
+    if (!code || seen.has(code)) return;
+    seen.add(code);
+    out.push({
+      key: "p:" + code, kind: "partner", name: String(p.name || "").trim(), phone: String(p.phone || "").trim(),
+      plan: "", signed_at: "", code: code, status: String(p.status || ""), approved_at: String(p.approved_at || "")
+    });
+  });
+  return out.sort((a, b) => (partnerNum(a.code) - partnerNum(b.code)) || String(a.code).localeCompare(String(b.code)));
+}
+function contactList() { return state.contactSeg === "partner" ? partnerContacts() : ownerContacts(); }
+function contactFiltered() {
+  const all = contactList();
+  const q = String(state.contactQuery || "").trim().toLowerCase();
+  if (!q) return all;
+  const qd = q.replace(/[^0-9]/g, "");
+  return all.filter(c => {
+    if (String(c.name || "").toLowerCase().indexOf(q) >= 0) return true;
+    if (String(c.code || "").toLowerCase().indexOf(q) >= 0) return true;
+    if (String(c.plan || "").toLowerCase().indexOf(q) >= 0) return true;
+    if (qd && ctDigits(c.phone).indexOf(qd) >= 0) return true;
+    return false;
+  });
+}
+
+/* ---- 메시지: scripts.json 의 기존 카드 전체를 대상별로 분리해 그대로 불러온다 ---- */
+const CONTACT_DEMO_MSGS = {
+  owner: [{ id: "demo_owner", title: "[샘플] 첫 인사", desc: "샘플 미리보기 문구 — 토큰을 연결하면 실제 멘트가 표시됩니다.",
+            body: "[샘플] 안녕하세요, {상호} 사장님! 제주픽 AI입니다.\n\n사진 몇 장만 보내 주시면 첫 편을 만들어 보여 드리겠습니다.\n업로드 링크: {드롭링크}" }],
+  partner: [{ id: "demo_partner", title: "[샘플] 짝꿍 승인 안내", desc: "샘플 미리보기 문구 — 토큰을 연결하면 실제 멘트가 표시됩니다.",
+              body: "[샘플] 축하합니다, {이름} 짝꿍님! 추천 코드 {코드}가 발급됐습니다." }]
+};
+function contactMessageGroups() {
+  const qt = state.quickTabs || {};
+  if (state.contactSeg === "partner") {
+    const g = qt.partner;
+    let items = (g && Array.isArray(g.items)) ? g.items : [];
+    if (state.mode === "demo" && !items.length) items = CONTACT_DEMO_MSGS.partner;
+    if (!items.length) return [];
+    return [{ key: "partner", label: (g && g.title) || "짝꿍", items: items.map((it, i) => ({ id: String(it.id || ("idx" + i)), item: it })) }];
+  }
+  const out = [];
+  const push = (key, label, items) => {
+    if (!Array.isArray(items) || !items.length) return;
+    out.push({ key: key, label: label, items: items.map((it, i) => ({ id: String(it.id || ("idx" + i)), item: it })) });
+  };
+  push("sales", (qt.sales && qt.sales.title) || "영업·가입", qt.sales && qt.sales.items);
+  push("store", (qt.store && qt.store.title) || "매장 관리", qt.store && qt.store.items);
+  push("scripts", "응대 멘트", state.scripts);
+  if (state.mode === "demo" && !out.length) push("sales", "영업·가입 (샘플)", CONTACT_DEMO_MSGS.owner);
+  return out;
+}
+function contactMessageItem() {
+  const groups = contactMessageGroups();
+  for (let i = 0; i < groups.length; i++) {
+    for (let j = 0; j < groups[i].items.length; j++) {
+      const x = groups[i].items[j];
+      if (groups[i].key + "|" + x.id === state.contactMsg) return x.item;
+    }
+  }
+  return null;
+}
+function contactTemplateBody() {
+  const it = contactMessageItem();
+  if (!it) return "";
+  if (it.ref) {
+    const src = (state.scripts || []).find(s => String(s.id) === String(it.ref));
+    return src ? String(src.body || "") : "";
+  }
+  return String(it.body || "");
+}
+function contactVars() {
+  const sel = state.contactSel || {};
+  const name = String(state.contactName || "").trim();
+  const isPartner = state.contactSeg === "partner";
+  return {
+    "상호": name,
+    "이름": name,
+    "요금제": isPartner ? "" : String(sel.plan || ""),
+    "코드": isPartner ? String(sel.code || "") : "",
+    "드롭링크": name ? contactDropLink(name) : ""
+  };
+}
+function applyContactVars(text) {
+  const v = contactVars();
+  let out = String(text == null ? "" : text);
+  out = out.replace(/\{(상호|이름|요금제|코드|드롭링크)\}/g, function (m, k) { return v[k] ? v[k] : m; });
+  if (v["드롭링크"]) out = out.replace(/https:\/\/jejupick\.ai\.kr\/drop\/(?:\?store=[^\s]*)?/g, function () { return v["드롭링크"]; });
+  if (v["상호"]) out = out.replace(/\[가게명\]/g, function () { return v["상호"]; }).replace(/\[매장명\]/g, function () { return v["상호"]; });
+  if (v["요금제"]) out = out.replace(/\[스타터 \/ 스탠다드\]/g, function () { return v["요금제"]; });
+  return out;
+}
+function buildContactText() { return applyContactVars(contactTemplateBody()); }
+
+function resetContactState() {
+  state.contactSeg = "owner";
+  state.contactQuery = "";
+  state.contactKey = "";
+  state.contactSel = null;
+  state.contactName = "";
+  state.contactPhone = "";
+  state.contactMsg = "";
+  state.contactEdited = false;
+  state.contactText = "";
+  try {
+    if ($("ctSearch")) $("ctSearch").value = "";
+    if ($("ctBody")) $("ctBody").value = "";
+    if ($("ctNameInput")) $("ctNameInput").value = "";
+    if ($("ctPhoneInput")) $("ctPhoneInput").value = "";
+  } catch (e) {}
+}
+function ensureContactState() {
+  const groups = contactMessageGroups();
+  let found = false, firstVal = "";
+  groups.forEach(g => g.items.forEach(x => {
+    const val = g.key + "|" + x.id;
+    if (!firstVal) firstVal = val;
+    if (val === state.contactMsg) found = true;
+  }));
+  if (!found) { state.contactMsg = firstVal; state.contactEdited = false; }
+  const all = contactList();
+  let sel = all.find(c => c.key === state.contactKey);
+  if (!sel && all.length) {
+    sel = all[0];
+    state.contactKey = sel.key;
+    state.contactSel = sel;
+    state.contactName = sel.name || "";
+    state.contactPhone = sel.phone || "";
+    state.contactEdited = false;
+  } else if (sel) {
+    const prevPhone = state.contactPhone || "";
+    state.contactSel = sel;
+    if (!String(state.contactName || "").trim() && sel.name) state.contactName = sel.name;
+    if (!prevPhone && sel.phone) state.contactPhone = sel.phone;
+  } else {
+    state.contactSel = null;
+    state.contactKey = "";
+  }
+  if (!state.contactEdited) state.contactText = buildContactText();
+}
+function contactNotice() {
+  if (state.mode === "demo") return null;
+  if (state.mode !== "ready") return { text: "비공개 명단은 보드 토큰을 연결하면 표시됩니다. 아래 칸에 직접 입력해도 됩니다.", warn: false };
+  if (state.contactSeg === "partner") {
+    if (state.dirErrPartners === "unknown_action") return { text: "짝꿍 목록 API(v1.9.4)가 아직 배포 전이에요 — Apps Script를 새 버전으로 재배포하면 승인된 짝꿍이 자동으로 채워져요. 지금은 아래 칸에 직접 입력해도 됩니다.", warn: true };
+    if (state.dirErrPartners === "no_key") return { text: "📑 계약서 탭에서 READ_KEY를 한 번 넣어 주면 짝꿍 명단을 자동으로 불러와요. 지금은 아래 칸에 직접 입력해도 됩니다.", warn: false };
+    if (state.dirErrPartners === "unauthorized") return { text: "READ_KEY가 일치하지 않아 짝꿍 명단을 불러오지 못했어요. 아래 칸에 직접 입력해도 됩니다.", warn: true };
+    if (state.dirErrPartners) return { text: "짝꿍 명단을 불러오지 못했어요 (" + state.dirErrPartners + "). 아래 칸에 직접 입력해도 됩니다.", warn: true };
+    const plist = partnerContacts();
+    if (plist.length && plist.every(p => !ctDigits(p.phone))) {
+      return { text: "전화번호는 Apps Script v1.9.5를 새 버전으로 재배포하면 자동으로 불러옵니다. 지금은 전화번호 칸에 직접 입력해도 됩니다.", warn: true };
+    }
+    return null;
+  }
+  if (state.dirErrContracts === "no_key") return { text: "📑 계약서 탭에서 READ_KEY를 한 번 넣어 주면 사장님 명단(계약서)을 자동으로 불러와요. 지금은 아래 칸에 직접 입력해도 됩니다.", warn: false };
+  if (state.dirErrContracts === "unauthorized") return { text: "READ_KEY가 일치하지 않아 사장님 명단을 불러오지 못했어요. 아래 칸에 직접 입력해도 됩니다.", warn: true };
+  if (state.dirErrContracts) return { text: "사장님 명단을 불러오지 못했어요 (" + state.dirErrContracts + "). 아래 칸에 직접 입력해도 됩니다.", warn: true };
+  const olist = ownerContacts();
+  if (olist.length && olist.every(c => !ctDigits(c.phone))) {
+    return { text: "계약서에 저장된 전화번호가 없어요. 전화번호 칸에 직접 입력해 주세요.", warn: true };
+  }
+  return null;
+}
+
+/* ---- 문자(sms:) · vCard ---- */
+function contactSmsHref() {
+  const digits = ctDigits(state.contactPhone);
+  if (!digits) return "";
+  const enc = encodeURIComponent(String(state.contactText || ""));
+  // iOS/iPadOS Safari: sms:<번호>&body=… / Android: sms:<번호>?body=…
+  return "sms:" + digits + (isIOSDevice() ? "&body=" : "?body=") + enc;
+}
+function contactVcardEscape(v) {
+  return String(v == null ? "" : v)
+    .replace(/\\/g, "\\\\")
+    .replace(/\r?\n/g, "\\n")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,");
+}
+function contactFileBase(name) {
+  const s = String(name == null ? "" : name).trim()
+    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_")
+    .replace(/\s+/g, "_")
+    .replace(/_+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 40);
+  return s || "unknown";
+}
+function contactVcardName() {
+  const sel = state.contactSel || {};
+  if (state.contactSeg === "partner") {
+    const code = String(sel.code || "").trim().toLowerCase();
+    if (/^p\d+$/.test(code)) return "contact-partner-" + code + ".vcf";
+    return "contact-partner-" + contactFileBase(state.contactName || sel.name) + ".vcf";
+  }
+  return "contact-store-" + contactFileBase(state.contactName || sel.name) + ".vcf";
+}
+function contactVcardText() {
+  const sel = state.contactSel || {};
+  const name = String(state.contactName || "").trim();
+  const phone = String(state.contactPhone || "").trim();
+  const isPartner = state.contactSeg === "partner";
+  let fn = "", note = "";
+  if (isPartner) {
+    const code = String(sel.code || "").trim();
+    fn = "[짝꿍] " + (name || "짝꿍") + (code ? " (" + code + ")" : "");
+    const bits = [];
+    if (code) bits.push("추천코드 " + code);
+    const st = partnerStatusLabel_(sel.status);
+    if (st) bits.push("상태 " + st);
+    if (sel.approved_at) bits.push("승인일 " + sel.approved_at);
+    note = bits.join(" · ");
+  } else {
+    fn = "[매장] " + (name || "사장님");
+    const bits = [];
+    if (sel.plan) bits.push("요금제 " + sel.plan);
+    const d = String(sel.signed_at || "").slice(0, 10);
+    if (d) bits.push("계약일 " + d);
+    note = bits.join(" · ");
+  }
+  const lines = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:" + contactVcardEscape(fn),
+    "N:;" + contactVcardEscape(fn) + ";;;",
+    "TEL;TYPE=CELL:" + contactVcardEscape(phone)
+  ];
+  if (note) lines.push("NOTE:" + contactVcardEscape(note));
+  lines.push("END:VCARD");
+  return lines.join("\r\n") + "\r\n";
+}
+function saveContactVcard() {
+  const phone = String(state.contactPhone || "").trim();
+  if (!ctDigits(phone)) { toast("전화번호를 먼저 입력해 주세요."); return; }
+  const blob = new Blob([contactVcardText()], { type: "text/vcard;charset=utf-8" });
+  const fname = contactVcardName();
+  triggerBlobDownload(blob, fname);
+  toast("연락처 파일(.vcf) 저장 · " + fname + " — 열어서 연락처에 추가하세요", 3600);
+}
+
+/* ---- 화면 ---- */
+function updateContactCount() {
+  const el = $("ctCount"); if (!el) return;
+  const all = contactList();
+  const filtered = contactFiltered();
+  const withPhone = all.filter(c => ctDigits(c.phone)).length;
+  const label = state.contactSeg === "partner" ? "짝꿍" : "사장님";
+  const unit = state.contactSeg === "partner" ? "명" : "곳";
+  el.textContent = all.length
+    ? (label + " " + all.length + unit + " · 연락처 " + withPhone + unit + (String(state.contactQuery || "").trim() ? " · 검색 " + filtered.length + unit : ""))
+    : (state.mode === "ready" && !state.dirLoadedAt ? "명단을 불러오는 중…" : "");
+}
+function renderContactList() {
+  const el = $("ctList"); if (!el) return;
+  const keepScroll = el.scrollTop;
+  const all = contactList();
+  const list = contactFiltered();
+  if (!list.length) {
+    let msg;
+    if (state.mode === "ready" && !state.dirLoadedAt && !all.length) msg = "명단을 불러오는 중…";
+    else if (state.mode === "locked") msg = "비공개 명단은 보드 토큰을 연결하면 표시됩니다. 아래 칸에 직접 입력해도 됩니다.";
+    else if (all.length) msg = "검색 결과가 없어요. 검색어를 지우거나 아래 칸에 직접 입력해 보세요.";
+    else msg = "명단이 비어 있어요. 아래 이름·전화번호를 직접 입력해 메시지를 보낼 수 있어요.";
+    el.innerHTML = '<div class="ct-empty">' + esc(msg) + "</div>";
+    return;
+  }
+  el.innerHTML = list.map(c => {
+    const on = state.contactKey === c.key;
+    const phone = String(c.phone || "").trim();
+    const sub = c.kind === "partner"
+      ? [c.code, partnerStatusLabel_(c.status), c.approved_at].filter(Boolean).join(" · ")
+      : [c.plan, String(c.signed_at || "").slice(0, 10)].filter(Boolean).join(" · ");
+    return '<button type="button" class="ct-row" data-ct-key="' + esc(c.key) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+      '<span class="ct-row-main"><span class="ct-row-name">' + esc(c.name || "(이름 없음)") + '</span>' +
+      (sub ? '<span class="ct-row-sub">' + esc(sub) + "</span>" : "") + "</span>" +
+      '<span class="ct-row-phone' + (ctDigits(phone) ? "" : " none") + '">' + esc(ctDigits(phone) ? phone : "번호 없음") + "</span>" +
+    "</button>";
+  }).join("");
+  el.scrollTop = keepScroll;
+}
+function updateContactMeta() {
+  const el = $("ctSelMeta"); if (!el) return;
+  const s = state.contactSel;
+  let meta = "";
+  if (s) {
+    if (state.contactSeg === "partner") meta = [s.code, partnerStatusLabel_(s.status)].filter(Boolean).join(" · ");
+    else meta = [s.plan, String(s.signed_at || "").slice(0, 10)].filter(Boolean).join(" · ");
+  }
+  el.textContent = meta || "직접 입력";
+}
+function updateContactMsgDesc() {
+  const el = $("ctMsgDesc"); if (!el) return;
+  const it = contactMessageItem();
+  if (!it) { el.textContent = state.mode === "ready" && state.scriptsErr ? state.scriptsErr : ""; return; }
+  const d = [it.title || "", it.desc || ""].filter(Boolean).join(" — ");
+  el.textContent = it.note ? (d + " / " + it.note) : d;
+}
+function updateContactActions() {
+  const href = contactSmsHref();
+  const sms = $("ctSmsBtn");
+  if (sms) {
+    sms.setAttribute("href", href || "#");
+    sms.setAttribute("aria-disabled", href ? "false" : "true");
+    sms.classList.toggle("is-disabled", !href);
+  }
+  const body = String(state.contactText || "").trim();
+  const cp = $("ctCopyBtn"); if (cp) cp.disabled = !body;
+  const vf = $("ctVcfBtn"); if (vf) vf.disabled = !ctDigits(state.contactPhone);
+}
+function renderContact() {
+  if (!$("contactPanel")) return;
+  ensureContactState();
+  document.querySelectorAll("#contactPanel .ct-seg-btn").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.ctSeg === state.contactSeg ? "true" : "false");
+  });
+  const n = contactNotice();
+  const nEl = $("ctNotice");
+  if (nEl) {
+    nEl.hidden = !n;
+    if (n) { nEl.textContent = n.text; nEl.className = "ct-notice" + (n.warn ? " warn" : ""); }
+  }
+  const qEl = $("ctSearch");
+  if (qEl && qEl.value !== (state.contactQuery || "")) qEl.value = state.contactQuery || "";
+  updateContactCount();
+  renderContactList();
+
+  const selEl = $("ctMsgSel");
+  const groups = contactMessageGroups();
+  let total = 0, html = "";
+  groups.forEach(g => {
+    html += '<optgroup label="' + esc(g.label) + '">';
+    g.items.forEach(x => {
+      const val = g.key + "|" + x.id;
+      const step = Number(x.item.step) ? x.item.step + ". " : "";
+      html += '<option value="' + esc(val) + '">' + esc(step + (x.item.title || "멘트")) + "</option>";
+      total++;
+    });
+    html += "</optgroup>";
+  });
+  if (!html) html = '<option value="">저장된 메시지 없음 (직접 입력)</option>';
+  if (selEl) {
+    selEl.innerHTML = html;
+    const has = Array.from(selEl.options).some(o => o.value === state.contactMsg);
+    selEl.value = has ? state.contactMsg : (selEl.options[0] ? selEl.options[0].value : "");
+  }
+  if ($("ctMsgCount")) $("ctMsgCount").textContent = total ? "(" + total + "개)" : "";
+  updateContactMsgDesc();
+
+  updateContactMeta();
+  const ni = $("ctNameInput"); if (ni && ni.value !== (state.contactName || "")) ni.value = state.contactName || "";
+  const pi = $("ctPhoneInput"); if (pi && pi.value !== (state.contactPhone || "")) pi.value = state.contactPhone || "";
+  const ta = $("ctBody"); if (ta && ta.value !== (state.contactText || "")) ta.value = state.contactText || "";
+  updateContactActions();
+}
+function selectContact(key) {
+  const c = contactList().find(x => x.key === key);
+  if (!c) return;
+  state.contactKey = c.key;
+  state.contactSel = c;
+  state.contactName = c.name || "";
+  state.contactPhone = c.phone || "";
+  state.contactEdited = false;
+  state.contactText = buildContactText();
+  renderContact();
+}
+function switchContactSeg(seg) {
+  if (seg !== "owner" && seg !== "partner") return;
+  if (state.contactSeg === seg) return;
+  state.contactSeg = seg;
+  state.contactQuery = "";
+  state.contactKey = "";
+  state.contactSel = null;
+  state.contactName = "";
+  state.contactPhone = "";
+  state.contactMsg = "";
+  state.contactEdited = false;
+  state.contactText = "";
+  const q = $("ctSearch"); if (q) q.value = "";
+  if (seg === "partner" && state.mode === "ready") loadDirectory({ force: false });
+  renderContact();
+}
+function onContactNameInput() {
+  state.contactName = $("ctNameInput").value;
+  if (!state.contactEdited) {
+    state.contactText = buildContactText();
+    const ta = $("ctBody"); if (ta) ta.value = state.contactText;
+  }
+  updateContactActions();
+}
+function onContactPhoneInput() {
+  state.contactPhone = $("ctPhoneInput").value;
+  updateContactActions();
+}
+function onContactMsgChange() {
+  state.contactMsg = $("ctMsgSel").value;
+  state.contactEdited = false;
+  state.contactText = buildContactText();
+  const ta = $("ctBody"); if (ta) ta.value = state.contactText;
+  updateContactMsgDesc();
+  updateContactActions();
+}
+function onContactBodyInput() {
+  state.contactText = $("ctBody").value;
+  state.contactEdited = true;
+  updateContactActions();
+}
+async function copyContactText(btn) {
+  const text = String(state.contactText || "");
+  if (!text.trim()) { toast("복사할 문구가 없어요."); return; }
+  const ok = await copyToClipboard(text);
+  if (ok) {
+    toast("복사 완료! 카톡에 붙여넣으세요");
+    if (btn) {
+      const old = btn.textContent;
+      btn.classList.add("copied");
+      btn.textContent = "✓ 복사됐어요";
+      setTimeout(() => { btn.classList.remove("copied"); btn.textContent = old; }, 1600);
+    }
+    return;
+  }
+  selectNodeText($("ctBody"));
+  toast("자동 복사가 안 됐어요. 문구가 선택됐어요 — 길게 눌러 복사해 주세요.", 4000);
+}
+function onContactPanelClick(e) {
+  const seg = e.target.closest("[data-ct-seg]");
+  if (seg) { switchContactSeg(seg.dataset.ctSeg); return; }
+  const row = e.target.closest("[data-ct-key]");
+  if (row) { selectContact(row.dataset.ctKey); return; }
+  const sms = e.target.closest("#ctSmsBtn");
+  if (sms) {
+    if (!ctDigits(state.contactPhone)) { e.preventDefault(); toast("전화번호를 먼저 입력해 주세요."); return; }
+    if (!String(state.contactText || "").trim()) { e.preventDefault(); toast("보낼 문구가 없어요."); return; }
+    return;
+  }
+  const cp = e.target.closest("#ctCopyBtn");
+  if (cp) { copyContactText(cp); return; }
+  const vf = e.target.closest("#ctVcfBtn");
+  if (vf) { saveContactVcard(); return; }
+}
+
 /* ---------------- 이벤트 ---------------- */
 function bindEvents() {
   // 잠금 화면
@@ -4693,6 +5307,7 @@ function bindEvents() {
     state.clipErr = "";
     state.contractsCfg = null; state.contractsCfgSha = null; state.contractsCfgErr = "";
     state.lastSync = null;
+    resetContactState();
     showBoard();
   });
   $("demoConnect").addEventListener("click", () => { showLock(""); });
@@ -4725,6 +5340,7 @@ function bindEvents() {
         state.checklists = []; state.checklistSha = null; state.checklistErr = ""; state.openChecklists.clear();
         state.clForm = defaultClForm(); state.contractsDir = []; state.partnersDir = []; state.dirLoadedAt = 0;
         state.dirErrContracts = ""; state.dirErrPartners = ""; state.dailyDate = null; state.dailyFilter = "all";
+        resetContactState();
         $("clipMemo").value = ""; setUploadStatus(""); syncUploadUI();
         showLock("");
       }
@@ -4744,6 +5360,7 @@ function bindEvents() {
     const b = e.target.closest(".tab"); if (!b) return;
     state.tab = b.dataset.tab; render();
     if (state.tab === "checklist") loadDirectory({ force: false });
+    if (state.tab === "contact") loadDirectory({ force: false });
   });
 
   // ✅ 체크리스트 탭 (v18)
@@ -4774,6 +5391,14 @@ function bindEvents() {
   $("clDateInput").addEventListener("change", (e) => { state.clForm.date = e.target.value; });
   $("clCreateBtn").addEventListener("click", createChecklistFromForm);
   $("clList").addEventListener("click", onChecklistListClick);
+
+  // 📞 연락 탭 (v19)
+  $("contactPanel").addEventListener("click", onContactPanelClick);
+  $("ctSearch").addEventListener("input", (e) => { state.contactQuery = e.target.value; renderContactList(); updateContactCount(); });
+  $("ctNameInput").addEventListener("input", onContactNameInput);
+  $("ctPhoneInput").addEventListener("input", onContactPhoneInput);
+  $("ctMsgSel").addEventListener("change", onContactMsgChange);
+  $("ctBody").addEventListener("input", onContactBodyInput);
 
   // ☀️ 오늘 할 일 탭 (v18)
   $("dyPrev").addEventListener("click", () => { state.dailyDate = shiftDateStr(state.dailyDate || kstToday(), -1); render(); });
@@ -5058,6 +5683,18 @@ function DEMO_CLIPS() {
     n("dn1", "[샘플] 노트북에서 돌릴 명령 3줄", "cd C:\\work\\sample\ngit pull\nrun_preview.bat", 12),
     n("dn2", "[샘플] 전달함 사용법", "1) 폰 보드에서 ＋ 새 메모/코드 추가 → 붙여넣기 → 저장\n2) 노트북 크롬에서 보드를 새로고침(F5)\n3) 📋 복사 누르면 클립보드에 담김 → 카톡·터미널에 Ctrl+V\n\n샘플이라 실제로는 저장되지 않습니다. 토큰을 연결하면 진짜로 저장돼요.", 90)
   ];
+}
+function DEMO_CONTACTS() {
+  return {
+    owner: [
+      { key: "o:샘플1", kind: "owner", name: "[샘플] 바다뷰 식당", phone: "064-000-0001", plan: "스탠다드", signed_at: "2026-12-20 10:00:00", code: "", status: "", approved_at: "" },
+      { key: "o:샘플2", kind: "owner", name: "[샘플] 골목국수", phone: "064-000-0002", plan: "스타터", signed_at: "2026-12-05 09:00:00", code: "", status: "", approved_at: "" }
+    ],
+    partner: [
+      { key: "p:p17", kind: "partner", name: "[샘플] 짝꿍하나", phone: "010-0000-0017", plan: "", signed_at: "", code: "p17", status: "approved", approved_at: "2026-12-23" },
+      { key: "p:p18", kind: "partner", name: "[샘플] 짝꿍둘", phone: "", plan: "", signed_at: "", code: "p18", status: "approved", approved_at: "2026-12-24" }
+    ]
+  };
 }
 function DEMO_CHECKLISTS() {
   const items = buildChecklistItems("[샘플] 바다뷰 식당");
