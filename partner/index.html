@@ -296,6 +296,12 @@ a.link-row:hover{border-color:#D2B79F;background:var(--cream)}
 .link-row.is-slot .ico{color:var(--muted-2);background:#fff}
 .link-row.is-slot .lt b{color:var(--ink-2)}
 .slot-tag{flex:none;font-size:10.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.proposal-guide{margin-top:11px;padding:11px 13px;border-radius:var(--r-md);background:var(--cream);border:1px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--ink-2);font-weight:600}
+.proposal-row{display:flex;flex-direction:column;gap:8px;min-width:0}
+.proposal-row > .link-row{flex:none;min-width:0}
+.dl-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:11px 13px;border:1.5px solid var(--orange-line);border-radius:var(--r-md);background:var(--orange-soft);color:var(--orange-deep);font-size:13px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.dl-btn .ic{width:16px;height:16px;stroke-width:2.2}
+.dl-btn:hover,.dl-btn:active{background:#FBE0CE;border-color:#E7AE8B}
 .card-navy{background:linear-gradient(155deg,#0C1B2C 0%,#14293F 58%,#1C3550 100%);border-color:transparent;color:#EAF0F6;box-shadow:var(--sh-2)}
 .card-navy .card-head .ico{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#FFB088}
 .card-navy .card-head h2{color:#fff}
@@ -1730,26 +1736,6 @@ body.privacy-modal-open{overflow:hidden}
 
       <!-- ── 탭 3 · 영업 자료 ── -->
       <div class="panel" data-panel="3" role="tabpanel" aria-labelledby="tab-3" id="panel-3" hidden>
-        <div class="card company-card" id="companyIntro">
-          <div class="card-head">
-            <div class="ico ico-navy"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></div>
-            <div class="txt">
-              <h2>제주픽 AI 회사 소개</h2>
-              <span class="sub">사장님께 소개할 때 이 내용만 말씀해 주세요</span>
-            </div>
-          </div>
-          <div class="co-status">
-            <span class="co-chip co-chip-navy"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>법인 설립 준비 중</span>
-            <span class="co-chip co-chip-orange"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>특허 출원 준비 중</span>
-          </div>
-          <p class="co-desc">제주픽 AI는 제주 가게 사장님의 사진·릴스·쇼츠 홍보와 5개 국어 QR 메뉴판을 대신 만들어 드리는 팀입니다. 지금 법인 설립과 특허 출원을 준비하고 있습니다.</p>
-          <div class="co-patent">
-            <span class="co-patent-k">출원 준비 중인 특허</span>
-            <b>가맹점 음식이 원본과 양·구성·상태에서 차이 나는지 검토하는 시스템</b>
-          </div>
-          <p class="fine">＊특허의 구체적인 원리와 내부 제작 방식은 대외비입니다. 위에 적힌 ‘법인 설립 준비 중 · 특허 출원 준비 중’과 특허 한 줄 설명 밖으로는 말씀하지 마세요.</p>
-        </div>
-
         <div class="card quick-card" id="quickScriptCard">
           <div class="card-head">
             <div class="ico ico-quick" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
@@ -1762,6 +1748,26 @@ body.privacy-modal-open{overflow:hidden}
           <div class="quick-body">
             <p id="quickScriptText">사장님, 이거 홍보 영상 두 번 정도만 올렸는데 매장으로 손님 문의 전화 오고 그런대요. 바쁘시니까 나중에 꼭 한번 읽어 보세요!</p>
           </div>
+        </div>
+
+        <div class="card company-card" id="companyIntro">
+          <div class="card-head">
+            <div class="ico ico-navy"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></div>
+            <div class="txt">
+              <h2>제주픽 AI 회사 소개</h2>
+              <span class="sub">사장님이 어떤 회사냐고 물으실 때만 아래 내용으로 편하게 답해 주세요</span>
+            </div>
+          </div>
+          <div class="co-status">
+            <span class="co-chip co-chip-navy"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>법인 설립 준비 중</span>
+            <span class="co-chip co-chip-orange"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>특허 출원 준비 중</span>
+          </div>
+          <p class="co-desc">제주픽 AI는 제주 가게 사장님의 사진·릴스·쇼츠 홍보와 5개 국어 QR 메뉴판을 대신 만들어 드리는 팀입니다. 지금 법인 설립과 특허 출원을 준비하고 있습니다.</p>
+          <div class="co-patent">
+            <span class="co-patent-k">출원 준비 중인 특허</span>
+            <b>가맹점 음식이 원본과 양·구성·상태에서 차이 나는지 검토하는 시스템</b>
+          </div>
+          <p class="fine">＊특허의 구체적인 원리와 내부 제작 방식은 대외비입니다. 위에 적힌 ‘법인 설립 준비 중 · 특허 출원 준비 중’과 특허 한 줄 설명 밖으로는 말씀하지 마세요.</p>
         </div>
 
         <div class="card">
@@ -1832,12 +1838,18 @@ body.privacy-modal-open{overflow:hidden}
               <span class="sub">현장에서 보여 드리는 자료와 공식 페이지만 연결합니다</span>
             </div>
           </div>
+          <p class="proposal-guide">본인 핸드폰 화면으로 영업하셔도 좋고, 1장 제안서를 프린터기 등으로 A4에 출력하여 사용하시면 더 간단하고 효율적으로 영업하실 수 있습니다.</p>
           <div class="link-list">
-            <a class="link-row is-slot" id="proposalRow" aria-disabled="true">
-              <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span>
-              <div class="lt"><b>1장 제안서 (PDF)</b><span id="proposalDesc">영업 현장에서 보여 드리는 요약 1장</span></div>
-              <span class="slot-tag" id="proposalTag">링크 자리</span>
-            </a>
+            <div class="proposal-row" id="proposalWrap">
+              <a class="link-row is-slot" id="proposalRow" aria-disabled="true">
+                <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span>
+                <div class="lt"><b>1장 제안서 (PDF)</b><span id="proposalDesc">영업 현장에서 보여 드리는 요약 1장</span></div>
+                <span class="slot-tag" id="proposalTag">링크 자리</span>
+              </a>
+              <a class="dl-btn" id="proposalDownload" href="https://jejupick.ai.kr/assets/jejupick-proposal-1p.pdf" download="제주픽AI_1장_제안서.pdf" hidden>
+                <svg class="ic" aria-hidden="true"><use href="#i-download"/></svg><span>PDF 다운로드</span>
+              </a>
+            </div>
             <a class="link-row" href="https://menu.jejupick.ai.kr/jongdal-doldam-pizza/" target="_blank" rel="noopener">
               <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span>
               <div class="lt"><b>5개 국어 QR 메뉴판 샘플</b><span>종달돌담피자 실제 메뉴판 열어보기</span></div>
@@ -1854,7 +1866,6 @@ body.privacy-modal-open{overflow:hidden}
               <span class="go"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span>
             </a>
           </div>
-          <p class="fine">＊1장 제안서 PDF는 대표가 공개 링크를 연결해 두면 이 자리에서 바로 열립니다(현재는 링크 자리). 외부 링크는 공식 페이지만 사용합니다.</p>
         </div>
 
         <div class="card card-navy">
@@ -3828,6 +3839,7 @@ body.privacy-modal-open{overflow:hidden}
   /* ── 1장 제안서 링크 자리 ── */
   function initProposalRow(){
     var row = $('#proposalRow'); if (!row) return;
+    var dl = $('#proposalDownload');
     var url = String(CONFIG.PROPOSAL_1P_URL || '').trim();
     if (url && url.indexOf('여기에') === -1 && /^https?:\/\//.test(url)){
       row.className = 'link-row';
@@ -3835,6 +3847,13 @@ body.privacy-modal-open{overflow:hidden}
       row.removeAttribute('aria-disabled');
       $('#proposalDesc').textContent = '영업 현장에서 보여 드리는 요약 1장 (최신본)';
       var tag = $('#proposalTag'); tag.className = 'go'; tag.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>';
+      if (dl){
+        dl.setAttribute('href', url);
+        dl.setAttribute('download', '제주픽AI_1장_제안서.pdf');
+        dl.removeAttribute('hidden'); dl.removeAttribute('aria-disabled');
+      }
+    } else if (dl){
+      dl.setAttribute('hidden', ''); dl.setAttribute('aria-disabled', 'true'); dl.removeAttribute('href');
     }
   }
 
